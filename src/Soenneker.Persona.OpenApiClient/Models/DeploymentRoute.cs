@@ -39,7 +39,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
         public global::Soenneker.Persona.OpenApiClient.Models.DeploymentRouteEnvironment Environment { get => _explicitNullValueEnvironment; set { _explicitNullValueEnvironment = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("environment"); else _explicitNullProperties?.Remove("environment"); } }
         private global::Soenneker.Persona.OpenApiClient.Models.DeploymentRouteEnvironment _explicitNullValueEnvironment = default!;
 #endif
-        /// <summary>The platform resource type the route targets: `inquiry-template`, or `workflow` for an organization that uses the Workflow Deployment Manager. A `deployment.completed` event keeps the routes it was sent with. `scheduled-run-config` support is planned for a future deploy-manager release.</summary>
+        /// <summary>The platform resource type the route targets. `inquiry-template` is the only supported resource type today; `workflow` and `scheduled-run-config` support is planned for a future deploy-manager release.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ResourceType { get => _explicitNullValueResourceType; set { _explicitNullValueResourceType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resource-type"); else _explicitNullProperties?.Remove("resource-type"); } }
@@ -59,7 +59,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
         public List<global::Soenneker.Persona.OpenApiClient.Models.DeploymentRouteRulesItem> Rules { get => _explicitNullValueRules; set { _explicitNullValueRules = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rules"); else _explicitNullProperties?.Remove("rules"); } }
         private List<global::Soenneker.Persona.OpenApiClient.Models.DeploymentRouteRulesItem> _explicitNullValueRules = default!;
 #endif
-        /// <summary>The token of the deployment that wrote this route. On a Deployment, set only when the route predates that deployment, and null when that deployment wrote it.</summary>
+        /// <summary>The token of the deployment that wrote this route, when it predates this deployment; null when this deployment wrote it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SourceDeploymentId { get => _explicitNullValueSourceDeploymentId; set { _explicitNullValueSourceDeploymentId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source-deployment-id"); else _explicitNullProperties?.Remove("source-deployment-id"); } }
@@ -69,7 +69,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
         public string SourceDeploymentId { get => _explicitNullValueSourceDeploymentId; set { _explicitNullValueSourceDeploymentId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source-deployment-id"); else _explicitNullProperties?.Remove("source-deployment-id"); } }
         private string _explicitNullValueSourceDeploymentId = default!;
 #endif
-        /// <summary>The token of the resource template the route targets: an Inquiry Template or a Workflow.</summary>
+        /// <summary>The token of the resource template the route targets.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TemplateId { get => _explicitNullValueTemplateId; set { _explicitNullValueTemplateId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("template-id"); else _explicitNullProperties?.Remove("template-id"); } }

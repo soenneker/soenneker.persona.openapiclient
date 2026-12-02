@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf81_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "deployment-route")]
+        [EnumMember(Value = "workflow-run")]
         #pragma warning disable CS1591
-        DeploymentRoute,
+        WorkflowRun,
         #pragma warning restore CS1591
     }
 }

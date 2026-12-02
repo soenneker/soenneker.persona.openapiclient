@@ -23,6 +23,8 @@ namespace Soenneker.Persona.OpenApiClient.Models
             else if (parseNode.GetChildNode("center-photo-face-coordinates") is { } nullNodeCenterPhotoFaceCoordinates && nullNodeCenterPhotoFaceCoordinates.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CenterPhotoFaceCoordinates = null;
             if (parseNode.GetChildNode("center-photo-url") is null) { _explicitNullValueCenterPhotoUrl = default!; _explicitNullProperties?.Remove("center-photo-url"); }
             else if (parseNode.GetChildNode("center-photo-url") is { } nullNodeCenterPhotoUrl && nullNodeCenterPhotoUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CenterPhotoUrl = null;
+            if (parseNode.GetChildNode("center-profile-photo-composition-crop") is null) { _explicitNullValueCenterProfilePhotoCompositionCrop = default!; _explicitNullProperties?.Remove("center-profile-photo-composition-crop"); }
+            else if (parseNode.GetChildNode("center-profile-photo-composition-crop") is { } nullNodeCenterProfilePhotoCompositionCrop && nullNodeCenterProfilePhotoCompositionCrop.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CenterProfilePhotoCompositionCrop = null;
             if (parseNode.GetChildNode("checks") is null) { _explicitNullValueChecks = default!; _explicitNullProperties?.Remove("checks"); }
             else if (parseNode.GetChildNode("checks") is { } nullNodeChecks && nullNodeChecks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Checks = null;
             if (parseNode.GetChildNode("completed-at") is null) { _explicitNullValueCompletedAt = default!; _explicitNullProperties?.Remove("completed-at"); }
@@ -96,6 +98,16 @@ namespace Soenneker.Persona.OpenApiClient.Models
 #else
         public string CenterPhotoUrl { get => _explicitNullValueCenterPhotoUrl; set { _explicitNullValueCenterPhotoUrl = value; AdditionalData?.Remove("center-photo-url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("center-photo-url"); else _explicitNullProperties?.Remove("center-photo-url"); } }
         private string _explicitNullValueCenterPhotoUrl = default!;
+#endif
+        /// <summary>On-demand opt-in 1:1 profile-photo composition crop file object for the center selfie (present only when profile photo composition cropping is enabled on the template).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Persona.OpenApiClient.Models.VerificationSelfieAttributesAllOf2CenterProfilePhotoCompositionCrop? CenterProfilePhotoCompositionCrop { get => _explicitNullValueCenterProfilePhotoCompositionCrop; set { _explicitNullValueCenterProfilePhotoCompositionCrop = value; AdditionalData?.Remove("center-profile-photo-composition-crop"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("center-profile-photo-composition-crop"); else _explicitNullProperties?.Remove("center-profile-photo-composition-crop"); } }
+        private global::Soenneker.Persona.OpenApiClient.Models.VerificationSelfieAttributesAllOf2CenterProfilePhotoCompositionCrop? _explicitNullValueCenterProfilePhotoCompositionCrop = default!;
+#nullable restore
+#else
+        public global::Soenneker.Persona.OpenApiClient.Models.VerificationSelfieAttributesAllOf2CenterProfilePhotoCompositionCrop CenterProfilePhotoCompositionCrop { get => _explicitNullValueCenterProfilePhotoCompositionCrop; set { _explicitNullValueCenterProfilePhotoCompositionCrop = value; AdditionalData?.Remove("center-profile-photo-composition-crop"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("center-profile-photo-composition-crop"); else _explicitNullProperties?.Remove("center-profile-photo-composition-crop"); } }
+        private global::Soenneker.Persona.OpenApiClient.Models.VerificationSelfieAttributesAllOf2CenterProfilePhotoCompositionCrop _explicitNullValueCenterProfilePhotoCompositionCrop = default!;
 #endif
         /// <summary>The checks property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -243,11 +255,12 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(23)
+            return new Dictionary<string, Action<IParseNode>>(24)
             {
                 { "capture-method", n => { CaptureMethod = n.GetStringValue(); } },
                 { "center-photo-face-coordinates", n => { CenterPhotoFaceCoordinates = n.GetObjectValue<global::Soenneker.Persona.OpenApiClient.Models.VerificationSelfieAttributesAllOf2CenterPhotoFaceCoordinates>(global::Soenneker.Persona.OpenApiClient.Models.VerificationSelfieAttributesAllOf2CenterPhotoFaceCoordinates.CreateFromDiscriminatorValue); } },
                 { "center-photo-url", n => { CenterPhotoUrl = n.GetStringValue(); } },
+                { "center-profile-photo-composition-crop", n => { CenterProfilePhotoCompositionCrop = n.GetObjectValue<global::Soenneker.Persona.OpenApiClient.Models.VerificationSelfieAttributesAllOf2CenterProfilePhotoCompositionCrop>(global::Soenneker.Persona.OpenApiClient.Models.VerificationSelfieAttributesAllOf2CenterProfilePhotoCompositionCrop.CreateFromDiscriminatorValue); } },
                 { "checks", n => { Checks = n.GetCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.VerificationSharedAttributesChecksItem>(global::Soenneker.Persona.OpenApiClient.Models.VerificationSharedAttributesChecksItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "completed-at", n => { CompletedAt = n.GetDateTimeOffsetValue(); } },
                 { "completed-at-ts", n => { CompletedAtTs = n.GetIntValue(); } },
@@ -280,6 +293,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
             writer.WriteStringValue("capture-method", CaptureMethod);
             writer.WriteObjectValue<global::Soenneker.Persona.OpenApiClient.Models.VerificationSelfieAttributesAllOf2CenterPhotoFaceCoordinates>("center-photo-face-coordinates", CenterPhotoFaceCoordinates);
             writer.WriteStringValue("center-photo-url", CenterPhotoUrl);
+            writer.WriteObjectValue<global::Soenneker.Persona.OpenApiClient.Models.VerificationSelfieAttributesAllOf2CenterProfilePhotoCompositionCrop>("center-profile-photo-composition-crop", CenterProfilePhotoCompositionCrop);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.VerificationSharedAttributesChecksItem>("checks", Checks);
             writer.WriteDateTimeOffsetValue("completed-at", CompletedAt);
             writer.WriteIntValue("completed-at-ts", CompletedAtTs);

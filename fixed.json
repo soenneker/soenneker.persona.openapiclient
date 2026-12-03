@@ -45138,6 +45138,20 @@
               "null",
               "string"
             ]
+          },
+          "tier": {
+            "examples": [
+              "full"
+            ],
+            "type": "string",
+            "description": "The itsme tier this verification ran on, either \u0060basic\u0060 or \u0060full\u0060. Verifications created before tiers existed ran on \u0060full\u0060."
+          },
+          "its-me-subject": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Pseudonymous itsme subject identifier. Only returned for verifications on the \u0060basic\u0060 tier; it is not a national identification number."
           }
         }
       },
@@ -62480,6 +62494,14 @@
             "description": "The registration number issued by the local business registry.",
             "example": "C1234567"
           },
+          "registration-number-type": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Issuing registry of registration-number. For Canada: CA_FEDERAL (Corporations Canada) or CA_\u003Cprovince/territory code\u003E from the issuing registry; null otherwise.",
+            "example": "CA_ON"
+          },
           "employer-identification-number": {
             "type": [
               "null",
@@ -68460,7 +68482,7 @@
               "live_human_presence"
             ],
             "type": "string",
-            "description": "Possible values:\n- live_human_presence\n- age_over18_germany\n- age_over18_united_kingdom\n- age_over18_verified\n- age_over18_france\n- age_over18_italy\n- age_over18_brazil\n- age_over18_australia\n- age_over16_australia\n- age_over21_verified\n\nDo not assume this is a static enumeration; Persona may add new claim\ntypes in the future without a versioned update."
+            "description": "Possible values:\n- live_human_presence\n- age_over18_germany\n- age_over18_united_kingdom\n- age_over18_verified\n- age_over18_france\n- age_over18_italy\n- age_over18_brazil\n- age_over18_australia\n- age_over16_australia\n- age_over21_verified\n- age_over18_texas\n- age_over18_louisiana\n- age_over18_mississippi\n- age_over18_montana\n- age_over18_idaho\n- age_over18_arkansas\n- age_over18_north_dakota\n- age_over18_nebraska\n- age_over18_missouri\n- age_over18_arizona\n- age_over18_ohio\n- age_over18_georgia\n- age_over18_florida\n- age_over18_kentucky\n- age_over18_wyoming\n- age_over18_utah\n- age_over18_alabama\n- age_over18_north_carolina\n- age_over18_virginia\n\nDo not assume this is a static enumeration; Persona may add new claim\ntypes in the future without a versioned update."
           },
           "encryption-key-jwk": {
             "$ref": "#/components/schemas/CreateARelayRequestEncryptionKeyJwk"
@@ -68523,7 +68545,7 @@
               "live_human_presence"
             ],
             "type": "string",
-            "description": "Possible values:\n- live_human_presence\n- age_over18_germany\n- age_over18_united_kingdom\n- age_over18_verified\n- age_over18_france\n- age_over18_italy\n- age_over18_brazil\n- age_over18_australia\n- age_over16_australia\n- age_over21_verified\n\nDo not assume this is a static enumeration; Persona may add new claim\ntypes in the future without a versioned update."
+            "description": "Possible values:\n- live_human_presence\n- age_over18_germany\n- age_over18_united_kingdom\n- age_over18_verified\n- age_over18_france\n- age_over18_italy\n- age_over18_brazil\n- age_over18_australia\n- age_over16_australia\n- age_over21_verified\n- age_over18_texas\n- age_over18_louisiana\n- age_over18_mississippi\n- age_over18_montana\n- age_over18_idaho\n- age_over18_arkansas\n- age_over18_north_dakota\n- age_over18_nebraska\n- age_over18_missouri\n- age_over18_arizona\n- age_over18_ohio\n- age_over18_georgia\n- age_over18_florida\n- age_over18_kentucky\n- age_over18_wyoming\n- age_over18_utah\n- age_over18_alabama\n- age_over18_north_carolina\n- age_over18_virginia\n\nDo not assume this is a static enumeration; Persona may add new claim\ntypes in the future without a versioned update."
           },
           "sandbox": {
             "examples": [
@@ -143476,6 +143498,20 @@
             "null",
             "string"
           ]
+        },
+        "tier": {
+          "examples": [
+            "full"
+          ],
+          "type": "string",
+          "description": "The itsme tier this verification ran on, either \u0060basic\u0060 or \u0060full\u0060. Verifications created before tiers existed ran on \u0060full\u0060."
+        },
+        "its-me-subject": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Pseudonymous itsme subject identifier. Only returned for verifications on the \u0060basic\u0060 tier; it is not a national identification number."
         }
       }
     },

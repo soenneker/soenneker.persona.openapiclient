@@ -29,6 +29,8 @@ namespace Soenneker.Persona.OpenApiClient.Models
             else if (parseNode.GetChildNode("incorporation-date") is { } nullNodeIncorporationDate && nullNodeIncorporationDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncorporationDate = null;
             if (parseNode.GetChildNode("registration-number") is null) { _explicitNullValueRegistrationNumber = default!; _explicitNullProperties?.Remove("registration-number"); }
             else if (parseNode.GetChildNode("registration-number") is { } nullNodeRegistrationNumber && nullNodeRegistrationNumber.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RegistrationNumber = null;
+            if (parseNode.GetChildNode("registration-number-type") is null) { _explicitNullValueRegistrationNumberType = default!; _explicitNullProperties?.Remove("registration-number-type"); }
+            else if (parseNode.GetChildNode("registration-number-type") is { } nullNodeRegistrationNumberType && nullNodeRegistrationNumberType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RegistrationNumberType = null;
             if (parseNode.GetChildNode("ubos") is null) { _explicitNullValueUbos = default!; _explicitNullProperties?.Remove("ubos"); }
             else if (parseNode.GetChildNode("ubos") is { } nullNodeUbos && nullNodeUbos.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Ubos = null;
         }
@@ -93,6 +95,16 @@ namespace Soenneker.Persona.OpenApiClient.Models
         public string RegistrationNumber { get => _explicitNullValueRegistrationNumber; set { _explicitNullValueRegistrationNumber = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("registration-number"); else _explicitNullProperties?.Remove("registration-number"); } }
         private string _explicitNullValueRegistrationNumber = default!;
 #endif
+        /// <summary>Issuing registry of registration-number. For Canada: CA_FEDERAL (Corporations Canada) or CA_&lt;province/territory code&gt; from the issuing registry; null otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RegistrationNumberType { get => _explicitNullValueRegistrationNumberType; set { _explicitNullValueRegistrationNumberType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("registration-number-type"); else _explicitNullProperties?.Remove("registration-number-type"); } }
+        private string? _explicitNullValueRegistrationNumberType = default!;
+#nullable restore
+#else
+        public string RegistrationNumberType { get => _explicitNullValueRegistrationNumberType; set { _explicitNullValueRegistrationNumberType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("registration-number-type"); else _explicitNullProperties?.Remove("registration-number-type"); } }
+        private string _explicitNullValueRegistrationNumberType = default!;
+#endif
         /// <summary>Ultimate Beneficial Owners. Only populated when the report template opts in.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -119,7 +131,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "addresses", n => { Addresses = n.GetCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessSearchAttributesAllOf2ResultBusinessesItemAddressesItem>(global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessSearchAttributesAllOf2ResultBusinessesItemAddressesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "business-name", n => { BusinessName = n.GetStringValue(); } },
@@ -127,6 +139,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
                 { "entity-type", n => { EntityType = n.GetStringValue(); } },
                 { "incorporation-date", n => { IncorporationDate = n.GetStringValue(); } },
                 { "registration-number", n => { RegistrationNumber = n.GetStringValue(); } },
+                { "registration-number-type", n => { RegistrationNumberType = n.GetStringValue(); } },
                 { "ubos", n => { Ubos = n.GetCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessSearchAttributesAllOf2ResultBusinessesItemUbosItem>(global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessSearchAttributesAllOf2ResultBusinessesItemUbosItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -143,6 +156,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
             writer.WriteStringValue("entity-type", EntityType);
             writer.WriteStringValue("incorporation-date", IncorporationDate);
             writer.WriteStringValue("registration-number", RegistrationNumber);
+            writer.WriteStringValue("registration-number-type", RegistrationNumberType);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessSearchAttributesAllOf2ResultBusinessesItemUbosItem>("ubos", Ubos);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

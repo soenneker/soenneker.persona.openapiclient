@@ -48,6 +48,8 @@ namespace Soenneker.Persona.OpenApiClient.Models
             else if (parseNode.GetChildNode("id-expiry-date") is { } nullNodeIdExpiryDate && nullNodeIdExpiryDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IdExpiryDate = null;
             if (parseNode.GetChildNode("id-picture") is null) { _explicitNullValueIdPicture = default!; _explicitNullProperties?.Remove("id-picture"); }
             else if (parseNode.GetChildNode("id-picture") is { } nullNodeIdPicture && nullNodeIdPicture.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IdPicture = null;
+            if (parseNode.GetChildNode("its-me-subject") is null) { _explicitNullValueItsMeSubject = default!; _explicitNullProperties?.Remove("its-me-subject"); }
+            else if (parseNode.GetChildNode("its-me-subject") is { } nullNodeItsMeSubject && nullNodeItsMeSubject.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ItsMeSubject = null;
             if (parseNode.GetChildNode("language") is null) { _explicitNullValueLanguage = default!; _explicitNullProperties?.Remove("language"); }
             else if (parseNode.GetChildNode("language") is { } nullNodeLanguage && nullNodeLanguage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Language = null;
             if (parseNode.GetChildNode("name-first") is null) { _explicitNullValueNameFirst = default!; _explicitNullProperties?.Remove("name-first"); }
@@ -72,6 +74,8 @@ namespace Soenneker.Persona.OpenApiClient.Models
             else if (parseNode.GetChildNode("submitted-at-ts") is { } nullNodeSubmittedAtTs && nullNodeSubmittedAtTs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SubmittedAtTs = null;
             if (parseNode.GetChildNode("tags") is null) { _explicitNullValueTags = default!; _explicitNullProperties?.Remove("tags"); }
             else if (parseNode.GetChildNode("tags") is { } nullNodeTags && nullNodeTags.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tags = null;
+            if (parseNode.GetChildNode("tier") is null) { _explicitNullValueTier = default!; _explicitNullProperties?.Remove("tier"); }
+            else if (parseNode.GetChildNode("tier") is { } nullNodeTier && nullNodeTier.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tier = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -184,6 +188,16 @@ namespace Soenneker.Persona.OpenApiClient.Models
         public string IdPicture { get => _explicitNullValueIdPicture; set { _explicitNullValueIdPicture = value; AdditionalData?.Remove("id-picture"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id-picture"); else _explicitNullProperties?.Remove("id-picture"); } }
         private string _explicitNullValueIdPicture = default!;
 #endif
+        /// <summary>Pseudonymous itsme subject identifier. Only returned for verifications on the `basic` tier; it is not a national identification number.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ItsMeSubject { get => _explicitNullValueItsMeSubject; set { _explicitNullValueItsMeSubject = value; AdditionalData?.Remove("its-me-subject"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("its-me-subject"); else _explicitNullProperties?.Remove("its-me-subject"); } }
+        private string? _explicitNullValueItsMeSubject = default!;
+#nullable restore
+#else
+        public string ItsMeSubject { get => _explicitNullValueItsMeSubject; set { _explicitNullValueItsMeSubject = value; AdditionalData?.Remove("its-me-subject"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("its-me-subject"); else _explicitNullProperties?.Remove("its-me-subject"); } }
+        private string _explicitNullValueItsMeSubject = default!;
+#endif
         /// <summary>The language property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -283,6 +297,16 @@ namespace Soenneker.Persona.OpenApiClient.Models
         public List<string> Tags { get => _explicitNullValueTags; set { _explicitNullValueTags = value; AdditionalData?.Remove("tags"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tags"); else _explicitNullProperties?.Remove("tags"); } }
         private List<string> _explicitNullValueTags = default!;
 #endif
+        /// <summary>The itsme tier this verification ran on, either `basic` or `full`. Verifications created before tiers existed ran on `full`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Tier { get => _explicitNullValueTier; set { _explicitNullValueTier = value; AdditionalData?.Remove("tier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tier"); else _explicitNullProperties?.Remove("tier"); } }
+        private string? _explicitNullValueTier = default!;
+#nullable restore
+#else
+        public string Tier { get => _explicitNullValueTier; set { _explicitNullValueTier = value; AdditionalData?.Remove("tier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tier"); else _explicitNullProperties?.Remove("tier"); } }
+        private string _explicitNullValueTier = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Persona.OpenApiClient.Models.VerificationDigitalIdItsMeAttributes"/> and sets the default values.
         /// </summary>
@@ -306,7 +330,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(27)
+            return new Dictionary<string, Action<IParseNode>>(29)
             {
                 { "address", n => { Address = n.GetStringValue(); } },
                 { "birth-place", n => { BirthPlace = n.GetStringValue(); } },
@@ -323,6 +347,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
                 { "id-expiry-date", n => { IdExpiryDate = n.GetDateValue(); } },
                 { "id-picture", n => { IdPicture = n.GetStringValue(); } },
                 { "identification-number", n => { IdentificationNumber = n.GetStringValue(); } },
+                { "its-me-subject", n => { ItsMeSubject = n.GetStringValue(); } },
                 { "language", n => { Language = n.GetStringValue(); } },
                 { "name-first", n => { NameFirst = n.GetStringValue(); } },
                 { "name-last", n => { NameLast = n.GetStringValue(); } },
@@ -335,6 +360,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
                 { "submitted-at", n => { SubmittedAt = n.GetDateTimeOffsetValue(); } },
                 { "submitted-at-ts", n => { SubmittedAtTs = n.GetIntValue(); } },
                 { "tags", n => { Tags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "tier", n => { Tier = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -359,6 +385,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
             writer.WriteStringValue("identification-number", IdentificationNumber);
             writer.WriteDateValue("id-expiry-date", IdExpiryDate);
             writer.WriteStringValue("id-picture", IdPicture);
+            writer.WriteStringValue("its-me-subject", ItsMeSubject);
             writer.WriteStringValue("language", Language);
             writer.WriteStringValue("name-first", NameFirst);
             writer.WriteStringValue("name-last", NameLast);
@@ -371,6 +398,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("submitted-at", SubmittedAt);
             writer.WriteIntValue("submitted-at-ts", SubmittedAtTs);
             writer.WriteCollectionOfPrimitiveValues<string>("tags", Tags);
+            writer.WriteStringValue("tier", Tier);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

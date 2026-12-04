@@ -9,7 +9,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class UpdateACaseRequestDataAttributes : IParsable
+    public partial class UpdateACaseJsonRequestDataAttributes : IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -28,12 +28,12 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <summary>List of PDF and image files to add to this case.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesAttachmentsItem>? Attachments { get => _explicitNullValueAttachments; set { _explicitNullValueAttachments = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attachments"); else _explicitNullProperties?.Remove("attachments"); } }
-        private List<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesAttachmentsItem>? _explicitNullValueAttachments = default!;
+        public List<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesAttachmentsItem>? Attachments { get => _explicitNullValueAttachments; set { _explicitNullValueAttachments = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attachments"); else _explicitNullProperties?.Remove("attachments"); } }
+        private List<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesAttachmentsItem>? _explicitNullValueAttachments = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesAttachmentsItem> Attachments { get => _explicitNullValueAttachments; set { _explicitNullValueAttachments = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attachments"); else _explicitNullProperties?.Remove("attachments"); } }
-        private List<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesAttachmentsItem> _explicitNullValueAttachments = default!;
+        public List<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesAttachmentsItem> Attachments { get => _explicitNullValueAttachments; set { _explicitNullValueAttachments = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attachments"); else _explicitNullProperties?.Remove("attachments"); } }
+        private List<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesAttachmentsItem> _explicitNullValueAttachments = default!;
 #endif
         /// <summary>ID of the case queue to put this case in. Set to null to remove case from case queue.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -48,22 +48,22 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <summary>JSON key-value pairs of field name to field value. Schema is defined by your Case Template.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesFields? Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
-        private global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesFields? _explicitNullValueFields = default!;
+        public global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesFieldsProperty? Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
+        private global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesFieldsProperty? _explicitNullValueFields = default!;
 #nullable restore
 #else
-        public global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesFields Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
-        private global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesFields _explicitNullValueFields = default!;
+        public global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesFieldsProperty Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
+        private global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesFieldsProperty _explicitNullValueFields = default!;
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributes"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributes"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributes CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributes CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributes(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributes(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -73,9 +73,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "attachments", n => { Attachments = n.GetCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesAttachmentsItem>(global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesAttachmentsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "attachments", n => { Attachments = n.GetCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesAttachmentsItem>(global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesAttachmentsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "case-queue-id", n => { CaseQueueId = n.GetStringValue(); } },
-                { "fields", n => { Fields = n.GetObjectValue<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesFields>(global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesFields.CreateFromDiscriminatorValue); } },
+                { "fields", n => { Fields = n.GetObjectValue<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesFieldsProperty>(global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesFieldsProperty.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -85,9 +85,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesAttachmentsItem>("attachments", Attachments);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesAttachmentsItem>("attachments", Attachments);
             writer.WriteStringValue("case-queue-id", CaseQueueId);
-            writer.WriteObjectValue<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequestDataAttributesFields>("fields", Fields);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteObjectValue<global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequestDataAttributesFieldsProperty>("fields", Fields);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

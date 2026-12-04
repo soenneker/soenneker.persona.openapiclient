@@ -174,11 +174,11 @@ namespace Soenneker.Persona.OpenApiClient.Cases.Item
         /// <exception cref="global::Soenneker.Persona.OpenApiClient.Models.TooManyRequestsResponse">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Persona.OpenApiClient.Models.UpdateACase200Response?> PatchAsync(global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequest body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Cases.Item.WithCaseItemRequestBuilder.WithCaseItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Persona.OpenApiClient.Models.UpdateACase200Response?> PatchAsync(global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequest body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Cases.Item.WithCaseItemRequestBuilder.WithCaseItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Persona.OpenApiClient.Models.UpdateACase200Response> PatchAsync(global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequest body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Cases.Item.WithCaseItemRequestBuilder.WithCaseItemRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Persona.OpenApiClient.Models.UpdateACase200Response> PatchAsync(global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequest body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Cases.Item.WithCaseItemRequestBuilder.WithCaseItemRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -243,11 +243,11 @@ namespace Soenneker.Persona.OpenApiClient.Cases.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPatchRequestInformation(global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequest body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Cases.Item.WithCaseItemRequestBuilder.WithCaseItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequest body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Cases.Item.WithCaseItemRequestBuilder.WithCaseItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPatchRequestInformation(global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseRequest body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Cases.Item.WithCaseItemRequestBuilder.WithCaseItemRequestBuilderPatchQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Soenneker.Persona.OpenApiClient.Models.UpdateACaseJsonRequest body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Cases.Item.WithCaseItemRequestBuilder.WithCaseItemRequestBuilderPatchQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));

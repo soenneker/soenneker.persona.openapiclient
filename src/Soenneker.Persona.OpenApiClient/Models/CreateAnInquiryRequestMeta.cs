@@ -33,6 +33,10 @@ namespace Soenneker.Persona.OpenApiClient.Models
             else if (parseNode.GetChildNode("expiration-after-resume-interval-seconds") is { } nullNodeExpirationAfterResumeIntervalSeconds && nullNodeExpirationAfterResumeIntervalSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpirationAfterResumeIntervalSeconds = null;
             if (parseNode.GetChildNode("expiration-after-start-interval-seconds") is null) { _explicitNullValueExpirationAfterStartIntervalSeconds = default!; _explicitNullProperties?.Remove("expiration-after-start-interval-seconds"); }
             else if (parseNode.GetChildNode("expiration-after-start-interval-seconds") is { } nullNodeExpirationAfterStartIntervalSeconds && nullNodeExpirationAfterStartIntervalSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpirationAfterStartIntervalSeconds = null;
+            if (parseNode.GetChildNode("ios-app-attest-bundle-id") is null) { _explicitNullValueIosAppAttestBundleId = default!; _explicitNullProperties?.Remove("ios-app-attest-bundle-id"); }
+            else if (parseNode.GetChildNode("ios-app-attest-bundle-id") is { } nullNodeIosAppAttestBundleId && nullNodeIosAppAttestBundleId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IosAppAttestBundleId = null;
+            if (parseNode.GetChildNode("ios-app-attest-team-id") is null) { _explicitNullValueIosAppAttestTeamId = default!; _explicitNullProperties?.Remove("ios-app-attest-team-id"); }
+            else if (parseNode.GetChildNode("ios-app-attest-team-id") is { } nullNodeIosAppAttestTeamId && nullNodeIosAppAttestTeamId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IosAppAttestTeamId = null;
             if (parseNode.GetChildNode("one-time-link-expiration-seconds") is null) { _explicitNullValueOneTimeLinkExpirationSeconds = default!; _explicitNullProperties?.Remove("one-time-link-expiration-seconds"); }
             else if (parseNode.GetChildNode("one-time-link-expiration-seconds") is { } nullNodeOneTimeLinkExpirationSeconds && nullNodeOneTimeLinkExpirationSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OneTimeLinkExpirationSeconds = null;
         }
@@ -75,6 +79,26 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <summary>Time interval from inquiry start after which an Inquiry expires and the flow can no longer be accessed. Overrides value set at the template level.</summary>
         public int? ExpirationAfterStartIntervalSeconds { get => _explicitNullValueExpirationAfterStartIntervalSeconds; set { _explicitNullValueExpirationAfterStartIntervalSeconds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expiration-after-start-interval-seconds"); else _explicitNullProperties?.Remove("expiration-after-start-interval-seconds"); } }
         private int? _explicitNullValueExpirationAfterStartIntervalSeconds = default!;
+        /// <summary>iOS app bundle ID used to verify iOS App Attest assertions for this inquiry. Overrides the value set on the inquiry template.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? IosAppAttestBundleId { get => _explicitNullValueIosAppAttestBundleId; set { _explicitNullValueIosAppAttestBundleId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ios-app-attest-bundle-id"); else _explicitNullProperties?.Remove("ios-app-attest-bundle-id"); } }
+        private string? _explicitNullValueIosAppAttestBundleId = default!;
+#nullable restore
+#else
+        public string IosAppAttestBundleId { get => _explicitNullValueIosAppAttestBundleId; set { _explicitNullValueIosAppAttestBundleId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ios-app-attest-bundle-id"); else _explicitNullProperties?.Remove("ios-app-attest-bundle-id"); } }
+        private string _explicitNullValueIosAppAttestBundleId = default!;
+#endif
+        /// <summary>Apple Developer Team ID used to verify iOS App Attest assertions for this inquiry. Overrides the value set on the inquiry template.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? IosAppAttestTeamId { get => _explicitNullValueIosAppAttestTeamId; set { _explicitNullValueIosAppAttestTeamId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ios-app-attest-team-id"); else _explicitNullProperties?.Remove("ios-app-attest-team-id"); } }
+        private string? _explicitNullValueIosAppAttestTeamId = default!;
+#nullable restore
+#else
+        public string IosAppAttestTeamId { get => _explicitNullValueIosAppAttestTeamId; set { _explicitNullValueIosAppAttestTeamId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ios-app-attest-team-id"); else _explicitNullProperties?.Remove("ios-app-attest-team-id"); } }
+        private string _explicitNullValueIosAppAttestTeamId = default!;
+#endif
         /// <summary>Time interval after which Device Handoff one time links expire. Overrides value set at the template level.</summary>
         public int? OneTimeLinkExpirationSeconds { get => _explicitNullValueOneTimeLinkExpirationSeconds; set { _explicitNullValueOneTimeLinkExpirationSeconds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("one-time-link-expiration-seconds"); else _explicitNullProperties?.Remove("one-time-link-expiration-seconds"); } }
         private int? _explicitNullValueOneTimeLinkExpirationSeconds = default!;
@@ -94,7 +118,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "auto-create-account", n => { AutoCreateAccount = n.GetBoolValue(); } },
                 { "auto-create-account-reference-id", n => { AutoCreateAccountReferenceId = n.GetStringValue(); } },
@@ -104,6 +128,8 @@ namespace Soenneker.Persona.OpenApiClient.Models
                 { "expiration-after-create-interval-seconds", n => { ExpirationAfterCreateIntervalSeconds = n.GetIntValue(); } },
                 { "expiration-after-resume-interval-seconds", n => { ExpirationAfterResumeIntervalSeconds = n.GetIntValue(); } },
                 { "expiration-after-start-interval-seconds", n => { ExpirationAfterStartIntervalSeconds = n.GetIntValue(); } },
+                { "ios-app-attest-bundle-id", n => { IosAppAttestBundleId = n.GetStringValue(); } },
+                { "ios-app-attest-team-id", n => { IosAppAttestTeamId = n.GetStringValue(); } },
                 { "one-time-link-expiration-seconds", n => { OneTimeLinkExpirationSeconds = n.GetIntValue(); } },
             };
         }
@@ -122,6 +148,8 @@ namespace Soenneker.Persona.OpenApiClient.Models
             writer.WriteIntValue("expiration-after-create-interval-seconds", ExpirationAfterCreateIntervalSeconds);
             writer.WriteIntValue("expiration-after-resume-interval-seconds", ExpirationAfterResumeIntervalSeconds);
             writer.WriteIntValue("expiration-after-start-interval-seconds", ExpirationAfterStartIntervalSeconds);
+            writer.WriteStringValue("ios-app-attest-bundle-id", IosAppAttestBundleId);
+            writer.WriteStringValue("ios-app-attest-team-id", IosAppAttestTeamId);
             writer.WriteIntValue("one-time-link-expiration-seconds", OneTimeLinkExpirationSeconds);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

@@ -5751,7 +5751,25 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateACaseRequest"
+                "$ref": "#/components/schemas/UpdateACaseJsonRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateACaseFormDataRequest"
+              },
+              "examples": {
+                "Attachment upload": {
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "attachments": [
+                          "(binary file)"
+                        ]
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -32622,6 +32640,30 @@
         "additionalProperties": false,
         "description": "A Selfie Verification"
       },
+      "CaseQueueId": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "ID of the case queue to put this case in. Set to null to remove case from case queue."
+      },
+      "Meta": {
+        "type": "object",
+        "properties": {
+          "sla-expires-in-seconds": {
+            "examples": [
+              7200,
+              null
+            ],
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Number of seconds from now when SLA expires (max of 90 days). Set to null to clear SLA."
+          }
+        },
+        "additionalProperties": false
+      },
       "Device": {
         "type": "object",
         "properties": {
@@ -35449,6 +35491,31 @@
         "type": "object",
         "additionalProperties": false,
         "description": "Unused for this event; always an empty object."
+      },
+      "UpdateACaseJsonRequest": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UpdateACaseJsonRequestData"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/UpdateACaseJsonRequestMeta"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateACaseFormDataRequest": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UpdateACaseFormDataRequestData"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Use multipart/form-data to upload attachments as files instead of base 64 encoded data."
       },
       "ImportAnAccountFormDataRequest": {
         "required": [
@@ -55709,6 +55776,41 @@
         },
         "additionalProperties": false
       },
+      "UpdateACaseJsonRequestData": {
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "$ref": "#/components/schemas/UpdateACaseJsonRequestDataAttributes"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateACaseJsonRequestMeta": {
+        "type": "object",
+        "properties": {
+          "sla-expires-in-seconds": {
+            "examples": [
+              7200,
+              null
+            ],
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Number of seconds from now when SLA expires (max of 90 days). Set to null to clear SLA."
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateACaseFormDataRequestData": {
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "$ref": "#/components/schemas/UpdateACaseFormDataRequestDataAttributes"
+          }
+        },
+        "additionalProperties": false
+      },
       "ImportAnAccountFormDataRequestData": {
         "required": [
           "attributes"
@@ -61474,6 +61576,49 @@
         },
         "description": "Configuration settings for the pipeline"
       },
+      "UpdateACaseJsonRequestDataAttributes": {
+        "type": "object",
+        "properties": {
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateACaseJsonRequestDataAttributesAttachmentsItem"
+            },
+            "description": "List of PDF and image files to add to this case."
+          },
+          "case-queue-id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "ID of the case queue to put this case in. Set to null to remove case from case queue."
+          },
+          "fields": {
+            "$ref": "#/components/schemas/UpdateACaseJsonRequestDataAttributesFieldsProperty"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateACaseFormDataRequestDataAttributes": {
+        "type": "object",
+        "properties": {
+          "attachments": {
+            "type": "array",
+            "items": {
+              "contentMediaType": "application/octet-stream",
+              "type": "string"
+            },
+            "description": "List of PDF and image files to add to this case."
+          },
+          "case-queue-id": {
+            "$ref": "#/components/schemas/CaseQueueId"
+          },
+          "fields": {
+            "$ref": "#/components/schemas/UpdateACaseFormDataRequestDataAttributesFields"
+          }
+        },
+        "additionalProperties": false
+      },
       "ImportAnAccountFormDataRequestDataAttributes": {
         "required": [
           "file"
@@ -65139,6 +65284,20 @@
         },
         "additionalProperties": false
       },
+      "UpdateACaseJsonRequestDataAttributesAttachmentsItem": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "base 64 encoded file"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Name of the file"
+          }
+        },
+        "additionalProperties": false
+      },
       "ImportAnAccountJsonRequestDataAttributesFile": {
         "type": "object",
         "properties": {
@@ -66997,18 +67156,6 @@
             "items": {
               "$ref": "#/components/schemas/CasesIncludedObjectsItem"
             }
-          }
-        },
-        "additionalProperties": false
-      },
-      "UpdateACaseRequest": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/UpdateACaseRequestData"
-          },
-          "meta": {
-            "$ref": "#/components/schemas/UpdateACaseRequestMeta"
           }
         },
         "additionalProperties": false
@@ -73645,6 +73792,24 @@
         ],
         "description": "This is a free-form object containing potentially helpful metadata on the extraction result."
       },
+      "UpdateACaseJsonRequestDataAttributesFieldsProperty": {
+        "examples": [
+          {
+            "preferred-name": "Albert"
+          }
+        ],
+        "type": "object",
+        "description": "JSON key-value pairs of field name to field value. Schema is defined by your Case Template."
+      },
+      "UpdateACaseFormDataRequestDataAttributesFields": {
+        "examples": [
+          {
+            "preferred-name": "Albert"
+          }
+        ],
+        "type": "object",
+        "description": "JSON key-value pairs of field name to field value. Schema is defined by your Case Template."
+      },
       "EventTypeAttributesPayloadDataAttributesProperty": {
         "type": "object"
       },
@@ -74284,32 +74449,6 @@
         },
         "additionalProperties": false
       },
-      "UpdateACaseRequestData": {
-        "type": "object",
-        "properties": {
-          "attributes": {
-            "$ref": "#/components/schemas/UpdateACaseRequestDataAttributes"
-          }
-        },
-        "additionalProperties": false
-      },
-      "UpdateACaseRequestMeta": {
-        "type": "object",
-        "properties": {
-          "sla-expires-in-seconds": {
-            "examples": [
-              7200,
-              null
-            ],
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "Number of seconds from now when SLA expires (max of 90 days). Set to null to clear SLA."
-          }
-        },
-        "additionalProperties": false
-      },
       "AddPersonaObjectsRequestMeta": {
         "type": "object",
         "properties": {
@@ -74800,6 +74939,14 @@
               "integer"
             ],
             "description": "Time interval after which Device Handoff one time links expire. Overrides value set at the template level."
+          },
+          "ios-app-attest-team-id": {
+            "type": "string",
+            "description": "Apple Developer Team ID used to verify iOS App Attest assertions for this inquiry. Overrides the value set on the inquiry template."
+          },
+          "ios-app-attest-bundle-id": {
+            "type": "string",
+            "description": "iOS app bundle ID used to verify iOS App Attest assertions for this inquiry. Overrides the value set on the inquiry template."
           }
         },
         "additionalProperties": false
@@ -79526,29 +79673,6 @@
         "additionalProperties": false,
         "description": "Properties can include Case Template ID, creator email address, and fields configured on your Case Template."
       },
-      "UpdateACaseRequestDataAttributes": {
-        "type": "object",
-        "properties": {
-          "attachments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UpdateACaseRequestDataAttributesAttachmentsItem"
-            },
-            "description": "List of PDF and image files to add to this case."
-          },
-          "case-queue-id": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "ID of the case queue to put this case in. Set to null to remove case from case queue."
-          },
-          "fields": {
-            "$ref": "#/components/schemas/UpdateACaseRequestDataAttributesFields"
-          }
-        },
-        "additionalProperties": false
-      },
       "CreateAGraphQueryRequestDataAttributes": {
         "required": [
           "graph-query-template-id"
@@ -83523,29 +83647,6 @@
         "type": "object"
       },
       "CreateACaseRequestDataAttributesFields": {
-        "examples": [
-          {
-            "preferred-name": "Albert"
-          }
-        ],
-        "type": "object",
-        "description": "JSON key-value pairs of field name to field value. Schema is defined by your Case Template."
-      },
-      "UpdateACaseRequestDataAttributesAttachmentsItem": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "string",
-            "description": "base 64 encoded file"
-          },
-          "filename": {
-            "type": "string",
-            "description": "Name of the file"
-          }
-        },
-        "additionalProperties": false
-      },
-      "UpdateACaseRequestDataAttributesFields": {
         "examples": [
           {
             "preferred-name": "Albert"
@@ -137597,6 +137698,15 @@
         "$ref": "#/components/schemas/CasesIncludedObjectsItem"
       }
     },
+    "Fields": {
+      "examples": [
+        {
+          "preferred-name": "Albert"
+        }
+      ],
+      "type": "object",
+      "description": "JSON key-value pairs of field name to field value. Schema is defined by your Case Template."
+    },
     "Template": {
       "type": "object",
       "properties": {
@@ -145491,6 +145601,15 @@
         "object"
       ],
       "description": "This is a free-form object containing potentially helpful metadata on the extraction result."
+    },
+    "UpdateACaseJsonRequestDataAttributesFields": {
+      "examples": [
+        {
+          "preferred-name": "Albert"
+        }
+      ],
+      "type": "object",
+      "description": "JSON key-value pairs of field name to field value. Schema is defined by your Case Template."
     },
     "EventTypeAttributesPayloadDataAttributes": {
       "type": "object"

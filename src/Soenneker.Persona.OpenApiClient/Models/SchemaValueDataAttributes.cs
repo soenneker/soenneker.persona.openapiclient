@@ -10,7 +10,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class UpdateAnAccountRequestDataAttributes : IAdditionalDataHolder, IParsable
+    public partial class SchemaValueDataAttributes : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -144,12 +144,12 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <summary>JSON key-value pairs of field name to field value. Schema is defined by your Account Type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesFields? Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; AdditionalData?.Remove("fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
-        private global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesFields? _explicitNullValueFields = default!;
+        public global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesFields? Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; AdditionalData?.Remove("fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
+        private global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesFields? _explicitNullValueFields = default!;
 #nullable restore
 #else
-        public global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesFields Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; AdditionalData?.Remove("fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
-        private global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesFields _explicitNullValueFields = default!;
+        public global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesFields Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; AdditionalData?.Remove("fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
+        private global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesFields _explicitNullValueFields = default!;
 #endif
         /// <summary>Given or first name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -204,12 +204,12 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <summary>Selfie photo.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesSelfiePhoto? SelfiePhoto { get => _explicitNullValueSelfiePhoto; set { _explicitNullValueSelfiePhoto = value; AdditionalData?.Remove("selfie-photo"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selfie-photo"); else _explicitNullProperties?.Remove("selfie-photo"); } }
-        private global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesSelfiePhoto? _explicitNullValueSelfiePhoto = default!;
+        public global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesAllOf1SelfiePhoto? SelfiePhoto { get => _explicitNullValueSelfiePhoto; set { _explicitNullValueSelfiePhoto = value; AdditionalData?.Remove("selfie-photo"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selfie-photo"); else _explicitNullProperties?.Remove("selfie-photo"); } }
+        private global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesAllOf1SelfiePhoto? _explicitNullValueSelfiePhoto = default!;
 #nullable restore
 #else
-        public global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesSelfiePhoto SelfiePhoto { get => _explicitNullValueSelfiePhoto; set { _explicitNullValueSelfiePhoto = value; AdditionalData?.Remove("selfie-photo"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selfie-photo"); else _explicitNullProperties?.Remove("selfie-photo"); } }
-        private global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesSelfiePhoto _explicitNullValueSelfiePhoto = default!;
+        public global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesAllOf1SelfiePhoto SelfiePhoto { get => _explicitNullValueSelfiePhoto; set { _explicitNullValueSelfiePhoto = value; AdditionalData?.Remove("selfie-photo"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selfie-photo"); else _explicitNullProperties?.Remove("selfie-photo"); } }
+        private global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesAllOf1SelfiePhoto _explicitNullValueSelfiePhoto = default!;
 #endif
         /// <summary>Social security number.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -232,21 +232,21 @@ namespace Soenneker.Persona.OpenApiClient.Models
         private List<string> _explicitNullValueTags = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributes"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributes"/> and sets the default values.
         /// </summary>
-        public UpdateAnAccountRequestDataAttributes()
+        public SchemaValueDataAttributes()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributes"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributes"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributes CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributes CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributes(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributes(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -265,13 +265,13 @@ namespace Soenneker.Persona.OpenApiClient.Models
                 { "birthdate", n => { Birthdate = n.GetDateValue(); } },
                 { "country-code", n => { CountryCode = n.GetStringValue(); } },
                 { "email-address", n => { EmailAddress = n.GetStringValue(); } },
-                { "fields", n => { Fields = n.GetObjectValue<global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesFields>(global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesFields.CreateFromDiscriminatorValue); } },
+                { "fields", n => { Fields = n.GetObjectValue<global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesFields>(global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesFields.CreateFromDiscriminatorValue); } },
                 { "name-first", n => { NameFirst = n.GetStringValue(); } },
                 { "name-last", n => { NameLast = n.GetStringValue(); } },
                 { "name-middle", n => { NameMiddle = n.GetStringValue(); } },
                 { "phone-number", n => { PhoneNumber = n.GetStringValue(); } },
                 { "reference-id", n => { ReferenceId = n.GetStringValue(); } },
-                { "selfie-photo", n => { SelfiePhoto = n.GetObjectValue<global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesSelfiePhoto>(global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesSelfiePhoto.CreateFromDiscriminatorValue); } },
+                { "selfie-photo", n => { SelfiePhoto = n.GetObjectValue<global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesAllOf1SelfiePhoto>(global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesAllOf1SelfiePhoto.CreateFromDiscriminatorValue); } },
                 { "social-security-number", n => { SocialSecurityNumber = n.GetStringValue(); } },
                 { "tags", n => { Tags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
@@ -292,13 +292,13 @@ namespace Soenneker.Persona.OpenApiClient.Models
             writer.WriteDateValue("birthdate", Birthdate);
             writer.WriteStringValue("country-code", CountryCode);
             writer.WriteStringValue("email-address", EmailAddress);
-            writer.WriteObjectValue<global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesFields>("fields", Fields);
+            writer.WriteObjectValue<global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesFields>("fields", Fields);
             writer.WriteStringValue("name-first", NameFirst);
             writer.WriteStringValue("name-last", NameLast);
             writer.WriteStringValue("name-middle", NameMiddle);
             writer.WriteStringValue("phone-number", PhoneNumber);
             writer.WriteStringValue("reference-id", ReferenceId);
-            writer.WriteObjectValue<global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequestDataAttributesSelfiePhoto>("selfie-photo", SelfiePhoto);
+            writer.WriteObjectValue<global::Soenneker.Persona.OpenApiClient.Models.SchemaValueDataAttributesAllOf1SelfiePhoto>("selfie-photo", SelfiePhoto);
             writer.WriteStringValue("social-security-number", SocialSecurityNumber);
             writer.WriteCollectionOfPrimitiveValues<string>("tags", Tags);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

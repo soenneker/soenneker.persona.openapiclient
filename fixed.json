@@ -627,9 +627,27 @@
         ],
         "requestBody": {
           "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/SchemaValue"
+              },
+              "examples": {
+                "Selfie photo upload": {
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "fields": {
+                          "selfie_photo": "(binary image file)"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateAnAccountRequest"
+                "$ref": "#/components/schemas/UpdateAnAccountJsonRequest"
               }
             }
           }
@@ -30380,6 +30398,15 @@
         "additionalProperties": false,
         "description": "An Account object.\n\nNote that \u0060fields\u0060 is **not** key inflected."
       },
+      "SchemaValue": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SchemaValueData"
+          }
+        },
+        "additionalProperties": false
+      },
       "Transaction": {
         "type": "object",
         "properties": {
@@ -35465,6 +35492,28 @@
         "additionalProperties": false,
         "description": "A Workflow Version object"
       },
+      "InsightQuery": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ExporterInsightQueryType"
+          },
+          "id": {
+            "examples": [
+              "xprt_9tKqH4xVnR2bPmYwL9sTgD3c"
+            ],
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/InsightQueryAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/InsightQueryRelationships"
+          }
+        },
+        "additionalProperties": false,
+        "description": "An Insight Query export object"
+      },
       "ImporterPipelineRun": {
         "type": "object",
         "properties": {
@@ -35491,6 +35540,15 @@
         "type": "object",
         "additionalProperties": false,
         "description": "Unused for this event; always an empty object."
+      },
+      "UpdateAnAccountJsonRequest": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UpdateAnAccountJsonRequestData"
+          }
+        },
+        "additionalProperties": false
       },
       "UpdateACaseJsonRequest": {
         "type": "object",
@@ -36642,6 +36700,130 @@
           }
         },
         "additionalProperties": false
+      },
+      "SchemaValueDataAttributes": {
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "type": "object",
+        "properties": {
+          "reference-id": {
+            "type": "string",
+            "description": "Reference ID on Account, refers to an entity in your user model"
+          },
+          "account-status": {
+            "type": "string",
+            "description": "Name of the status to set on this Account."
+          },
+          "selfie-photo": {
+            "$ref": "#/components/schemas/SchemaValueDataAttributesAllOf1SelfiePhoto"
+          },
+          "tags": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of tag names to be associated with the Account."
+          },
+          "country-code": {
+            "examples": [
+              "US"
+            ],
+            "type": "string",
+            "description": "ISO 3166-1 alpha 2 country code."
+          },
+          "social-security-number": {
+            "examples": [
+              "123-45-6789"
+            ],
+            "type": "string",
+            "description": "Social security number."
+          },
+          "fields": {
+            "$ref": "#/components/schemas/SchemaValueDataAttributesFields"
+          },
+          "birthdate": {
+            "examples": [
+              "1994-04-12"
+            ],
+            "type": "string",
+            "description": "Birthdate, must be in the format \u0022YYYY-MM-DD\u0022.",
+            "format": "date"
+          },
+          "name-first": {
+            "examples": [
+              "Jane"
+            ],
+            "type": "string",
+            "description": "Given or first name."
+          },
+          "name-middle": {
+            "examples": [
+              "Marie"
+            ],
+            "type": "string",
+            "description": "Middle name."
+          },
+          "name-last": {
+            "examples": [
+              "Doe"
+            ],
+            "type": "string",
+            "description": "Family or last name."
+          },
+          "phone-number": {
+            "examples": [
+              "415-555-1234"
+            ],
+            "type": "string",
+            "description": "Phone number."
+          },
+          "email-address": {
+            "examples": [
+              "jane@doe.com"
+            ],
+            "type": "string",
+            "description": "Email address."
+          },
+          "address-street-1": {
+            "examples": [
+              "123 Main St"
+            ],
+            "type": "string",
+            "description": "Street name of residence address."
+          },
+          "address-street-2": {
+            "examples": [
+              "Apt 1"
+            ],
+            "type": "string",
+            "description": "Extension of residence address, usually apartment or suite number."
+          },
+          "address-city": {
+            "examples": [
+              "San Francisco"
+            ],
+            "type": "string",
+            "description": "City of residence address. Not all international addresses use this attribute."
+          },
+          "address-subdivision": {
+            "examples": [
+              "California"
+            ],
+            "type": "string",
+            "description": "State or subdivision of residence address. In the US, this should be the unabbreviated name. Not all international addresses use this attribute."
+          },
+          "address-postal-code": {
+            "examples": [
+              "94111"
+            ],
+            "type": "string",
+            "description": "ZIP or postal code of residence address. Not all international addresses use this attribute."
+          }
+        }
       },
       "ApiKeyWithValueAttributes": {
         "unevaluatedProperties": {
@@ -50843,6 +51025,130 @@
           }
         }
       },
+      "UpdateAnAccountJsonRequestDataAttributes": {
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "type": "object",
+        "properties": {
+          "reference-id": {
+            "type": "string",
+            "description": "Reference ID on Account, refers to an entity in your user model"
+          },
+          "account-status": {
+            "type": "string",
+            "description": "Name of the status to set on this Account."
+          },
+          "selfie-photo": {
+            "$ref": "#/components/schemas/UpdateAnAccountJsonRequestDataAttributesAllOf1SelfiePhoto"
+          },
+          "tags": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of tag names to be associated with the Account."
+          },
+          "country-code": {
+            "examples": [
+              "US"
+            ],
+            "type": "string",
+            "description": "ISO 3166-1 alpha 2 country code."
+          },
+          "social-security-number": {
+            "examples": [
+              "123-45-6789"
+            ],
+            "type": "string",
+            "description": "Social security number."
+          },
+          "fields": {
+            "$ref": "#/components/schemas/UpdateAnAccountJsonRequestDataAttributesFields"
+          },
+          "birthdate": {
+            "examples": [
+              "1994-04-12"
+            ],
+            "type": "string",
+            "description": "Birthdate, must be in the format \u0022YYYY-MM-DD\u0022.",
+            "format": "date"
+          },
+          "name-first": {
+            "examples": [
+              "Jane"
+            ],
+            "type": "string",
+            "description": "Given or first name."
+          },
+          "name-middle": {
+            "examples": [
+              "Marie"
+            ],
+            "type": "string",
+            "description": "Middle name."
+          },
+          "name-last": {
+            "examples": [
+              "Doe"
+            ],
+            "type": "string",
+            "description": "Family or last name."
+          },
+          "phone-number": {
+            "examples": [
+              "415-555-1234"
+            ],
+            "type": "string",
+            "description": "Phone number."
+          },
+          "email-address": {
+            "examples": [
+              "jane@doe.com"
+            ],
+            "type": "string",
+            "description": "Email address."
+          },
+          "address-street-1": {
+            "examples": [
+              "123 Main St"
+            ],
+            "type": "string",
+            "description": "Street name of residence address."
+          },
+          "address-street-2": {
+            "examples": [
+              "Apt 1"
+            ],
+            "type": "string",
+            "description": "Extension of residence address, usually apartment or suite number."
+          },
+          "address-city": {
+            "examples": [
+              "San Francisco"
+            ],
+            "type": "string",
+            "description": "City of residence address. Not all international addresses use this attribute."
+          },
+          "address-subdivision": {
+            "examples": [
+              "California"
+            ],
+            "type": "string",
+            "description": "State or subdivision of residence address. In the US, this should be the unabbreviated name. Not all international addresses use this attribute."
+          },
+          "address-postal-code": {
+            "examples": [
+              "94111"
+            ],
+            "type": "string",
+            "description": "ZIP or postal code of residence address. Not all international addresses use this attribute."
+          }
+        }
+      },
       "RouteCriteriaOneOf1And": {
         "oneOf": [
           {
@@ -52177,6 +52483,15 @@
         "properties": {
           "account-type": {
             "$ref": "#/components/schemas/AccountRelationshipsAccountType"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SchemaValueData": {
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "$ref": "#/components/schemas/SchemaValueDataAttributes"
           }
         },
         "additionalProperties": false
@@ -55604,6 +55919,74 @@
         },
         "additionalProperties": false
       },
+      "InsightQueryAttributes": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Possible values:\n- pending\n- processing\n- ready\n- errored\n- canceled\n- archived\n\nDo not assume this is a static enumeration; Persona may add new values in\nthe future without a versioned update."
+          },
+          "filename": {
+            "examples": [
+              "insight-query-export.zip"
+            ],
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "created-at": {
+            "examples": [
+              "2024-02-15T23:48:17.732Z"
+            ],
+            "type": "string",
+            "format": "date-time"
+          },
+          "completed-at": {
+            "examples": [
+              "2024-02-15T23:49:02.114Z"
+            ],
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "archived-at": {
+            "examples": [
+              null
+            ],
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "file": {
+            "$ref": "#/components/schemas/File"
+          },
+          "insight-query-id": {
+            "examples": [
+              "isq_Kd8mVv3RqTzP7bWnLxYcHs2A"
+            ],
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The ID of the saved Data Explorer query this export ran. Null for exports of unsaved queries."
+          }
+        },
+        "additionalProperties": false
+      },
+      "InsightQueryRelationships": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/InsightQueryRelationshipsUser"
+          }
+        },
+        "additionalProperties": false
+      },
       "ImporterPipelineRunAttributes": {
         "type": "object",
         "properties": {
@@ -55772,6 +56155,15 @@
           },
           "pipeline-config": {
             "$ref": "#/components/schemas/ImporterPipelineAttributesPipelineConfig"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateAnAccountJsonRequestData": {
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "$ref": "#/components/schemas/UpdateAnAccountJsonRequestDataAttributes"
           }
         },
         "additionalProperties": false
@@ -56123,6 +56515,16 @@
           }
         },
         "additionalProperties": false
+      },
+      "SchemaValueDataAttributesAllOf1SelfiePhoto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SchemaValueDataAttributesAllOf1SelfiePhotoData"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Selfie photo."
       },
       "ReportAdverseMediaAttributesAllOf2RelatedSourcesItem": {
         "type": "object",
@@ -59487,6 +59889,16 @@
         },
         "additionalProperties": false
       },
+      "UpdateAnAccountJsonRequestDataAttributesAllOf1SelfiePhoto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UpdateAnAccountJsonRequestDataAttributesAllOf1SelfiePhotoData"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Selfie photo."
+      },
       "RouteCriteriaOneOf4OriginOneOf2Version": {
         "required": [
           "token",
@@ -61475,6 +61887,15 @@
         },
         "additionalProperties": false
       },
+      "InsightQueryRelationshipsUser": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/InsightQueryRelationshipsUserData"
+          }
+        },
+        "additionalProperties": false
+      },
       "ImporterPipelineRunAttributesRunData": {
         "type": "object",
         "properties": {
@@ -61794,6 +62215,24 @@
           }
         },
         "additionalProperties": false
+      },
+      "SchemaValueDataAttributesAllOf1SelfiePhotoData": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Base64 encoded image"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Name of the image"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Selfie photo data, must be an image. Can also be provided as an uploaded file such as with multipart/form-data requests instead of this object. Null will remove the existing selfie photo from the Account."
       },
       "ReportAdverseMediaAttributesAllOf2RelatedSourcesItemMediaItem": {
         "type": "object",
@@ -63779,6 +64218,24 @@
         },
         "additionalProperties": false
       },
+      "UpdateAnAccountJsonRequestDataAttributesAllOf1SelfiePhotoData": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Base64 encoded image"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Name of the image"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Selfie photo data, must be an image. Can also be provided as an uploaded file such as with multipart/form-data requests instead of this object. Null will remove the existing selfie photo from the Account."
+      },
       "AccountTypeRelationshipsAccountStatusesDataItem": {
         "type": "object",
         "properties": {
@@ -65269,6 +65726,24 @@
         },
         "additionalProperties": false
       },
+      "InsightQueryRelationshipsUserData": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "id": {
+            "examples": [
+              "user_3VghhbvDc7UuUNT8uZrqZjsk"
+            ],
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/InsightQueryRelationshipsUserDataType"
+          }
+        },
+        "additionalProperties": false
+      },
       "ImporterPipelineRunRelationshipsImporterPipelineData": {
         "type": "object",
         "properties": {
@@ -66391,15 +66866,6 @@
             "items": {
               "$ref": "#/components/schemas/AccountsIncludedObjectsItem"
             }
-          }
-        },
-        "additionalProperties": false
-      },
-      "UpdateAnAccountRequest": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/UpdateAnAccountRequestData"
           }
         },
         "additionalProperties": false
@@ -70009,6 +70475,15 @@
         },
         "additionalProperties": false
       },
+      "WebhookExporterInsightQueryReadyRequest": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/WebhookExporterInsightQueryReadyRequestData"
+          }
+        },
+        "additionalProperties": false
+      },
       "WebhookGraphQueryCancelledRequest": {
         "type": "object",
         "properties": {
@@ -73600,6 +74075,10 @@
         "type": "object",
         "description": "A JSON Schema document (Draft 7 syntax) describing the shape of values\nstored in this field. Synthesized server-side by some verification\ntypes (e.g. \u0060government-id\u0060 writes a map of national identification\nnumbers); the schema is informational and may evolve without a\nversioned update."
       },
+      "SchemaValueDataAttributesFields": {
+        "type": "object",
+        "description": "JSON key-value pairs of field name to field value. Schema is defined by your Account Type."
+      },
       "ReportAdverseMediaAttributesIgnoreListMedia": {
         "type": "object"
       },
@@ -73670,6 +74149,10 @@
           "$ref": "#/components/schemas/VerificationJpMyNumberNfcScanAttributesAllOf2VehicleClassesAdditionalProperties"
         },
         "description": "Vehicle classes the bearer is licensed for, extracted from a scanned driver\u0027s license."
+      },
+      "UpdateAnAccountJsonRequestDataAttributesFields": {
+        "type": "object",
+        "description": "JSON key-value pairs of field name to field value. Schema is defined by your Account Type."
       },
       "TransactionAttributesFieldsProperty": {
         "type": "object",
@@ -73877,15 +74360,6 @@
               "string"
             ],
             "description": "The field name to use for upserting the account. This field must be unique across all accounts for the given account type."
-          }
-        },
-        "additionalProperties": false
-      },
-      "UpdateAnAccountRequestData": {
-        "type": "object",
-        "properties": {
-          "attributes": {
-            "$ref": "#/components/schemas/UpdateAnAccountRequestDataAttributes"
           }
         },
         "additionalProperties": false
@@ -76855,6 +77329,27 @@
           }
         }
       },
+      "WebhookExporterInsightQueryReadyRequestData": {
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/WebhookBodySharedDataType"
+          },
+          "id": {
+            "examples": [
+              "evt_ABC123"
+            ],
+            "type": "string",
+            "description": "Unique identifier for this Event. Starts with \u0060evt_\u0060."
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/WebhookExporterInsightQueryReadyRequestDataAttributes"
+          }
+        }
+      },
       "WebhookGraphQueryCancelledRequestData": {
         "unevaluatedProperties": {
           "not": {}
@@ -79372,130 +79867,6 @@
           }
         }
       },
-      "UpdateAnAccountRequestDataAttributes": {
-        "unevaluatedProperties": {
-          "not": {}
-        },
-        "type": "object",
-        "properties": {
-          "reference-id": {
-            "type": "string",
-            "description": "Reference ID on Account, refers to an entity in your user model"
-          },
-          "account-status": {
-            "type": "string",
-            "description": "Name of the status to set on this Account."
-          },
-          "selfie-photo": {
-            "$ref": "#/components/schemas/UpdateAnAccountRequestDataAttributesSelfiePhoto"
-          },
-          "tags": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "type": "string"
-            },
-            "description": "A list of tag names to be associated with the Account."
-          },
-          "country-code": {
-            "examples": [
-              "US"
-            ],
-            "type": "string",
-            "description": "ISO 3166-1 alpha 2 country code."
-          },
-          "social-security-number": {
-            "examples": [
-              "123-45-6789"
-            ],
-            "type": "string",
-            "description": "Social security number."
-          },
-          "fields": {
-            "$ref": "#/components/schemas/UpdateAnAccountRequestDataAttributesFields"
-          },
-          "birthdate": {
-            "examples": [
-              "1994-04-12"
-            ],
-            "type": "string",
-            "description": "Birthdate, must be in the format \u0022YYYY-MM-DD\u0022.",
-            "format": "date"
-          },
-          "name-first": {
-            "examples": [
-              "Jane"
-            ],
-            "type": "string",
-            "description": "Given or first name."
-          },
-          "name-middle": {
-            "examples": [
-              "Marie"
-            ],
-            "type": "string",
-            "description": "Middle name."
-          },
-          "name-last": {
-            "examples": [
-              "Doe"
-            ],
-            "type": "string",
-            "description": "Family or last name."
-          },
-          "phone-number": {
-            "examples": [
-              "415-555-1234"
-            ],
-            "type": "string",
-            "description": "Phone number."
-          },
-          "email-address": {
-            "examples": [
-              "jane@doe.com"
-            ],
-            "type": "string",
-            "description": "Email address."
-          },
-          "address-street-1": {
-            "examples": [
-              "123 Main St"
-            ],
-            "type": "string",
-            "description": "Street name of residence address."
-          },
-          "address-street-2": {
-            "examples": [
-              "Apt 1"
-            ],
-            "type": "string",
-            "description": "Extension of residence address, usually apartment or suite number."
-          },
-          "address-city": {
-            "examples": [
-              "San Francisco"
-            ],
-            "type": "string",
-            "description": "City of residence address. Not all international addresses use this attribute."
-          },
-          "address-subdivision": {
-            "examples": [
-              "California"
-            ],
-            "type": "string",
-            "description": "State or subdivision of residence address. In the US, this should be the unabbreviated name. Not all international addresses use this attribute."
-          },
-          "address-postal-code": {
-            "examples": [
-              "94111"
-            ],
-            "type": "string",
-            "description": "ZIP or postal code of residence address. Not all international addresses use this attribute."
-          }
-        }
-      },
       "RunAccountActionRequestDataParameters": {
         "type": "object",
         "description": "Parameters required by the account action. File values must be uploaded as an object with \u0060filename\u0060 and base64-encoded \u0060data\u0060; references to existing stored files are rejected with a 400."
@@ -81119,6 +81490,28 @@
           },
           "payload": {
             "$ref": "#/components/schemas/WebhookDocumentPendingRequestDataAttributesPayload"
+          },
+          "created-at": {
+            "examples": [
+              "2023-09-21T18:29:40.000Z"
+            ],
+            "type": "string",
+            "description": "Datetime when the event was created.",
+            "format": "date-time"
+          }
+        }
+      },
+      "WebhookExporterInsightQueryReadyRequestDataAttributes": {
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/ExporterInsightQueryReadyName"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/WebhookExporterInsightQueryReadyRequestDataAttributesPayload"
           },
           "created-at": {
             "examples": [
@@ -83622,20 +84015,6 @@
         "type": "object",
         "description": "JSON key-value pairs of field name to field value. Schema is defined by your Account Type."
       },
-      "UpdateAnAccountRequestDataAttributesSelfiePhoto": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/UpdateAnAccountRequestDataAttributesSelfiePhotoData"
-          }
-        },
-        "additionalProperties": false,
-        "description": "Selfie photo."
-      },
-      "UpdateAnAccountRequestDataAttributesFields": {
-        "type": "object",
-        "description": "JSON key-value pairs of field name to field value. Schema is defined by your Account Type."
-      },
       "CreateABatchJobRequestDataAttributesRowsItem": {
         "examples": [
           {
@@ -84356,6 +84735,15 @@
               "$ref": "#/components/schemas/DocumentIncludedObjectsItem"
             },
             "description": "Objects that _may_ be returned if specified via the \u0060include\u0060 query parameter in the request."
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebhookExporterInsightQueryReadyRequestDataAttributesPayload": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/InsightQuery"
           }
         },
         "additionalProperties": false
@@ -86197,24 +86585,6 @@
         },
         "additionalProperties": false,
         "description": "Selfie photo data, must be an image. Can also be provided as an uploaded file such as with multipart/form-data requests instead of this object."
-      },
-      "UpdateAnAccountRequestDataAttributesSelfiePhotoData": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "properties": {
-          "data": {
-            "type": "string",
-            "description": "Base64 encoded image"
-          },
-          "filename": {
-            "type": "string",
-            "description": "Name of the image"
-          }
-        },
-        "additionalProperties": false,
-        "description": "Selfie photo data, must be an image. Can also be provided as an uploaded file such as with multipart/form-data requests instead of this object. Null will remove the existing selfie photo from the Account."
       },
       "RetrieveInquiryTemplateTranslations200ResponseDataAttributesTranslationsItemLocaleValuesItem": {
         "required": [
@@ -88428,6 +88798,23 @@
           ]
         }
       },
+      "ExporterInsightQueryType": {
+        "enum": [
+          "exporter/insight-query"
+        ],
+        "type": "string",
+        "x-client-original-const": "exporter/insight-query",
+        "x-ms-enum": {
+          "name": "ExporterInsightQueryType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "exporter/insight-query",
+              "name": "ExporterInsightQuery"
+            }
+          ]
+        }
+      },
       "ImporterPipelineRunType": {
         "enum": [
           "importer-pipeline-run"
@@ -88663,6 +89050,7 @@
           "document.pending",
           "document.processed",
           "document.submitted",
+          "exporter/insight-query.ready",
           "filing.created",
           "filing.filed",
           "graph-query.cancelled",
@@ -89075,6 +89463,10 @@
             {
               "value": "document.submitted",
               "name": "DocumentSubmitted"
+            },
+            {
+              "value": "exporter/insight-query.ready",
+              "name": "ExporterInsightQueryReady"
             },
             {
               "value": "filing.created",
@@ -91853,6 +92245,23 @@
           ]
         }
       },
+      "InsightQueryRelationshipsUserDataType": {
+        "enum": [
+          "user"
+        ],
+        "type": "string",
+        "x-client-original-const": "user",
+        "x-ms-enum": {
+          "name": "InsightQueryRelationshipsUserDataType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            }
+          ]
+        }
+      },
       "ImporterPipelineRunRelationshipsImporterPipelineDataType": {
         "enum": [
           "importer-pipeline"
@@ -92427,6 +92836,23 @@
             {
               "value": "document.pending",
               "name": "DocumentPending"
+            }
+          ]
+        }
+      },
+      "ExporterInsightQueryReadyName": {
+        "enum": [
+          "exporter/insight-query.ready"
+        ],
+        "type": "string",
+        "x-client-original-const": "exporter/insight-query.ready",
+        "x-ms-enum": {
+          "name": "ExporterInsightQueryReadyName",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "exporter/insight-query.ready",
+              "name": "ExporterInsightQueryReady"
             }
           ]
         }
@@ -118816,6 +119242,45 @@
           }
         }
       },
+      "exporter-insight-query-ready-webhook-body": {
+        "value": {
+          "data": {
+            "type": "event",
+            "id": "evt_7KqH4xVnR2bPmYwL9sTgD3cE",
+            "attributes": {
+              "name": "exporter/insight-query.ready",
+              "payload": {
+                "data": {
+                  "type": "exporter/insight-query",
+                  "id": "xprt_9tKqH4xVnR2bPmYwL9sTgD3c",
+                  "attributes": {
+                    "status": "ready",
+                    "filename": "insight-query.csv.gz",
+                    "created-at": "2024-02-15T23:48:17.732Z",
+                    "completed-at": "2024-02-15T23:49:02.114Z",
+                    "archived-at": null,
+                    "file": {
+                      "filename": "insight-query.csv.gz",
+                      "url": "https://files.withpersona.com/insight-query.csv.gz?access_token=ACCESS_TOKEN\u0026disposition=attachment\u0026streaming=true",
+                      "byte-size": 248193
+                    },
+                    "insight-query-id": "isq_Kd8mVv3RqTzP7bWnLxYcHs2A"
+                  },
+                  "relationships": {
+                    "user": {
+                      "data": {
+                        "type": "user",
+                        "id": "user_3VghhbvDc7UuUNT8uZrqZjsk"
+                      }
+                    }
+                  }
+                }
+              },
+              "created-at": "2024-02-15T23:49:02.114Z"
+            }
+          }
+        }
+      },
       "graph-query-cancelled-webhook-body": {
         "value": {
           "data": {
@@ -131107,6 +131572,55 @@
         "x-persona-product": "Documents"
       }
     },
+    "exporter/insight-query.ready": {
+      "post": {
+        "tags": [
+          "Exporter events"
+        ],
+        "summary": "Insight Query export ready",
+        "description": "Webhook for the \u0060exporter/insight-query.ready\u0060 event. For more info see [Webhooks Overview](https://docs.withpersona.com/webhooks).",
+        "operationId": "WebhookExporterInsightQueryReady",
+        "parameters": [
+          {
+            "description": "Header. An HMAC that you should use to check that requests are authentic. Compare this value with your own digest, computed from the request body and your webhook secret. For more info see [Webhook Best Practices](https://docs.withpersona.com/webhooks-best-practices).",
+            "$ref": "#/components/parameters/persona-signature-header"
+          },
+          {
+            "description": "The number of times that Persona has attempted to deliver this webhook. This value is incremented each time Persona attempts to deliver the webhook, regardless of whether the delivery was successful.",
+            "$ref": "#/components/parameters/persona-webhook-attempts-made"
+          },
+          {
+            "description": "The number of times that Persona will attempt to deliver this webhook. This value is decremented each time Persona attempts to deliver the webhook.",
+            "$ref": "#/components/parameters/persona-webhook-attempts-left"
+          },
+          {
+            "description": "The time at which Persona first attempted to deliver this webhook. This value is a Unix timestamp in seconds.",
+            "$ref": "#/components/parameters/persona-webhook-first-attempted-at"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookExporterInsightQueryReadyRequest"
+              },
+              "examples": {
+                "Example Body": {
+                  "$ref": "#/components/examples/exporter-insight-query-ready-webhook-body"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 2xx status code to indicate that the data was received successfully. Any other status will trigger retries. For more info see [Retry Logic](https://docs.withpersona.com/webhooks#retry-logic).",
+            "$ref": "#/components/responses/success"
+          }
+        },
+        "x-persona-product": "Exporters"
+      }
+    },
     "graph-query.cancelled": {
       "post": {
         "tags": [
@@ -140258,6 +140772,127 @@
         }
       }
     },
+    "SchemaValueDataAttributesAllOf1": {
+      "type": "object",
+      "properties": {
+        "reference-id": {
+          "type": "string",
+          "description": "Reference ID on Account, refers to an entity in your user model"
+        },
+        "account-status": {
+          "type": "string",
+          "description": "Name of the status to set on this Account."
+        },
+        "selfie-photo": {
+          "$ref": "#/components/schemas/SchemaValueDataAttributesAllOf1SelfiePhoto"
+        },
+        "tags": {
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of tag names to be associated with the Account."
+        },
+        "country-code": {
+          "examples": [
+            "US"
+          ],
+          "type": "string",
+          "description": "ISO 3166-1 alpha 2 country code."
+        },
+        "social-security-number": {
+          "examples": [
+            "123-45-6789"
+          ],
+          "type": "string",
+          "description": "Social security number."
+        },
+        "fields": {
+          "$ref": "#/components/schemas/SchemaValueDataAttributesAllOf1FieldsProperty"
+        },
+        "birthdate": {
+          "examples": [
+            "1994-04-12"
+          ],
+          "type": "string",
+          "description": "Birthdate, must be in the format \u0022YYYY-MM-DD\u0022.",
+          "format": "date"
+        },
+        "name-first": {
+          "examples": [
+            "Jane"
+          ],
+          "type": "string",
+          "description": "Given or first name."
+        },
+        "name-middle": {
+          "examples": [
+            "Marie"
+          ],
+          "type": "string",
+          "description": "Middle name."
+        },
+        "name-last": {
+          "examples": [
+            "Doe"
+          ],
+          "type": "string",
+          "description": "Family or last name."
+        },
+        "phone-number": {
+          "examples": [
+            "415-555-1234"
+          ],
+          "type": "string",
+          "description": "Phone number."
+        },
+        "email-address": {
+          "examples": [
+            "jane@doe.com"
+          ],
+          "type": "string",
+          "description": "Email address."
+        },
+        "address-street-1": {
+          "examples": [
+            "123 Main St"
+          ],
+          "type": "string",
+          "description": "Street name of residence address."
+        },
+        "address-street-2": {
+          "examples": [
+            "Apt 1"
+          ],
+          "type": "string",
+          "description": "Extension of residence address, usually apartment or suite number."
+        },
+        "address-city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of residence address. Not all international addresses use this attribute."
+        },
+        "address-subdivision": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State or subdivision of residence address. In the US, this should be the unabbreviated name. Not all international addresses use this attribute."
+        },
+        "address-postal-code": {
+          "examples": [
+            "94111"
+          ],
+          "type": "string",
+          "description": "ZIP or postal code of residence address. Not all international addresses use this attribute."
+        }
+      }
+    },
     "ApiKeyWithValueAttributesAllOf2": {
       "type": "object",
       "properties": {
@@ -145156,6 +145791,127 @@
         }
       }
     },
+    "UpdateAnAccountJsonRequestDataAttributesAllOf1": {
+      "type": "object",
+      "properties": {
+        "reference-id": {
+          "type": "string",
+          "description": "Reference ID on Account, refers to an entity in your user model"
+        },
+        "account-status": {
+          "type": "string",
+          "description": "Name of the status to set on this Account."
+        },
+        "selfie-photo": {
+          "$ref": "#/components/schemas/UpdateAnAccountJsonRequestDataAttributesAllOf1SelfiePhoto"
+        },
+        "tags": {
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of tag names to be associated with the Account."
+        },
+        "country-code": {
+          "examples": [
+            "US"
+          ],
+          "type": "string",
+          "description": "ISO 3166-1 alpha 2 country code."
+        },
+        "social-security-number": {
+          "examples": [
+            "123-45-6789"
+          ],
+          "type": "string",
+          "description": "Social security number."
+        },
+        "fields": {
+          "$ref": "#/components/schemas/UpdateAnAccountJsonRequestDataAttributesAllOf1FieldsProperty"
+        },
+        "birthdate": {
+          "examples": [
+            "1994-04-12"
+          ],
+          "type": "string",
+          "description": "Birthdate, must be in the format \u0022YYYY-MM-DD\u0022.",
+          "format": "date"
+        },
+        "name-first": {
+          "examples": [
+            "Jane"
+          ],
+          "type": "string",
+          "description": "Given or first name."
+        },
+        "name-middle": {
+          "examples": [
+            "Marie"
+          ],
+          "type": "string",
+          "description": "Middle name."
+        },
+        "name-last": {
+          "examples": [
+            "Doe"
+          ],
+          "type": "string",
+          "description": "Family or last name."
+        },
+        "phone-number": {
+          "examples": [
+            "415-555-1234"
+          ],
+          "type": "string",
+          "description": "Phone number."
+        },
+        "email-address": {
+          "examples": [
+            "jane@doe.com"
+          ],
+          "type": "string",
+          "description": "Email address."
+        },
+        "address-street-1": {
+          "examples": [
+            "123 Main St"
+          ],
+          "type": "string",
+          "description": "Street name of residence address."
+        },
+        "address-street-2": {
+          "examples": [
+            "Apt 1"
+          ],
+          "type": "string",
+          "description": "Extension of residence address, usually apartment or suite number."
+        },
+        "address-city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of residence address. Not all international addresses use this attribute."
+        },
+        "address-subdivision": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State or subdivision of residence address. In the US, this should be the unabbreviated name. Not all international addresses use this attribute."
+        },
+        "address-postal-code": {
+          "examples": [
+            "94111"
+          ],
+          "type": "string",
+          "description": "ZIP or postal code of residence address. Not all international addresses use this attribute."
+        }
+      }
+    },
     "ReportBusinessSearchRequestAttributesAllOf2QueryAnyOf1": {
       "required": [
         "business-name"
@@ -145410,6 +146166,10 @@
       "type": "object",
       "description": "A JSON Schema document (Draft 7 syntax) describing the shape of values\nstored in this field. Synthesized server-side by some verification\ntypes (e.g. \u0060government-id\u0060 writes a map of national identification\nnumbers); the schema is informational and may evolve without a\nversioned update."
     },
+    "SchemaValueDataAttributesAllOf1Fields": {
+      "type": "object",
+      "description": "JSON key-value pairs of field name to field value. Schema is defined by your Account Type."
+    },
     "ReportAdverseMediaAttributesAllOf2IgnoreListMedia": {
       "type": "object"
     },
@@ -145480,6 +146240,10 @@
         "$ref": "#/components/schemas/VerificationJpMyNumberNfcScanAttributesAllOf2VehicleClassesAdditionalProperties"
       },
       "description": "Vehicle classes the bearer is licensed for, extracted from a scanned driver\u0027s license."
+    },
+    "UpdateAnAccountJsonRequestDataAttributesAllOf1Fields": {
+      "type": "object",
+      "description": "JSON key-value pairs of field name to field value. Schema is defined by your Account Type."
     },
     "TransactionAttributesFields": {
       "type": "object",
@@ -145902,6 +146666,10 @@
       "type": "object",
       "description": "A JSON Schema document (Draft 7 syntax) describing the shape of values\nstored in this field. Synthesized server-side by some verification\ntypes (e.g. \u0060government-id\u0060 writes a map of national identification\nnumbers); the schema is informational and may evolve without a\nversioned update."
     },
+    "SchemaValueDataAttributesAllOf1FieldsProperty": {
+      "type": "object",
+      "description": "JSON key-value pairs of field name to field value. Schema is defined by your Account Type."
+    },
     "ReportAdverseMediaAttributesAllOf2IgnoreListMediaProperty": {
       "type": "object"
     },
@@ -145969,6 +146737,10 @@
         "$ref": "#/components/schemas/VerificationJpMyNumberNfcScanAttributesAllOf2VehicleClassesAdditionalProperties"
       },
       "description": "Vehicle classes the bearer is licensed for, extracted from a scanned driver\u0027s license."
+    },
+    "UpdateAnAccountJsonRequestDataAttributesAllOf1FieldsProperty": {
+      "type": "object",
+      "description": "JSON key-value pairs of field name to field value. Schema is defined by your Account Type."
     },
     "ArrayType": {
       "enum": [

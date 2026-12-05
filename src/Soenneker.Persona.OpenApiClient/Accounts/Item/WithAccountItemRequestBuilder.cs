@@ -182,11 +182,11 @@ namespace Soenneker.Persona.OpenApiClient.Accounts.Item
         /// <exception cref="global::Soenneker.Persona.OpenApiClient.Models.TooManyRequestsResponse">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccount200Response?> PatchAsync(global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequest body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Accounts.Item.WithAccountItemRequestBuilder.WithAccountItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccount200Response?> PatchAsync(global::Microsoft.Kiota.Abstractions.MultipartBody body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Accounts.Item.WithAccountItemRequestBuilder.WithAccountItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccount200Response> PatchAsync(global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequest body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Accounts.Item.WithAccountItemRequestBuilder.WithAccountItemRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccount200Response> PatchAsync(global::Microsoft.Kiota.Abstractions.MultipartBody body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Accounts.Item.WithAccountItemRequestBuilder.WithAccountItemRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -251,18 +251,18 @@ namespace Soenneker.Persona.OpenApiClient.Accounts.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPatchRequestInformation(global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequest body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Accounts.Item.WithAccountItemRequestBuilder.WithAccountItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Microsoft.Kiota.Abstractions.MultipartBody body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Accounts.Item.WithAccountItemRequestBuilder.WithAccountItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPatchRequestInformation(global::Soenneker.Persona.OpenApiClient.Models.UpdateAnAccountRequest body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Accounts.Item.WithAccountItemRequestBuilder.WithAccountItemRequestBuilderPatchQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Microsoft.Kiota.Abstractions.MultipartBody body, Action<RequestConfiguration<global::Soenneker.Persona.OpenApiClient.Accounts.Item.WithAccountItemRequestBuilder.WithAccountItemRequestBuilderPatchQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.PATCH, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
-            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
+            requestInfo.SetContentFromParsable(RequestAdapter, "multipart/form-data", body);
             return requestInfo;
         }
         /// <summary>

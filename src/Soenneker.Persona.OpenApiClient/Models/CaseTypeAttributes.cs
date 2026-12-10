@@ -51,6 +51,8 @@ namespace Soenneker.Persona.OpenApiClient.Models
             else if (parseNode.GetChildNode("sla-expires-at") is { } nullNodeSlaExpiresAt && nullNodeSlaExpiresAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlaExpiresAt = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
+            if (parseNode.GetChildNode("status-id") is null) { _explicitNullValueStatusId = default!; _explicitNullProperties?.Remove("status-id"); }
+            else if (parseNode.GetChildNode("status-id") is { } nullNodeStatusId && nullNodeStatusId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StatusId = null;
             if (parseNode.GetChildNode("tags") is null) { _explicitNullValueTags = default!; _explicitNullProperties?.Remove("tags"); }
             else if (parseNode.GetChildNode("tags") is { } nullNodeTags && nullNodeTags.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tags = null;
             if (parseNode.GetChildNode("updated-at") is null) { _explicitNullValueUpdatedAt = default!; _explicitNullProperties?.Remove("updated-at"); }
@@ -231,6 +233,16 @@ namespace Soenneker.Persona.OpenApiClient.Models
         public string Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private string _explicitNullValueStatus = default!;
 #endif
+        /// <summary>The statusId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? StatusId { get => _explicitNullValueStatusId; set { _explicitNullValueStatusId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status-id"); else _explicitNullProperties?.Remove("status-id"); } }
+        private string? _explicitNullValueStatusId = default!;
+#nullable restore
+#else
+        public string StatusId { get => _explicitNullValueStatusId; set { _explicitNullValueStatusId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status-id"); else _explicitNullProperties?.Remove("status-id"); } }
+        private string _explicitNullValueStatusId = default!;
+#endif
         /// <summary>The tags property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -287,7 +299,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(21)
+            return new Dictionary<string, Action<IParseNode>>(22)
             {
                 { "assigned-at", n => { AssignedAt = n.GetStringValue(); } },
                 { "assignee-id", n => { AssigneeId = n.GetStringValue(); } },
@@ -306,6 +318,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
                 { "resolver-type", n => { ResolverType = n.GetStringValue(); } },
                 { "sla-expires-at", n => { SlaExpiresAt = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
+                { "status-id", n => { StatusId = n.GetStringValue(); } },
                 { "tags", n => { Tags = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "updated-at", n => { UpdatedAt = n.GetStringValue(); } },
                 { "updater-id", n => { UpdaterId = n.GetStringValue(); } },
@@ -336,6 +349,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
             writer.WriteStringValue("resolver-type", ResolverType);
             writer.WriteStringValue("sla-expires-at", SlaExpiresAt);
             writer.WriteStringValue("status", Status);
+            writer.WriteStringValue("status-id", StatusId);
             writer.WriteObjectValue<UntypedNode>("tags", Tags);
             writer.WriteStringValue("updated-at", UpdatedAt);
             writer.WriteStringValue("updater-id", UpdaterId);

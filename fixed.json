@@ -8102,7 +8102,7 @@
           "Deployments"
         ],
         "summary": "List all Deployments",
-        "description": "Returns a list of your organization\u0027s deployments, newest first. Results are returned in reverse chronological order.\nEach deployment\u0027s \u0060routes\u0060 carry the effective state as of that deployment \u2014 the newest route per (resource template, environment) key at or before it. Pass \u0060filter[changes-only]=true\u0060 to render only the rows each deployment wrote, so the list reads as a change history. \u0060filter[environment-id]\u0060 and \u0060filter[template-id]\u0060 narrow both the deployments listed and the routes each one carries.\nThis endpoint requires a production API key; sandbox API keys receive 401.",
+        "description": "Returns a list of your organization\u0027s deployments, newest first. Results are returned in reverse chronological order. When your organization uses the Workflow Deployment Manager, a deployment that changed only workflows is listed too, and deployments carry their workflow routes; otherwise both are left out, including under \u0060filter[template-id]\u0060.\nEach deployment\u0027s \u0060routes\u0060 carry the effective state as of that deployment \u2014 the newest route per (resource template, environment) key at or before it. Pass \u0060filter[changes-only]=true\u0060 to render only the rows each deployment wrote, so the list reads as a change history. \u0060filter[environment-id]\u0060 and \u0060filter[template-id]\u0060 narrow both the deployments listed and the routes each one carries. A deployment can carry at most 1,000 routes; when one would carry more, the request returns 422, and these filters narrow it.\nThis endpoint requires a production API key; sandbox API keys receive 401.",
         "operationId": "ListAllDeployments",
         "parameters": [
           {
@@ -8143,7 +8143,7 @@
                     "itmpl_H5wJqL8vNrXmPyKsTdGc2Vz"
                   ],
                   "type": "string",
-                  "description": "Filter deployments and routes to a single resource template."
+                  "description": "Only deployments that changed a route of this Inquiry Template, Workflow or Scheduled Run Config, each with only that resource\u0027s routes."
                 },
                 "changes-only": {
                   "examples": [
@@ -8227,7 +8227,7 @@
           "Deployments"
         ],
         "summary": "Retrieve a Deployment",
-        "description": "Retrieves a single deployment. Its \u0060routes\u0060 carry the effective state as of it \u2014 the newest route per (resource template, environment) key at or before the deployment, across every environment and template \u2014 including routes written by earlier deployments. Because the response is a snapshot, it can look similar to the list endpoint; it does not list other deployments.\nThis endpoint does not accept filters. To see only the routes a deployment wrote, use the list endpoint with \u0060filter[changes-only]=true\u0060.\nThis endpoint requires a production API key; sandbox API keys receive 401.",
+        "description": "Retrieves a single deployment. Its \u0060routes\u0060 carry the effective state as of it \u2014 the newest route per (resource template, environment) key at or before the deployment, across every environment and template \u2014 including routes written by earlier deployments. Because the response is a snapshot, it can look similar to the list endpoint; it does not list other deployments.\nThis endpoint does not accept filters. To see only the routes a deployment wrote, use the list endpoint with \u0060filter[changes-only]=true\u0060. A deployment can carry at most 1,000 routes; when its state spans more, this endpoint returns 422, and the list endpoint\u0027s filters narrow it.\nThis endpoint requires a production API key; sandbox API keys receive 401.",
         "operationId": "RetrieveADeployment",
         "parameters": [
           {
@@ -30006,7 +30006,7 @@
           "Workflows"
         ],
         "summary": "List all Workflow Versions",
-        "description": "Retrieves the published versions and current draft version of a Workflow. Archived versions are not returned.\n\nProvide the Workflow ID in \u0060filter[workflow-id]\u0060, which you can copy from the Workflow in your Persona dashboard. The \u0060live\u0060, \u0060rollout-label\u0060, and \u0060rollout-percentage\u0060 attributes are relative to the environment your API key belongs to: a version live in Production is not live in Sandbox. Sandbox API keys are supported, and report \u0060live: false\u0060 for every version of a Workflow that is only deployed to Production.",
+        "description": "Retrieves the published versions and current draft version of a Workflow. Archived versions are not returned.\n\nProvide the Workflow ID in \u0060filter[workflow-id]\u0060, which you can copy from the Workflow in your Persona dashboard. The \u0060live\u0060, \u0060rollout-label\u0060, and \u0060rollout-percentage\u0060 attributes are relative to the environment your API key belongs to: a version live in Production is not live in Sandbox. Sandbox API keys are supported, and report \u0060live: false\u0060 for every version of a Workflow that is only deployed to Production.\n\nWhen your organization uses the Workflow Deployment Manager, a Production API key that can read the Workflow also gets each version\u0027s \u0060deployments\u0060 and \u0060version-tag\u0060. Otherwise, and for Sandbox API keys, both keys are omitted. \u0060live\u0060, \u0060rollout-label\u0060 and \u0060rollout-percentage\u0060 still describe your API key\u0027s environment only. Each of a version\u0027s \u0060deployments\u0060 has the same shape as a route in a Deployment\u0027s \u0060routes\u0060 from the Deployments API, not the shape of an Inquiry Template Version\u0027s \u0060deployments\u0060.",
         "externalDocs": {
           "description": "Full documentation for this API on the Persona website.",
           "url": "https://docs.withpersona.com/api-reference/workflow-versions/list-all-workflow-versions"
@@ -32756,17 +32756,19 @@
         "properties": {
           "resource-type": {
             "examples": [
-              "inquiry-template"
+              "inquiry-template",
+              "workflow",
+              "scheduled-run-config"
             ],
             "type": "string",
-            "description": "The platform resource type the route targets. \u0060inquiry-template\u0060 is the only supported resource type today; \u0060workflow\u0060 and \u0060scheduled-run-config\u0060 support is planned for a future deploy-manager release."
+            "description": "The platform resource type the route targets: \u0060inquiry-template\u0060, \u0060workflow\u0060 or \u0060scheduled-run-config\u0060. A \u0060deployment.completed\u0060 event keeps the routes it was sent with."
           },
           "template-id": {
             "examples": [
               "itmpl_H5wJqL8vNrXmPyKsTdGc2Vz"
             ],
             "type": "string",
-            "description": "The token of the resource template the route targets."
+            "description": "The token of the resource template the route targets: an Inquiry Template, a Workflow or a Scheduled Run Config."
           },
           "environment": {
             "$ref": "#/components/schemas/DeploymentRouteEnvironment"
@@ -32786,7 +32788,7 @@
               "null",
               "string"
             ],
-            "description": "The token of the deployment that wrote this route, when it predates this deployment; null when this deployment wrote it."
+            "description": "The token of the deployment that wrote this route. On a Deployment, set only when the route predates that deployment, and null when that deployment wrote it."
           }
         },
         "additionalProperties": false
@@ -47177,6 +47179,20 @@
           },
           "vehicle-classes": {
             "$ref": "#/components/schemas/VerificationJpMyNumberNfcScanAttributesVehicleClasses"
+          },
+          "visa-status": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Status of residence in English, extracted via OCR from the residence card image read from the NFC chip when a residence card read (\u0060res_read\u0060) operation was performed. Free text (not a fixed enum) that excludes period of stay and work permission."
+          },
+          "visa-status-ja": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Status of residence in Japanese, extracted via OCR from the residence card image read from the NFC chip when a residence card read (\u0060res_read\u0060) operation was performed. Free text (not a fixed enum) that excludes period of stay and work permission."
           }
         }
       },
@@ -47878,6 +47894,22 @@
           }
         ]
       },
+      "DeploymentRoute2AttributesRulesItemStrategy": {
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf2"
+          },
+          {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf3"
+          }
+        ]
+      },
       "WorkflowRunRelationshipsCreatorData": {
         "unevaluatedProperties": {
           "not": {}
@@ -48144,6 +48176,9 @@
           },
           {
             "$ref": "#/components/schemas/InquiryIncludedObjectsItemOneOf81"
+          },
+          {
+            "$ref": "#/components/schemas/InquiryIncludedObjectsItemOneOf82"
           }
         ],
         "x-client-original-discriminator": {
@@ -48231,6 +48266,7 @@
             "verification/selfie": "#/components/schemas/VerificationSelfie",
             "verification/verifiable-credential": "#/components/schemas/VerificationVerifiableCredential",
             "workflow": "#/components/schemas/Workflow",
+            "deployment-route": "#/components/schemas/DeploymentRoute2",
             "workflow-run": "#/components/schemas/WorkflowRun"
           }
         }
@@ -50888,7 +50924,8 @@
             "workflow-version": "#/components/schemas/WorkflowVersion",
             "event": "#/components/schemas/EventType",
             "user": "#/components/schemas/User",
-            "scheduled-run": "#/components/schemas/ScheduledRun"
+            "scheduled-run": "#/components/schemas/ScheduledRun",
+            "deployment-route": "#/components/schemas/DeploymentRoute2"
           }
         },
         "discriminator": {
@@ -50898,7 +50935,8 @@
             "workflow-version": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf2Variant",
             "event": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf3Variant",
             "user": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf4Variant",
-            "scheduled-run": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf5Variant"
+            "scheduled-run": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf5Variant",
+            "deployment-route": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf6Variant"
           }
         },
         "x-client-original-tagged-union": {
@@ -50917,6 +50955,9 @@
             },
             {
               "$ref": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf5"
+            },
+            {
+              "$ref": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf6"
             }
           ],
           "x-client-original-discriminator": {
@@ -50926,7 +50967,8 @@
               "workflow-version": "#/components/schemas/WorkflowVersion",
               "event": "#/components/schemas/EventType",
               "user": "#/components/schemas/User",
-              "scheduled-run": "#/components/schemas/ScheduledRun"
+              "scheduled-run": "#/components/schemas/ScheduledRun",
+              "deployment-route": "#/components/schemas/DeploymentRoute2"
             }
           },
           "discriminator": {
@@ -50936,7 +50978,8 @@
               "workflow-version": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf2",
               "event": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf3",
               "user": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf4",
-              "scheduled-run": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf5"
+              "scheduled-run": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf5",
+              "deployment-route": "#/components/schemas/WorkflowRunIncludedObjectsItemOneOf6"
             }
           }
         },
@@ -51310,6 +51353,61 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/InquiryTemplateVersionAttributesDeploymentsItemRulesItemStrategyOneOf2VersionRefsItem"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf1": {
+        "required": [
+          "type",
+          "ref-type",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf1Type"
+          },
+          "ref-type": {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf1RefType"
+          },
+          "version": {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf1Version"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf2": {
+        "required": [
+          "type",
+          "ref-type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf2Type"
+          },
+          "ref-type": {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf2RefType"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf3": {
+        "required": [
+          "type",
+          "version-refs"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf3Type"
+          },
+          "version-refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItem"
             }
           }
         },
@@ -52223,6 +52321,26 @@
         ],
         "description": "The version\u0027s serialized deployment tag, when one was minted."
       },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItem": {
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf2"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "ref-type",
+          "mapping": {
+            "version": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf1",
+            "noop": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf2"
+          }
+        }
+      },
       "ReportBusinessSearchRequestAttributesAllOf2Query": {
         "anyOf": [
           {
@@ -52343,6 +52461,64 @@
           "created-at": {
             "type": "string",
             "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf1": {
+        "required": [
+          "ref-type",
+          "version",
+          "weight"
+        ],
+        "type": "object",
+        "properties": {
+          "ref-type": {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf1RefType"
+          },
+          "version": {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf1Version"
+          },
+          "weight": {
+            "examples": [
+              10
+            ],
+            "type": "integer",
+            "description": "The ref\u0027s weight within the weighted split."
+          },
+          "label": {
+            "examples": [
+              "treatment"
+            ],
+            "type": "string",
+            "description": "The arm of the split this ref is, \u0060treatment\u0060 or \u0060control\u0060."
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf2": {
+        "required": [
+          "ref-type",
+          "weight"
+        ],
+        "type": "object",
+        "properties": {
+          "ref-type": {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf2RefType"
+          },
+          "weight": {
+            "examples": [
+              90
+            ],
+            "type": "integer",
+            "description": "The ref\u0027s weight within the weighted split."
+          },
+          "label": {
+            "examples": [
+              "control"
+            ],
+            "type": "string",
+            "description": "The arm of the split this ref is, \u0060treatment\u0060 or \u0060control\u0060."
           }
         },
         "additionalProperties": false
@@ -52995,6 +53171,15 @@
               "Declined"
             ],
             "type": "string"
+          },
+          "status-id": {
+            "examples": [
+              "state_ABC123xyz456DEF789ghi012"
+            ],
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "name": {
             "examples": [
@@ -54791,6 +54976,56 @@
           },
           "active-deployment": {
             "$ref": "#/components/schemas/WorkflowRelationshipsActiveDeployment"
+          },
+          "deployment-routes": {
+            "$ref": "#/components/schemas/WorkflowRelationshipsDeploymentRoutes"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeploymentRoute2Attributes": {
+        "type": "object",
+        "properties": {
+          "resource-type": {
+            "examples": [
+              "workflow"
+            ],
+            "type": "string",
+            "description": "The platform resource type the route targets."
+          },
+          "template-id": {
+            "examples": [
+              "wfl_3JqAR9ddLRVZLK5z4yD8oeHB"
+            ],
+            "type": "string",
+            "description": "The token of the resource template the route targets."
+          },
+          "environment": {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesEnvironment"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItem"
+            },
+            "description": "The routing rules evaluated for the key. A \u0060noop\u0060 ref runs nothing, and a weighted split\u0027s refs carry the label of their arm, \u0060treatment\u0060 or \u0060control\u0060."
+          },
+          "created-at": {
+            "examples": [
+              "2026-10-29T11:00:00.000Z"
+            ],
+            "type": "string",
+            "description": "When this environment\u0027s route was written.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeploymentRoute2Relationships": {
+        "type": "object",
+        "properties": {
+          "deployment": {
+            "$ref": "#/components/schemas/DeploymentRoute2RelationshipsDeployment"
           }
         },
         "additionalProperties": false
@@ -55798,6 +56033,16 @@
               "integer"
             ],
             "description": "The share of traffic this version receives in the environment of the requesting API key or delivering webhook. Null when the version is not live \u2014 including while the Workflow is paused or archived \u2014 and for organizations whose deployments do not model a per-version traffic share."
+          },
+          "version-tag": {
+            "$ref": "#/components/schemas/VersionTag"
+          },
+          "deployments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeploymentRoute"
+            },
+            "description": "Deployment routes currently sending traffic to this version, one per environment. A paused or archived workflow sends no traffic, and \u0060live\u0060 says whether this version is running. Its routes stay listed unless deactivating it replaced them with routes that run nothing. A route runs one version, or splits traffic between two (one of which may run nothing), and its version references carry each version\u0027s token and tag. Each item has the same shape as a route in a Deployment\u0027s \u0060routes\u0060 from the Deployments API, and its \u0060source-deployment-id\u0060 names the deployment that wrote it. Returned under the same conditions as \u0060version-tag\u0060; otherwise the key is omitted rather than empty."
           },
           "last-updater": {
             "examples": [
@@ -58664,6 +58909,26 @@
         },
         "description": "The portrait photo extracted from the mobile document credential."
       },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf1Version": {
+        "required": [
+          "token",
+          "tag"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "examples": [
+              "wfv_ZW6bqnQGWw1fzT3N3Brd8mKS"
+            ],
+            "type": "string",
+            "description": "The resource version\u0027s token."
+          },
+          "tag": {
+            "$ref": "#/components/schemas/VersionTag"
+          }
+        },
+        "additionalProperties": false
+      },
       "ReportScreeningAttributesAllOf2Query": {
         "type": [
           "null",
@@ -59946,6 +60211,26 @@
         "properties": {
           "token": {
             "type": "string"
+          },
+          "tag": {
+            "$ref": "#/components/schemas/VersionTag"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf1Version": {
+        "required": [
+          "token",
+          "tag"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "examples": [
+              "wfv_ZW6bqnQGWw1fzT3N3Brd8mKS"
+            ],
+            "type": "string",
+            "description": "The resource version\u0027s token."
           },
           "tag": {
             "$ref": "#/components/schemas/VersionTag"
@@ -61527,7 +61812,69 @@
           }
         },
         "additionalProperties": false,
-        "description": "latest active deployment"
+        "description": "latest active deployment. Deprecated; use \u0060deployment-routes\u0060 when it is present, and this relationship when it is not.",
+        "deprecated": true
+      },
+      "WorkflowRelationshipsDeploymentRoutes": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkflowRelationshipsDeploymentRoutesDataItem"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "The workflow\u0027s current deployment route in the caller\u0027s environment: the API key\u0027s on a request, the webhook\u0027s on a delivery. Empty when the workflow isn\u0027t deployed there. Visible to any credential that can read the workflow, as \u0060active-deployment\u0060 is. Present only once the workflow is served from deployment routes; when it is absent, read \u0060active-deployment\u0060."
+      },
+      "DeploymentRoute2AttributesEnvironment": {
+        "required": [
+          "token",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "examples": [
+              "env_2VpXc7nMqZwKjRfLsGdYb8Ht"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "examples": [
+              "production"
+            ],
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The environment the route applies to."
+      },
+      "DeploymentRoute2AttributesRulesItem": {
+        "required": [
+          "strategy"
+        ],
+        "type": "object",
+        "properties": {
+          "criteria": {
+            "$ref": "#/components/schemas/RouteCriteria"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/DeploymentRoute2AttributesRulesItemStrategy"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeploymentRoute2RelationshipsDeployment": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DeploymentRoute2RelationshipsDeploymentData"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The deployment that wrote the route."
       },
       "WorkflowRunRelationshipsCreator": {
         "type": "object",
@@ -65599,6 +65946,30 @@
         "properties": {
           "type": {
             "$ref": "#/components/schemas/WorkflowRelationshipsLatestPublishedVersionDataType"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WorkflowRelationshipsDeploymentRoutesDataItem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/WorkflowRelationshipsDeploymentRoutesDataItemType"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeploymentRoute2RelationshipsDeploymentData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/DeploymentRoute2RelationshipsDeploymentDataType"
           },
           "id": {
             "type": "string"
@@ -90441,6 +90812,93 @@
           ]
         }
       },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf1Type": {
+        "enum": [
+          "constant"
+        ],
+        "type": "string",
+        "x-client-original-const": "constant",
+        "x-ms-enum": {
+          "name": "DeploymentRoute2AttributesRulesItemStrategyOneOf1Type",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "constant",
+              "name": "Constant"
+            }
+          ]
+        }
+      },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf1RefType": {
+        "enum": [
+          "version"
+        ],
+        "type": "string",
+        "description": "The strategy runs the named version.",
+        "x-client-original-const": "version",
+        "x-ms-enum": {
+          "name": "DeploymentRoute2AttributesRulesItemStrategyOneOf1RefType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "version",
+              "name": "Version"
+            }
+          ]
+        }
+      },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf2Type": {
+        "enum": [
+          "constant"
+        ],
+        "type": "string",
+        "x-client-original-const": "constant",
+        "x-ms-enum": {
+          "name": "DeploymentRoute2AttributesRulesItemStrategyOneOf2Type",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "constant",
+              "name": "Constant"
+            }
+          ]
+        }
+      },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf2RefType": {
+        "enum": [
+          "noop"
+        ],
+        "type": "string",
+        "description": "The strategy starts no run (\u0022don\u0027t run\u0022) and names no version.",
+        "x-client-original-const": "noop",
+        "x-ms-enum": {
+          "name": "DeploymentRoute2AttributesRulesItemStrategyOneOf2RefType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "noop",
+              "name": "Noop"
+            }
+          ]
+        }
+      },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf3Type": {
+        "enum": [
+          "weighted-random"
+        ],
+        "type": "string",
+        "x-client-original-const": "weighted-random",
+        "x-ms-enum": {
+          "name": "DeploymentRoute2AttributesRulesItemStrategyOneOf3Type",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "weighted-random",
+              "name": "WeightedRandom"
+            }
+          ]
+        }
+      },
       "AdministratorType": {
         "enum": [
           "administrator"
@@ -91395,6 +91853,42 @@
           ]
         }
       },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf1RefType": {
+        "enum": [
+          "version"
+        ],
+        "type": "string",
+        "description": "This share of runs gets the named version.",
+        "x-client-original-const": "version",
+        "x-ms-enum": {
+          "name": "DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf1RefType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "version",
+              "name": "Version"
+            }
+          ]
+        }
+      },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf2RefType": {
+        "enum": [
+          "noop"
+        ],
+        "type": "string",
+        "description": "This share of runs starts no run (\u0022don\u0027t run\u0022) and names no version.",
+        "x-client-original-const": "noop",
+        "x-ms-enum": {
+          "name": "DeploymentRoute2AttributesRulesItemStrategyOneOf3VersionRefsItemOneOf2RefType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "noop",
+              "name": "Noop"
+            }
+          ]
+        }
+      },
       "ReportSharedRelationshipsInquiryDataType": {
         "enum": [
           "inquiry"
@@ -92156,6 +92650,40 @@
             {
               "value": "workflow-version",
               "name": "WorkflowVersion"
+            }
+          ]
+        }
+      },
+      "WorkflowRelationshipsDeploymentRoutesDataItemType": {
+        "enum": [
+          "deployment-route"
+        ],
+        "type": "string",
+        "x-client-original-const": "deployment-route",
+        "x-ms-enum": {
+          "name": "WorkflowRelationshipsDeploymentRoutesDataItemType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "deployment-route",
+              "name": "DeploymentRoute"
+            }
+          ]
+        }
+      },
+      "DeploymentRoute2RelationshipsDeploymentDataType": {
+        "enum": [
+          "deployment"
+        ],
+        "type": "string",
+        "x-client-original-const": "deployment",
+        "x-ms-enum": {
+          "name": "DeploymentRoute2RelationshipsDeploymentDataType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "deployment",
+              "name": "Deployment"
             }
           ]
         }
@@ -98972,6 +99500,44 @@
         "additionalProperties": false
       },
       "InquiryIncludedObjectsItemOneOf81": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "deployment-route"
+            ],
+            "type": "string",
+            "x-client-original-const": "deployment-route",
+            "x-ms-enum": {
+              "name": "Type",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "deployment-route",
+                  "name": "DeploymentRoute"
+                }
+              ]
+            }
+          },
+          "id": {
+            "examples": [
+              "dplr_4MqX8vNcR2bPwYkL9sTgD3eH"
+            ],
+            "type": "string"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/DeploymentRoute2Attributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/DeploymentRoute2Relationships"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "InquiryIncludedObjectsItemOneOf82": {
         "type": "object",
         "properties": {
           "type": {
@@ -106274,6 +106840,51 @@
             "additionalProperties": false
           }
         ]
+      },
+      "WorkflowRunIncludedObjectsItemOneOf6Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WorkflowRunIncludedObjectsItem"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "deployment-route"
+                ],
+                "type": "string",
+                "x-client-original-const": "deployment-route",
+                "x-ms-enum": {
+                  "name": "Type",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "deployment-route",
+                      "name": "DeploymentRoute"
+                    }
+                  ]
+                }
+              },
+              "id": {
+                "examples": [
+                  "dplr_4MqX8vNcR2bPwYkL9sTgD3eH"
+                ],
+                "type": "string"
+              },
+              "attributes": {
+                "$ref": "#/components/schemas/DeploymentRoute2Attributes"
+              },
+              "relationships": {
+                "$ref": "#/components/schemas/DeploymentRoute2Relationships"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ]
       }
     },
     "responses": {
@@ -113295,6 +113906,8 @@
                 "live": false,
                 "rollout-label": null,
                 "rollout-percentage": null,
+                "version-tag": null,
+                "deployments": [],
                 "last-updater": "taylor@example.com",
                 "inputs": [
                   {
@@ -113332,6 +113945,55 @@
                 "live": true,
                 "rollout-label": "treatment",
                 "rollout-percentage": 25,
+                "version-tag": {
+                  "name": "5",
+                  "description": "Add manual review escalation",
+                  "created-at": "2026-03-26T18:29:41.000Z"
+                },
+                "deployments": [
+                  {
+                    "resource-type": "workflow",
+                    "template-id": "wfl_3VghhbvDc7UuUNT8uZrqZjsk",
+                    "environment": {
+                      "token": "env_2VpXc7nMqZwKjRfLsGdYb8Ht",
+                      "name": "production"
+                    },
+                    "rules": [
+                      {
+                        "strategy": {
+                          "type": "weighted-random",
+                          "version-refs": [
+                            {
+                              "ref-type": "version",
+                              "version": {
+                                "token": "wfv_TREATMENT123",
+                                "tag": {
+                                  "name": "5",
+                                  "description": "Add manual review escalation",
+                                  "created-at": "2026-03-26T18:29:41.000Z"
+                                }
+                              },
+                              "weight": 25
+                            },
+                            {
+                              "ref-type": "version",
+                              "version": {
+                                "token": "wfv_CONTROL123",
+                                "tag": {
+                                  "name": "4",
+                                  "description": "Initial published version",
+                                  "created-at": "2026-03-20T18:29:41.000Z"
+                                }
+                              },
+                              "weight": 75
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "source-deployment-id": "dply_7KqH4xVnR2bPmYwL9sTgD3cE"
+                  }
+                ],
                 "last-updater": "alex@example.com",
                 "inputs": [
                   {
@@ -113369,6 +114031,55 @@
                 "live": true,
                 "rollout-label": "control",
                 "rollout-percentage": 75,
+                "version-tag": {
+                  "name": "4",
+                  "description": "Initial published version",
+                  "created-at": "2026-03-20T18:29:41.000Z"
+                },
+                "deployments": [
+                  {
+                    "resource-type": "workflow",
+                    "template-id": "wfl_3VghhbvDc7UuUNT8uZrqZjsk",
+                    "environment": {
+                      "token": "env_2VpXc7nMqZwKjRfLsGdYb8Ht",
+                      "name": "production"
+                    },
+                    "rules": [
+                      {
+                        "strategy": {
+                          "type": "weighted-random",
+                          "version-refs": [
+                            {
+                              "ref-type": "version",
+                              "version": {
+                                "token": "wfv_TREATMENT123",
+                                "tag": {
+                                  "name": "5",
+                                  "description": "Add manual review escalation",
+                                  "created-at": "2026-03-26T18:29:41.000Z"
+                                }
+                              },
+                              "weight": 25
+                            },
+                            {
+                              "ref-type": "version",
+                              "version": {
+                                "token": "wfv_CONTROL123",
+                                "tag": {
+                                  "name": "4",
+                                  "description": "Initial published version",
+                                  "created-at": "2026-03-20T18:29:41.000Z"
+                                }
+                              },
+                              "weight": 75
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "source-deployment-id": "dply_7KqH4xVnR2bPmYwL9sTgD3cE"
+                  }
+                ],
                 "last-updater": null,
                 "inputs": [
                   {
@@ -118221,6 +118932,48 @@
                                   "created-at": "2026-03-26T18:29:41.000Z"
                                 }
                               }
+                            }
+                          }
+                        ],
+                        "source-deployment-id": null
+                      },
+                      {
+                        "resource-type": "workflow",
+                        "template-id": "wfl_p6YpUH4NhqVf8n4ducnoPSVa",
+                        "environment": {
+                          "token": "env_2VpXc7nMqZwKjRfLsGdYb8Ht",
+                          "name": "production"
+                        },
+                        "rules": [
+                          {
+                            "strategy": {
+                              "type": "weighted-random",
+                              "version-refs": [
+                                {
+                                  "ref-type": "version",
+                                  "version": {
+                                    "token": "wfv_8NqRt3WxLmKpYvHdGs5JcBzF",
+                                    "tag": {
+                                      "name": "4",
+                                      "description": "Route high-risk inquiries to manual review",
+                                      "created-at": "2026-09-28T16:02:11.000Z"
+                                    }
+                                  },
+                                  "weight": 80
+                                },
+                                {
+                                  "ref-type": "version",
+                                  "version": {
+                                    "token": "wfv_2HtVxQm7NpLrKcYwDs9GbJfZ",
+                                    "tag": {
+                                      "name": "5",
+                                      "description": "Add a sanctions check before approval",
+                                      "created-at": "2026-10-01T18:20:05.000Z"
+                                    }
+                                  },
+                                  "weight": 20
+                                }
+                              ]
                             }
                           }
                         ],
@@ -131232,7 +131985,7 @@
           "Deployment events"
         ],
         "summary": "Deployment completed",
-        "description": "Webhook for the \u0060deployment.completed\u0060 event. For more info see [Webhooks Overview](https://docs.withpersona.com/webhooks).\nThis webhook is delivered only to production environments.",
+        "description": "Webhook for the \u0060deployment.completed\u0060 event. For more info see [Webhooks Overview](https://docs.withpersona.com/webhooks).\nEvery production environment gets the event when a deploy writes an inquiry template route, and each production event carries all template routes that deploy wrote. When your organization uses the Workflow Deployment Manager, a workflow deploy that sends this event sends it to each environment whose workflow route it changed, sandbox included. Workflow routes are scoped to the receiving environment, and sandbox events carry no template routes.\nSome workflow route changes send no event. For example, creating a workflow sends no event, and its environments may have a \u0022don\u0027t run\u0022 route or no route yet; archiving a paused workflow changes its routes to \u0022don\u0027t run\u0022 without sending it; and a plan change that adds environments routes existing workflows there without sending it. To read a workflow\u0027s current routes, use the Deployments API rather than waiting for this event. The Deployments API needs a Production API key with the \u0060deployment.read\u0060 permission; a Sandbox API key gets a 401. To read sandbox routes, pass the sandbox environment\u0027s ID in \u0060filter[environment-id]\u0060.",
         "operationId": "WebhookDeploymentCompleted",
         "parameters": [
           {
@@ -139078,6 +139831,28 @@
       "additionalProperties": false,
       "description": "A Workflow object"
     },
+    "DeploymentRoute2": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/DeploymentRouteType"
+        },
+        "id": {
+          "examples": [
+            "dplr_4MqX8vNcR2bPwYkL9sTgD3eH"
+          ],
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/components/schemas/DeploymentRoute2Attributes"
+        },
+        "relationships": {
+          "$ref": "#/components/schemas/DeploymentRoute2Relationships"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A Deployment Route object: the routing rules one environment\u0027s current deployment applies to a resource template."
+    },
     "InquiryIncludedObjects": {
       "type": "array",
       "items": {
@@ -145115,6 +145890,20 @@
         },
         "vehicle-classes": {
           "$ref": "#/components/schemas/VerificationJpMyNumberNfcScanAttributesAllOf2VehicleClassesProperty"
+        },
+        "visa-status": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Status of residence in English, extracted via OCR from the residence card image read from the NFC chip when a residence card read (\u0060res_read\u0060) operation was performed. Free text (not a fixed enum) that excludes period of stay and work permission."
+        },
+        "visa-status-ja": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Status of residence in Japanese, extracted via OCR from the residence card image read from the NFC chip when a residence card read (\u0060res_read\u0060) operation was performed. Free text (not a fixed enum) that excludes period of stay and work permission."
         }
       }
     },
@@ -147758,6 +148547,23 @@
           {
             "value": "workflow",
             "name": "Workflow"
+          }
+        ]
+      }
+    },
+    "DeploymentRouteType": {
+      "enum": [
+        "deployment-route"
+      ],
+      "type": "string",
+      "x-client-original-const": "deployment-route",
+      "x-ms-enum": {
+        "name": "DeploymentRouteType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "deployment-route",
+            "name": "DeploymentRoute"
           }
         ]
       }
@@ -152853,6 +153659,44 @@
         },
         "attributes": {
           "$ref": "#/components/schemas/ScheduledRunAttributes"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "WorkflowRunIncludedObjectsItemOneOf6": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "deployment-route"
+          ],
+          "type": "string",
+          "x-client-original-const": "deployment-route",
+          "x-ms-enum": {
+            "name": "Type",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "deployment-route",
+                "name": "DeploymentRoute"
+              }
+            ]
+          }
+        },
+        "id": {
+          "examples": [
+            "dplr_4MqX8vNcR2bPwYkL9sTgD3eH"
+          ],
+          "type": "string"
+        },
+        "attributes": {
+          "$ref": "#/components/schemas/DeploymentRoute2Attributes"
+        },
+        "relationships": {
+          "$ref": "#/components/schemas/DeploymentRoute2Relationships"
         }
       },
       "required": [

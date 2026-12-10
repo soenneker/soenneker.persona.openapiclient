@@ -80,6 +80,10 @@ namespace Soenneker.Persona.OpenApiClient.Models
             else if (parseNode.GetChildNode("tags") is { } nullNodeTags && nullNodeTags.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tags = null;
             if (parseNode.GetChildNode("vehicle-classes") is null) { _explicitNullValueVehicleClasses = default!; _explicitNullProperties?.Remove("vehicle-classes"); }
             else if (parseNode.GetChildNode("vehicle-classes") is { } nullNodeVehicleClasses && nullNodeVehicleClasses.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VehicleClasses = null;
+            if (parseNode.GetChildNode("visa-status") is null) { _explicitNullValueVisaStatus = default!; _explicitNullProperties?.Remove("visa-status"); }
+            else if (parseNode.GetChildNode("visa-status") is { } nullNodeVisaStatus && nullNodeVisaStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VisaStatus = null;
+            if (parseNode.GetChildNode("visa-status-ja") is null) { _explicitNullValueVisaStatusJa = default!; _explicitNullProperties?.Remove("visa-status-ja"); }
+            else if (parseNode.GetChildNode("visa-status-ja") is { } nullNodeVisaStatusJa && nullNodeVisaStatusJa.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VisaStatusJa = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -299,6 +303,26 @@ namespace Soenneker.Persona.OpenApiClient.Models
         public global::Soenneker.Persona.OpenApiClient.Models.VerificationJpMyNumberNfcScanAttributesVehicleClasses VehicleClasses { get => _explicitNullValueVehicleClasses; set { _explicitNullValueVehicleClasses = value; AdditionalData?.Remove("vehicle-classes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vehicle-classes"); else _explicitNullProperties?.Remove("vehicle-classes"); } }
         private global::Soenneker.Persona.OpenApiClient.Models.VerificationJpMyNumberNfcScanAttributesVehicleClasses _explicitNullValueVehicleClasses = default!;
 #endif
+        /// <summary>Status of residence in English, extracted via OCR from the residence card image read from the NFC chip when a residence card read (`res_read`) operation was performed. Free text (not a fixed enum) that excludes period of stay and work permission.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? VisaStatus { get => _explicitNullValueVisaStatus; set { _explicitNullValueVisaStatus = value; AdditionalData?.Remove("visa-status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("visa-status"); else _explicitNullProperties?.Remove("visa-status"); } }
+        private string? _explicitNullValueVisaStatus = default!;
+#nullable restore
+#else
+        public string VisaStatus { get => _explicitNullValueVisaStatus; set { _explicitNullValueVisaStatus = value; AdditionalData?.Remove("visa-status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("visa-status"); else _explicitNullProperties?.Remove("visa-status"); } }
+        private string _explicitNullValueVisaStatus = default!;
+#endif
+        /// <summary>Status of residence in Japanese, extracted via OCR from the residence card image read from the NFC chip when a residence card read (`res_read`) operation was performed. Free text (not a fixed enum) that excludes period of stay and work permission.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? VisaStatusJa { get => _explicitNullValueVisaStatusJa; set { _explicitNullValueVisaStatusJa = value; AdditionalData?.Remove("visa-status-ja"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("visa-status-ja"); else _explicitNullProperties?.Remove("visa-status-ja"); } }
+        private string? _explicitNullValueVisaStatusJa = default!;
+#nullable restore
+#else
+        public string VisaStatusJa { get => _explicitNullValueVisaStatusJa; set { _explicitNullValueVisaStatusJa = value; AdditionalData?.Remove("visa-status-ja"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("visa-status-ja"); else _explicitNullProperties?.Remove("visa-status-ja"); } }
+        private string _explicitNullValueVisaStatusJa = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Persona.OpenApiClient.Models.VerificationJpMyNumberNfcScanAttributes"/> and sets the default values.
         /// </summary>
@@ -322,7 +346,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(31)
+            return new Dictionary<string, Action<IParseNode>>(33)
             {
                 { "address", n => { Address = n.GetStringValue(); } },
                 { "auth-cert-expiration-date", n => { AuthCertExpirationDate = n.GetDateValue(); } },
@@ -355,6 +379,8 @@ namespace Soenneker.Persona.OpenApiClient.Models
                 { "submitted-at-ts", n => { SubmittedAtTs = n.GetIntValue(); } },
                 { "tags", n => { Tags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "vehicle-classes", n => { VehicleClasses = n.GetObjectValue<global::Soenneker.Persona.OpenApiClient.Models.VerificationJpMyNumberNfcScanAttributesVehicleClasses>(global::Soenneker.Persona.OpenApiClient.Models.VerificationJpMyNumberNfcScanAttributesVehicleClasses.CreateFromDiscriminatorValue); } },
+                { "visa-status", n => { VisaStatus = n.GetStringValue(); } },
+                { "visa-status-ja", n => { VisaStatusJa = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -395,6 +421,8 @@ namespace Soenneker.Persona.OpenApiClient.Models
             writer.WriteIntValue("submitted-at-ts", SubmittedAtTs);
             writer.WriteCollectionOfPrimitiveValues<string>("tags", Tags);
             writer.WriteObjectValue<global::Soenneker.Persona.OpenApiClient.Models.VerificationJpMyNumberNfcScanAttributesVehicleClasses>("vehicle-classes", VehicleClasses);
+            writer.WriteStringValue("visa-status", VisaStatus);
+            writer.WriteStringValue("visa-status-ja", VisaStatusJa);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

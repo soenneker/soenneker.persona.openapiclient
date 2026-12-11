@@ -34,7 +34,7 @@ namespace Soenneker.Persona.OpenApiClient.Accounts.Item.AddRelation
         {
         }
         /// <summary>
-        /// Adds a relation from an Account to a target Account or Transaction
+        /// Adds a relation from an Account to a target Account or Transaction. Optionally accepts relation field values under `meta.fields` when relation hierarchy fields are enabled for your organization, finding or creating the relation and merging the supplied field values without changing the Account response shape.
         /// Full documentation for this API on the Persona website. <see href="https://docs.withpersona.com/api-reference/accounts/add-relation" />
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Persona.OpenApiClient.Models.AccountsAddRelation200Response"/></returns>
@@ -74,7 +74,7 @@ namespace Soenneker.Persona.OpenApiClient.Accounts.Item.AddRelation
             return await RequestAdapter.SendAsync<global::Soenneker.Persona.OpenApiClient.Models.AccountsAddRelation200Response>(requestInfo, global::Soenneker.Persona.OpenApiClient.Models.AccountsAddRelation200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Adds a relation from an Account to a target Account or Transaction
+        /// Adds a relation from an Account to a target Account or Transaction. Optionally accepts relation field values under `meta.fields` when relation hierarchy fields are enabled for your organization, finding or creating the relation and merging the supplied field values without changing the Account response shape.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace Soenneker.Persona.OpenApiClient.Accounts.Item.AddRelation
             return new global::Soenneker.Persona.OpenApiClient.Accounts.Item.AddRelation.AddRelationRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Adds a relation from an Account to a target Account or Transaction
+        /// Adds a relation from an Account to a target Account or Transaction. Optionally accepts relation field values under `meta.fields` when relation hierarchy fields are enabled for your organization, finding or creating the relation and merging the supplied field values without changing the Account response shape.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AddRelationRequestBuilderPostQueryParameters 

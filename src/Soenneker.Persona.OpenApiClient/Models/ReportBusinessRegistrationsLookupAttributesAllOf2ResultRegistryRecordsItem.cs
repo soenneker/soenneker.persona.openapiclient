@@ -20,6 +20,10 @@ namespace Soenneker.Persona.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("addresses") is null) { _explicitNullValueAddresses = default!; _explicitNullProperties?.Remove("addresses"); }
             else if (parseNode.GetChildNode("addresses") is { } nullNodeAddresses && nullNodeAddresses.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Addresses = null;
+            if (parseNode.GetChildNode("associated-persons") is null) { _explicitNullValueAssociatedPersons = default!; _explicitNullProperties?.Remove("associated-persons"); }
+            else if (parseNode.GetChildNode("associated-persons") is { } nullNodeAssociatedPersons && nullNodeAssociatedPersons.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AssociatedPersons = null;
+            if (parseNode.GetChildNode("documents") is null) { _explicitNullValueDocuments = default!; _explicitNullProperties?.Remove("documents"); }
+            else if (parseNode.GetChildNode("documents") is { } nullNodeDocuments && nullNodeDocuments.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Documents = null;
             if (parseNode.GetChildNode("documents-status") is null) { _explicitNullValueDocumentsStatus = default!; _explicitNullProperties?.Remove("documents-status"); }
             else if (parseNode.GetChildNode("documents-status") is { } nullNodeDocumentsStatus && nullNodeDocumentsStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DocumentsStatus = null;
             if (parseNode.GetChildNode("file-number") is null) { _explicitNullValueFileNumber = default!; _explicitNullProperties?.Remove("file-number"); }
@@ -30,8 +34,12 @@ namespace Soenneker.Persona.OpenApiClient.Models
             else if (parseNode.GetChildNode("issuing-authority") is { } nullNodeIssuingAuthority && nullNodeIssuingAuthority.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IssuingAuthority = null;
             if (parseNode.GetChildNode("registered-name") is null) { _explicitNullValueRegisteredName = default!; _explicitNullProperties?.Remove("registered-name"); }
             else if (parseNode.GetChildNode("registered-name") is { } nullNodeRegisteredName && nullNodeRegisteredName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RegisteredName = null;
+            if (parseNode.GetChildNode("registration-numbers") is null) { _explicitNullValueRegistrationNumbers = default!; _explicitNullProperties?.Remove("registration-numbers"); }
+            else if (parseNode.GetChildNode("registration-numbers") is { } nullNodeRegistrationNumbers && nullNodeRegistrationNumbers.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RegistrationNumbers = null;
             if (parseNode.GetChildNode("registration-state") is null) { _explicitNullValueRegistrationState = default!; _explicitNullProperties?.Remove("registration-state"); }
             else if (parseNode.GetChildNode("registration-state") is { } nullNodeRegistrationState && nullNodeRegistrationState.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RegistrationState = null;
+            if (parseNode.GetChildNode("registration-status") is null) { _explicitNullValueRegistrationStatus = default!; _explicitNullProperties?.Remove("registration-status"); }
+            else if (parseNode.GetChildNode("registration-status") is { } nullNodeRegistrationStatus && nullNodeRegistrationStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RegistrationStatus = null;
             if (parseNode.GetChildNode("registration-type") is null) { _explicitNullValueRegistrationType = default!; _explicitNullProperties?.Remove("registration-type"); }
             else if (parseNode.GetChildNode("registration-type") is { } nullNodeRegistrationType && nullNodeRegistrationType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RegistrationType = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
@@ -50,7 +58,27 @@ namespace Soenneker.Persona.OpenApiClient.Models
         public List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAddressesItem> Addresses { get => _explicitNullValueAddresses; set { _explicitNullValueAddresses = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("addresses"); else _explicitNullProperties?.Remove("addresses"); } }
         private List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAddressesItem> _explicitNullValueAddresses = default!;
 #endif
-        /// <summary>The document enrichment status (`pending`, `completed`, or `errored`). Null when document enrichment was not requested for this registry record.</summary>
+        /// <summary>People associated with the business on this registry record</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAssociatedPersonsItem>? AssociatedPersons { get => _explicitNullValueAssociatedPersons; set { _explicitNullValueAssociatedPersons = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("associated-persons"); else _explicitNullProperties?.Remove("associated-persons"); } }
+        private List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAssociatedPersonsItem>? _explicitNullValueAssociatedPersons = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAssociatedPersonsItem> AssociatedPersons { get => _explicitNullValueAssociatedPersons; set { _explicitNullValueAssociatedPersons = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("associated-persons"); else _explicitNullProperties?.Remove("associated-persons"); } }
+        private List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAssociatedPersonsItem> _explicitNullValueAssociatedPersons = default!;
+#endif
+        /// <summary>Registry documents retrieved for this registry record.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemDocumentsItem>? Documents { get => _explicitNullValueDocuments; set { _explicitNullValueDocuments = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("documents"); else _explicitNullProperties?.Remove("documents"); } }
+        private List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemDocumentsItem>? _explicitNullValueDocuments = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemDocumentsItem> Documents { get => _explicitNullValueDocuments; set { _explicitNullValueDocuments = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("documents"); else _explicitNullProperties?.Remove("documents"); } }
+        private List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemDocumentsItem> _explicitNullValueDocuments = default!;
+#endif
+        /// <summary>The document retrieval status (`pending`, `completed`, or `errored`). Null when documents were not requested for this registry record.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DocumentsStatus { get => _explicitNullValueDocumentsStatus; set { _explicitNullValueDocumentsStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("documents-status"); else _explicitNullProperties?.Remove("documents-status"); } }
@@ -93,6 +121,16 @@ namespace Soenneker.Persona.OpenApiClient.Models
         public string RegisteredName { get => _explicitNullValueRegisteredName; set { _explicitNullValueRegisteredName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("registered-name"); else _explicitNullProperties?.Remove("registered-name"); } }
         private string _explicitNullValueRegisteredName = default!;
 #endif
+        /// <summary>Registration identifiers for the business. Only on `international` records.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemRegistrationNumbersItem>? RegistrationNumbers { get => _explicitNullValueRegistrationNumbers; set { _explicitNullValueRegistrationNumbers = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("registration-numbers"); else _explicitNullProperties?.Remove("registration-numbers"); } }
+        private List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemRegistrationNumbersItem>? _explicitNullValueRegistrationNumbers = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemRegistrationNumbersItem> RegistrationNumbers { get => _explicitNullValueRegistrationNumbers; set { _explicitNullValueRegistrationNumbers = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("registration-numbers"); else _explicitNullProperties?.Remove("registration-numbers"); } }
+        private List<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemRegistrationNumbersItem> _explicitNullValueRegistrationNumbers = default!;
+#endif
         /// <summary>State/subdivision where business is registered</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -102,6 +140,16 @@ namespace Soenneker.Persona.OpenApiClient.Models
 #else
         public string RegistrationState { get => _explicitNullValueRegistrationState; set { _explicitNullValueRegistrationState = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("registration-state"); else _explicitNullProperties?.Remove("registration-state"); } }
         private string _explicitNullValueRegistrationState = default!;
+#endif
+        /// <summary>Registration status as reported by the registry. Only on `international` records.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RegistrationStatus { get => _explicitNullValueRegistrationStatus; set { _explicitNullValueRegistrationStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("registration-status"); else _explicitNullProperties?.Remove("registration-status"); } }
+        private string? _explicitNullValueRegistrationStatus = default!;
+#nullable restore
+#else
+        public string RegistrationStatus { get => _explicitNullValueRegistrationStatus; set { _explicitNullValueRegistrationStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("registration-status"); else _explicitNullProperties?.Remove("registration-status"); } }
+        private string _explicitNullValueRegistrationStatus = default!;
 #endif
         /// <summary>Type of registration (e.g. domestic, foreign)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -149,15 +197,19 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "addresses", n => { Addresses = n.GetCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAddressesItem>(global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAddressesItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "associated-persons", n => { AssociatedPersons = n.GetCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAssociatedPersonsItem>(global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAssociatedPersonsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "documents", n => { Documents = n.GetCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemDocumentsItem>(global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemDocumentsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "documents-status", n => { DocumentsStatus = n.GetStringValue(); } },
                 { "file-number", n => { FileNumber = n.GetStringValue(); } },
                 { "issue-date", n => { IssueDate = n.GetDateValue(); } },
                 { "issuing-authority", n => { IssuingAuthority = n.GetStringValue(); } },
                 { "registered-name", n => { RegisteredName = n.GetStringValue(); } },
+                { "registration-numbers", n => { RegistrationNumbers = n.GetCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemRegistrationNumbersItem>(global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemRegistrationNumbersItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "registration-state", n => { RegistrationState = n.GetStringValue(); } },
+                { "registration-status", n => { RegistrationStatus = n.GetStringValue(); } },
                 { "registration-type", n => { RegistrationType = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetObjectValue<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemStatus>(global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemStatus.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetStringValue(); } },
@@ -171,12 +223,16 @@ namespace Soenneker.Persona.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAddressesItem>("addresses", Addresses);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAssociatedPersonsItem>("associated-persons", AssociatedPersons);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemDocumentsItem>("documents", Documents);
             writer.WriteStringValue("documents-status", DocumentsStatus);
             writer.WriteStringValue("file-number", FileNumber);
             writer.WriteDateValue("issue-date", IssueDate);
             writer.WriteStringValue("issuing-authority", IssuingAuthority);
             writer.WriteStringValue("registered-name", RegisteredName);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemRegistrationNumbersItem>("registration-numbers", RegistrationNumbers);
             writer.WriteStringValue("registration-state", RegistrationState);
+            writer.WriteStringValue("registration-status", RegistrationStatus);
             writer.WriteStringValue("registration-type", RegistrationType);
             writer.WriteObjectValue<global::Soenneker.Persona.OpenApiClient.Models.ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemStatus>("status", Status);
             writer.WriteStringValue("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

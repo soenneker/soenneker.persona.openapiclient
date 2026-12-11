@@ -89,12 +89,12 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <summary>PII-filtered snapshot of the share token&apos;s source object.Present only when `peek-source-data=true` was passed on theshow endpoint, the caller is the destination organization, andthe destination organization has access to the source datapeek capability. Omitted from list responses.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? SourceData { get => _explicitNullValueSourceData; set { _explicitNullValueSourceData = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source-data"); else _explicitNullProperties?.Remove("source-data"); } }
-        private UntypedNode? _explicitNullValueSourceData = default!;
+        public global::Soenneker.Persona.OpenApiClient.Models.ConnectShareTokenAttributesSourceData? SourceData { get => _explicitNullValueSourceData; set { _explicitNullValueSourceData = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source-data"); else _explicitNullProperties?.Remove("source-data"); } }
+        private global::Soenneker.Persona.OpenApiClient.Models.ConnectShareTokenAttributesSourceData? _explicitNullValueSourceData = default!;
 #nullable restore
 #else
-        public UntypedNode SourceData { get => _explicitNullValueSourceData; set { _explicitNullValueSourceData = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source-data"); else _explicitNullProperties?.Remove("source-data"); } }
-        private UntypedNode _explicitNullValueSourceData = default!;
+        public global::Soenneker.Persona.OpenApiClient.Models.ConnectShareTokenAttributesSourceData SourceData { get => _explicitNullValueSourceData; set { _explicitNullValueSourceData = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source-data"); else _explicitNullProperties?.Remove("source-data"); } }
+        private global::Soenneker.Persona.OpenApiClient.Models.ConnectShareTokenAttributesSourceData _explicitNullValueSourceData = default!;
 #endif
         /// <summary>The status of the share token. One of `created`, `pending`, `redeemed`, `expired`, or `failed`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -135,7 +135,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
                 { "pending-at", n => { PendingAt = n.GetDateTimeOffsetValue(); } },
                 { "redeem-mode", n => { RedeemMode = n.GetStringValue(); } },
                 { "redeemed-at", n => { RedeemedAt = n.GetDateTimeOffsetValue(); } },
-                { "source-data", n => { SourceData = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "source-data", n => { SourceData = n.GetObjectValue<global::Soenneker.Persona.OpenApiClient.Models.ConnectShareTokenAttributesSourceData>(global::Soenneker.Persona.OpenApiClient.Models.ConnectShareTokenAttributesSourceData.CreateFromDiscriminatorValue); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "updated-at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
             };
@@ -155,7 +155,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("pending-at", PendingAt);
             writer.WriteDateTimeOffsetValue("redeemed-at", RedeemedAt);
             writer.WriteStringValue("redeem-mode", RedeemMode);
-            writer.WriteObjectValue<UntypedNode>("source-data", SourceData);
+            writer.WriteObjectValue<global::Soenneker.Persona.OpenApiClient.Models.ConnectShareTokenAttributesSourceData>("source-data", SourceData);
             writer.WriteStringValue("status", Status);
             writer.WriteDateTimeOffsetValue("updated-at", UpdatedAt);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             

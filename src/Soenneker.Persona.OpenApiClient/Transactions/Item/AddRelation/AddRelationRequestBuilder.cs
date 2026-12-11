@@ -34,7 +34,7 @@ namespace Soenneker.Persona.OpenApiClient.Transactions.Item.AddRelation
         {
         }
         /// <summary>
-        /// Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. No effect if the relation already exists.
+        /// Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. Without `meta.fields`, this has no effect if the relation already exists. When `meta.fields` is supplied and relation hierarchy fields are enabled for your organization, finds or creates the relation and merges the supplied field values without changing the Transaction response shape.
         /// Full documentation for this API on the Persona website. <see href="https://docs.withpersona.com/api-reference/transactions/add-relation" />
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Persona.OpenApiClient.Models.TransactionsAddRelation200Response"/></returns>
@@ -74,7 +74,7 @@ namespace Soenneker.Persona.OpenApiClient.Transactions.Item.AddRelation
             return await RequestAdapter.SendAsync<global::Soenneker.Persona.OpenApiClient.Models.TransactionsAddRelation200Response>(requestInfo, global::Soenneker.Persona.OpenApiClient.Models.TransactionsAddRelation200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. No effect if the relation already exists.
+        /// Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. Without `meta.fields`, this has no effect if the relation already exists. When `meta.fields` is supplied and relation hierarchy fields are enabled for your organization, finds or creates the relation and merges the supplied field values without changing the Transaction response shape.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace Soenneker.Persona.OpenApiClient.Transactions.Item.AddRelation
             return new global::Soenneker.Persona.OpenApiClient.Transactions.Item.AddRelation.AddRelationRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. No effect if the relation already exists.
+        /// Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. Without `meta.fields`, this has no effect if the relation already exists. When `meta.fields` is supplied and relation hierarchy fields are enabled for your organization, finds or creates the relation and merges the supplied field values without changing the Transaction response shape.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AddRelationRequestBuilderPostQueryParameters 

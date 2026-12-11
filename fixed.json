@@ -850,7 +850,7 @@
           "Accounts"
         ],
         "summary": "Add a relation to an Account",
-        "description": "Adds a relation from an Account to a target Account or Transaction",
+        "description": "Adds a relation from an Account to a target Account or Transaction. Optionally accepts relation field values under \u0060meta.fields\u0060 when relation hierarchy fields are enabled for your organization, finding or creating the relation and merging the supplied field values without changing the Account response shape.",
         "externalDocs": {
           "description": "Full documentation for this API on the Persona website.",
           "url": "https://docs.withpersona.com/api-reference/accounts/add-relation"
@@ -8653,16 +8653,11 @@
             "$ref": "#/components/parameters/fields-query-parameter"
           },
           {
-            "name": "filter[name]",
+            "name": "filter",
             "in": "query",
-            "required": false,
-            "style": "form",
-            "explode": false,
+            "style": "deepObject",
+            "explode": true,
             "schema": {
-              "type": "string",
-              "description": "Comma separated list of event names"
-            },
-            "x-client-original-query-schema": {
               "type": "object",
               "properties": {
                 "name": {
@@ -8676,64 +8671,22 @@
                 "id": {
                   "type": "string",
                   "description": "Comma separated list of event ids"
-                }
-              },
-              "additionalProperties": false
-            }
-          },
-          {
-            "name": "filter[object-id]",
-            "in": "query",
-            "required": false,
-            "style": "form",
-            "explode": false,
-            "schema": {
-              "type": "string",
-              "description": "Comma separated list of object ids"
-            },
-            "x-client-original-query-schema": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "description": "Comma separated list of event names"
                 },
-                "object-id": {
+                "created-at-start": {
+                  "examples": [
+                    "2023-10-11T04:59:21.764Z"
+                  ],
                   "type": "string",
-                  "description": "Comma separated list of object ids"
+                  "description": "Filter events created at or after this ISO 8601 timestamp (inclusive).",
+                  "format": "date-time"
                 },
-                "id": {
+                "created-at-end": {
+                  "examples": [
+                    "2023-10-20T04:59:21.764Z"
+                  ],
                   "type": "string",
-                  "description": "Comma separated list of event ids"
-                }
-              },
-              "additionalProperties": false
-            }
-          },
-          {
-            "name": "filter[id]",
-            "in": "query",
-            "required": false,
-            "style": "form",
-            "explode": false,
-            "schema": {
-              "type": "string",
-              "description": "Comma separated list of event ids"
-            },
-            "x-client-original-query-schema": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "description": "Comma separated list of event names"
-                },
-                "object-id": {
-                  "type": "string",
-                  "description": "Comma separated list of object ids"
-                },
-                "id": {
-                  "type": "string",
-                  "description": "Comma separated list of event ids"
+                  "description": "Filter events created strictly before this ISO 8601 timestamp (exclusive).",
+                  "format": "date-time"
                 }
               },
               "additionalProperties": false
@@ -24778,7 +24731,7 @@
           "Transactions"
         ],
         "summary": "Add relation to Transaction",
-        "description": "Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. No effect if the relation already exists.",
+        "description": "Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. Without \u0060meta.fields\u0060, this has no effect if the relation already exists. When \u0060meta.fields\u0060 is supplied and relation hierarchy fields are enabled for your organization, finds or creates the relation and merges the supplied field values without changing the Transaction response shape.",
         "externalDocs": {
           "description": "Full documentation for this API on the Persona website.",
           "url": "https://docs.withpersona.com/api-reference/transactions/add-relation"
@@ -28474,6 +28427,10 @@
           "429": {
             "description": "Your organization\u2019s rate limit has been exceeded. We recommend an exponential backoff on requests.",
             "$ref": "#/components/responses/too-many-requests"
+          },
+          "503": {
+            "description": "Something went wrong on Persona\u2019s end. These are rare.",
+            "$ref": "#/components/responses/service-unavailable"
           }
         },
         "x-persona-product": "Webhooks"
@@ -30837,6 +30794,81 @@
         },
         "description": "PII-filtered snapshot of a Persona ID verification. The \u0060peekable-attributes\u0060 bag carries\nwhichever PII-filtered scalar attributes the source organization\u0027s configuration allows.\nVerification subtypes do not expose a nested \u0060fields\u0060 sub-bucket.\n"
       },
+      "SourceDataVerificationDatabaseSerpro": {
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "title": "Database SERPRO Verification Source Data",
+        "required": [
+          "type",
+          "id",
+          "peekable-attributes"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabaseSerproType"
+          },
+          "id": {
+            "type": "string",
+            "description": "The underlying source object\u0027s token."
+          },
+          "peekable-attributes": {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabaseSerproPeekableAttributes"
+          }
+        },
+        "description": "PII-filtered snapshot of a Database SERPRO verification. The \u0060peekable-attributes\u0060 bag carries\nwhichever PII-filtered scalar attributes the source organization\u0027s configuration allows.\nVerification subtypes do not expose a nested \u0060fields\u0060 sub-bucket.\n"
+      },
+      "SourceDataVerificationDatabaseAadhaar": {
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "title": "Database Aadhaar Verification Source Data",
+        "required": [
+          "type",
+          "id",
+          "peekable-attributes"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabaseAadhaarType"
+          },
+          "id": {
+            "type": "string",
+            "description": "The underlying source object\u0027s token."
+          },
+          "peekable-attributes": {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabaseAadhaarPeekableAttributes"
+          }
+        },
+        "description": "PII-filtered snapshot of a Database Aadhaar verification. The \u0060peekable-attributes\u0060 bag carries\nwhichever PII-filtered scalar attributes the source organization\u0027s configuration allows.\nVerification subtypes do not expose a nested \u0060fields\u0060 sub-bucket.\n"
+      },
+      "SourceDataVerificationCreditCard": {
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "title": "Credit Card Verification Source Data",
+        "required": [
+          "type",
+          "id",
+          "peekable-attributes"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SourceDataVerificationCreditCardType"
+          },
+          "id": {
+            "type": "string",
+            "description": "The underlying source object\u0027s token."
+          },
+          "peekable-attributes": {
+            "$ref": "#/components/schemas/SourceDataVerificationCreditCardPeekableAttributes"
+          }
+        },
+        "description": "PII-filtered snapshot of a Credit Card verification. The \u0060peekable-attributes\u0060 bag carries\nwhichever PII-filtered scalar attributes the source organization\u0027s configuration allows.\nVerification subtypes do not expose a nested \u0060fields\u0060 sub-bucket.\n"
+      },
       "SourceDataVerificationBusinessWebsite": {
         "unevaluatedProperties": {
           "not": {}
@@ -31050,6 +31082,9 @@
             "connect/source-data/verification/age-key": "#/components/schemas/SourceDataVerificationAgeKey",
             "connect/source-data/verification/bank-pennydrop": "#/components/schemas/SourceDataVerificationBankPennydrop",
             "connect/source-data/verification/persona-id": "#/components/schemas/SourceDataVerificationPersonaId",
+            "connect/source-data/verification/database-serpro": "#/components/schemas/SourceDataVerificationDatabaseSerpro",
+            "connect/source-data/verification/database-aadhaar": "#/components/schemas/SourceDataVerificationDatabaseAadhaar",
+            "connect/source-data/verification/credit-card": "#/components/schemas/SourceDataVerificationCreditCard",
             "connect/source-data/verification/business-website": "#/components/schemas/SourceDataVerificationBusinessWebsite",
             "connect/source-data/verification/database-uk-dvla": "#/components/schemas/SourceDataVerificationDatabaseUkDvla",
             "connect/source-data/verification/database-standard": "#/components/schemas/SourceDataVerificationDatabaseStandard",
@@ -31075,6 +31110,9 @@
             "connect/source-data/verification/age-key": "#/components/schemas/SourceDataRelatedObjectSourceDataVerificationAgeKey",
             "connect/source-data/verification/bank-pennydrop": "#/components/schemas/SourceDataRelatedObjectSourceDataVerificationBankPennydrop",
             "connect/source-data/verification/persona-id": "#/components/schemas/SourceDataRelatedObjectSourceDataVerificationPersonaId",
+            "connect/source-data/verification/database-serpro": "#/components/schemas/SourceDataRelatedObjectSourceDataVerificationDatabaseSerpro",
+            "connect/source-data/verification/database-aadhaar": "#/components/schemas/SourceDataRelatedObjectSourceDataVerificationDatabaseAadhaar",
+            "connect/source-data/verification/credit-card": "#/components/schemas/SourceDataRelatedObjectSourceDataVerificationCreditCard",
             "connect/source-data/verification/business-website": "#/components/schemas/SourceDataRelatedObjectSourceDataVerificationBusinessWebsite",
             "connect/source-data/verification/database-uk-dvla": "#/components/schemas/SourceDataRelatedObjectSourceDataVerificationDatabaseUkDvla",
             "connect/source-data/verification/database-standard": "#/components/schemas/SourceDataRelatedObjectSourceDataVerificationDatabaseStandard",
@@ -31116,6 +31154,15 @@
             },
             {
               "$ref": "#/components/schemas/SourceDataVerificationPersonaId"
+            },
+            {
+              "$ref": "#/components/schemas/SourceDataVerificationDatabaseSerpro"
+            },
+            {
+              "$ref": "#/components/schemas/SourceDataVerificationDatabaseAadhaar"
+            },
+            {
+              "$ref": "#/components/schemas/SourceDataVerificationCreditCard"
             },
             {
               "$ref": "#/components/schemas/SourceDataVerificationBusinessWebsite"
@@ -31163,6 +31210,9 @@
               "connect/source-data/verification/age-key": "#/components/schemas/SourceDataVerificationAgeKey",
               "connect/source-data/verification/bank-pennydrop": "#/components/schemas/SourceDataVerificationBankPennydrop",
               "connect/source-data/verification/persona-id": "#/components/schemas/SourceDataVerificationPersonaId",
+              "connect/source-data/verification/database-serpro": "#/components/schemas/SourceDataVerificationDatabaseSerpro",
+              "connect/source-data/verification/database-aadhaar": "#/components/schemas/SourceDataVerificationDatabaseAadhaar",
+              "connect/source-data/verification/credit-card": "#/components/schemas/SourceDataVerificationCreditCard",
               "connect/source-data/verification/business-website": "#/components/schemas/SourceDataVerificationBusinessWebsite",
               "connect/source-data/verification/database-uk-dvla": "#/components/schemas/SourceDataVerificationDatabaseUkDvla",
               "connect/source-data/verification/database-standard": "#/components/schemas/SourceDataVerificationDatabaseStandard",
@@ -31188,6 +31238,9 @@
               "connect/source-data/verification/age-key": "#/components/schemas/SourceDataVerificationAgeKey",
               "connect/source-data/verification/bank-pennydrop": "#/components/schemas/SourceDataVerificationBankPennydrop",
               "connect/source-data/verification/persona-id": "#/components/schemas/SourceDataVerificationPersonaId",
+              "connect/source-data/verification/database-serpro": "#/components/schemas/SourceDataVerificationDatabaseSerpro",
+              "connect/source-data/verification/database-aadhaar": "#/components/schemas/SourceDataVerificationDatabaseAadhaar",
+              "connect/source-data/verification/credit-card": "#/components/schemas/SourceDataVerificationCreditCard",
               "connect/source-data/verification/business-website": "#/components/schemas/SourceDataVerificationBusinessWebsite",
               "connect/source-data/verification/database-uk-dvla": "#/components/schemas/SourceDataVerificationDatabaseUkDvla",
               "connect/source-data/verification/database-standard": "#/components/schemas/SourceDataVerificationDatabaseStandard",
@@ -31543,6 +31596,186 @@
           }
         },
         "description": "PII-filtered snapshot of a Watchlist report. The \u0060peekable-attributes\u0060 bag carries\nwhichever PII-filtered scalar attributes the source organization\u0027s configuration allows.\nReport subtypes do not expose a nested \u0060fields\u0060 sub-bucket.\n"
+      },
+      "SourceData": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SourceDataInquiry"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabase"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabaseTin"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabaseBusiness"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationBrandAsset"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabaseVatNumber"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabaseBusinessFootprint"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationAgeKey"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationBankPennydrop"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationPersonaId"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabaseSerpro"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabaseAadhaar"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationCreditCard"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationBusinessWebsite"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabaseUkDvla"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabaseStandard"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationDatabasePhoneCarrier"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationPhoneNumberSilentNetworkAuthentication"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationPhoneNumber"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataVerificationEmailAddress"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataAccount"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataTxn"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataReportAdverseMedia"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataReportBusinessAdverseMedia"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataReportBusinessAssociatedPersons"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataReportBusinessClassification"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataReportBusinessOnlinePresence"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataReportBusinessRegistrationsLookup"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataReportBusinessWatchlist"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataReportEmailAddress"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataReportPoliticallyExposedPerson"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataReportScreening"
+          },
+          {
+            "$ref": "#/components/schemas/SourceDataReportWatchlist"
+          }
+        ],
+        "description": "A PII-filtered snapshot of a Share Token\u0027s source object. \u0060type\u0060 discriminates the underlying source-object type and dispatches to the matching per-subclass schema; see each subschema for shape details.",
+        "x-client-original-discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "connect/source-data/inquiry": "#/components/schemas/SourceDataInquiry",
+            "connect/source-data/verification/database": "#/components/schemas/SourceDataVerificationDatabase",
+            "connect/source-data/verification/database-tin": "#/components/schemas/SourceDataVerificationDatabaseTin",
+            "connect/source-data/verification/database-business": "#/components/schemas/SourceDataVerificationDatabaseBusiness",
+            "connect/source-data/verification/brand-asset": "#/components/schemas/SourceDataVerificationBrandAsset",
+            "connect/source-data/verification/database-vat-number": "#/components/schemas/SourceDataVerificationDatabaseVatNumber",
+            "connect/source-data/verification/database-business-footprint": "#/components/schemas/SourceDataVerificationDatabaseBusinessFootprint",
+            "connect/source-data/verification/age-key": "#/components/schemas/SourceDataVerificationAgeKey",
+            "connect/source-data/verification/bank-pennydrop": "#/components/schemas/SourceDataVerificationBankPennydrop",
+            "connect/source-data/verification/persona-id": "#/components/schemas/SourceDataVerificationPersonaId",
+            "connect/source-data/verification/database-serpro": "#/components/schemas/SourceDataVerificationDatabaseSerpro",
+            "connect/source-data/verification/database-aadhaar": "#/components/schemas/SourceDataVerificationDatabaseAadhaar",
+            "connect/source-data/verification/credit-card": "#/components/schemas/SourceDataVerificationCreditCard",
+            "connect/source-data/verification/business-website": "#/components/schemas/SourceDataVerificationBusinessWebsite",
+            "connect/source-data/verification/database-uk-dvla": "#/components/schemas/SourceDataVerificationDatabaseUkDvla",
+            "connect/source-data/verification/database-standard": "#/components/schemas/SourceDataVerificationDatabaseStandard",
+            "connect/source-data/verification/database-phone-carrier": "#/components/schemas/SourceDataVerificationDatabasePhoneCarrier",
+            "connect/source-data/verification/phone-number-silent-network-authentication": "#/components/schemas/SourceDataVerificationPhoneNumberSilentNetworkAuthentication",
+            "connect/source-data/verification/phone-number": "#/components/schemas/SourceDataVerificationPhoneNumber",
+            "connect/source-data/verification/email-address": "#/components/schemas/SourceDataVerificationEmailAddress",
+            "connect/source-data/account": "#/components/schemas/SourceDataAccount",
+            "connect/source-data/txn": "#/components/schemas/SourceDataTxn",
+            "connect/source-data/report/adverse-media": "#/components/schemas/SourceDataReportAdverseMedia",
+            "connect/source-data/report/business-adverse-media": "#/components/schemas/SourceDataReportBusinessAdverseMedia",
+            "connect/source-data/report/business-associated-persons": "#/components/schemas/SourceDataReportBusinessAssociatedPersons",
+            "connect/source-data/report/business-classification": "#/components/schemas/SourceDataReportBusinessClassification",
+            "connect/source-data/report/business-online-presence": "#/components/schemas/SourceDataReportBusinessOnlinePresence",
+            "connect/source-data/report/business-registrations-lookup": "#/components/schemas/SourceDataReportBusinessRegistrationsLookup",
+            "connect/source-data/report/business-watchlist": "#/components/schemas/SourceDataReportBusinessWatchlist",
+            "connect/source-data/report/email-address": "#/components/schemas/SourceDataReportEmailAddress",
+            "connect/source-data/report/politically-exposed-person": "#/components/schemas/SourceDataReportPoliticallyExposedPerson",
+            "connect/source-data/report/screening": "#/components/schemas/SourceDataReportScreening",
+            "connect/source-data/report/watchlist": "#/components/schemas/SourceDataReportWatchlist"
+          }
+        },
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "connect/source-data/inquiry": "#/components/schemas/SourceDataInquiry",
+            "connect/source-data/verification/database": "#/components/schemas/SourceDataVerificationDatabase",
+            "connect/source-data/verification/database-tin": "#/components/schemas/SourceDataVerificationDatabaseTin",
+            "connect/source-data/verification/database-business": "#/components/schemas/SourceDataVerificationDatabaseBusiness",
+            "connect/source-data/verification/brand-asset": "#/components/schemas/SourceDataVerificationBrandAsset",
+            "connect/source-data/verification/database-vat-number": "#/components/schemas/SourceDataVerificationDatabaseVatNumber",
+            "connect/source-data/verification/database-business-footprint": "#/components/schemas/SourceDataVerificationDatabaseBusinessFootprint",
+            "connect/source-data/verification/age-key": "#/components/schemas/SourceDataVerificationAgeKey",
+            "connect/source-data/verification/bank-pennydrop": "#/components/schemas/SourceDataVerificationBankPennydrop",
+            "connect/source-data/verification/persona-id": "#/components/schemas/SourceDataVerificationPersonaId",
+            "connect/source-data/verification/database-serpro": "#/components/schemas/SourceDataVerificationDatabaseSerpro",
+            "connect/source-data/verification/database-aadhaar": "#/components/schemas/SourceDataVerificationDatabaseAadhaar",
+            "connect/source-data/verification/credit-card": "#/components/schemas/SourceDataVerificationCreditCard",
+            "connect/source-data/verification/business-website": "#/components/schemas/SourceDataVerificationBusinessWebsite",
+            "connect/source-data/verification/database-uk-dvla": "#/components/schemas/SourceDataVerificationDatabaseUkDvla",
+            "connect/source-data/verification/database-standard": "#/components/schemas/SourceDataVerificationDatabaseStandard",
+            "connect/source-data/verification/database-phone-carrier": "#/components/schemas/SourceDataVerificationDatabasePhoneCarrier",
+            "connect/source-data/verification/phone-number-silent-network-authentication": "#/components/schemas/SourceDataVerificationPhoneNumberSilentNetworkAuthentication",
+            "connect/source-data/verification/phone-number": "#/components/schemas/SourceDataVerificationPhoneNumber",
+            "connect/source-data/verification/email-address": "#/components/schemas/SourceDataVerificationEmailAddress",
+            "connect/source-data/account": "#/components/schemas/SourceDataAccount",
+            "connect/source-data/txn": "#/components/schemas/SourceDataTxn",
+            "connect/source-data/report/adverse-media": "#/components/schemas/SourceDataReportAdverseMedia",
+            "connect/source-data/report/business-adverse-media": "#/components/schemas/SourceDataReportBusinessAdverseMedia",
+            "connect/source-data/report/business-associated-persons": "#/components/schemas/SourceDataReportBusinessAssociatedPersons",
+            "connect/source-data/report/business-classification": "#/components/schemas/SourceDataReportBusinessClassification",
+            "connect/source-data/report/business-online-presence": "#/components/schemas/SourceDataReportBusinessOnlinePresence",
+            "connect/source-data/report/business-registrations-lookup": "#/components/schemas/SourceDataReportBusinessRegistrationsLookup",
+            "connect/source-data/report/business-watchlist": "#/components/schemas/SourceDataReportBusinessWatchlist",
+            "connect/source-data/report/email-address": "#/components/schemas/SourceDataReportEmailAddress",
+            "connect/source-data/report/politically-exposed-person": "#/components/schemas/SourceDataReportPoliticallyExposedPerson",
+            "connect/source-data/report/screening": "#/components/schemas/SourceDataReportScreening",
+            "connect/source-data/report/watchlist": "#/components/schemas/SourceDataReportWatchlist"
+          }
+        }
       },
       "ConnectShareToken": {
         "type": "object",
@@ -36972,459 +37205,16 @@
         "additionalProperties": false
       },
       "ConnectShareTokenAttributesSourceData": {
-        "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n",
-        "oneOf": [
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "type": "object",
+        "allOf": [
           {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataInquiry"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationDatabase"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationDatabaseTin"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationDatabaseBusiness"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationBrandAsset"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationDatabaseVatNumber"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationDatabaseBusinessFootprint"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationAgeKey"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationBankPennydrop"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationPersonaId"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationBusinessWebsite"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationDatabaseUkDvla"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationDatabaseStandard"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationDatabasePhoneCarrier"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationPhoneNumberSilentNetworkAuthentication"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationPhoneNumber"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataVerificationEmailAddress"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataAccount"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataTxn"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataReportAdverseMedia"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataReportBusinessAdverseMedia"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataReportBusinessAssociatedPersons"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataReportBusinessClassification"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataReportBusinessOnlinePresence"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataReportBusinessRegistrationsLookup"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataReportBusinessWatchlist"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataReportEmailAddress"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataReportPoliticallyExposedPerson"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataReportScreening"
-              }
-            ],
-            "type": "object"
-          },
-          {
-            "allOf": [
-              {
-                "unevaluatedProperties": {
-                  "not": {}
-                },
-                "type": "object",
-                "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
-              },
-              {
-                "$ref": "#/components/schemas/SourceDataReportWatchlist"
-              }
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/SourceData"
           }
-        ]
+        ],
+        "description": "PII-filtered snapshot of the share token\u0027s source object.\nPresent only when \u0060peek-source-data=true\u0060 was passed on the\nshow endpoint, the caller is the destination organization, and\nthe destination organization has access to the source data\npeek capability. Omitted from list responses.\n"
       },
       "ReportAddressLookupAttributes": {
         "unevaluatedProperties": {
@@ -62800,19 +62590,50 @@
             "format": "date"
           },
           "issuing-authority": {
-            "type": "string",
+            "type": [
+              "null",
+              "string"
+            ],
             "description": "Authority that issued the registration"
           },
           "file-number": {
             "type": "string",
             "description": "Official registration number"
           },
+          "registration-numbers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemRegistrationNumbersItem"
+            },
+            "description": "Registration identifiers for the business. Only on \u0060international\u0060 records."
+          },
+          "registration-status": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Registration status as reported by the registry. Only on \u0060international\u0060 records."
+          },
           "documents-status": {
             "type": [
               "null",
               "string"
             ],
-            "description": "The document enrichment status (\u0060pending\u0060, \u0060completed\u0060, or \u0060errored\u0060). Null when document enrichment was not requested for this registry record."
+            "description": "The document retrieval status (\u0060pending\u0060, \u0060completed\u0060, or \u0060errored\u0060). Null when documents were not requested for this registry record."
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemDocumentsItem"
+            },
+            "description": "Registry documents retrieved for this registry record."
+          },
+          "associated-persons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAssociatedPersonsItem"
+            },
+            "description": "People associated with the business on this registry record"
           },
           "registered-name": {
             "type": "string",
@@ -66235,6 +66056,79 @@
         },
         "additionalProperties": false
       },
+      "ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemRegistrationNumbersItem": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "The registration identifier"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "What the identifier is, when the registry provides it"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemDocumentsItem": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Document name"
+          },
+          "date": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Date the document was issued. An ISO 8601 date on \u0060international\u0060 records."
+          },
+          "url": {
+            "type": "string",
+            "description": "URL to download the document. It may expire; request the report again for a fresh one."
+          },
+          "byte-size": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Size of the document in bytes"
+          },
+          "document-types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Document types this document covers (\u0060registry_extract\u0060, \u0060articles_of_association\u0060, \u0060beneficial_ownership_extract\u0060). Only on \u0060international\u0060 records."
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAssociatedPersonsItem": {
+        "type": "object",
+        "properties": {
+          "names": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAssociatedPersonsItemNamesItem"
+            }
+          },
+          "positions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAssociatedPersonsItemPositionsItem"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemStatus": {
         "type": "object",
         "properties": {
@@ -66264,27 +66158,45 @@
             "description": "Full unstructured address"
           },
           "street-1": {
-            "type": "string",
+            "type": [
+              "null",
+              "string"
+            ],
             "description": "Street address"
           },
           "street-2": {
-            "type": "string",
+            "type": [
+              "null",
+              "string"
+            ],
             "description": "Street address"
           },
           "city": {
-            "type": "string",
+            "type": [
+              "null",
+              "string"
+            ],
             "description": "City"
           },
           "subdivision": {
-            "type": "string",
+            "type": [
+              "null",
+              "string"
+            ],
             "description": "State/province/region"
           },
           "postal-code": {
-            "type": "string",
+            "type": [
+              "null",
+              "string"
+            ],
             "description": "Postal code"
           },
           "country-code": {
-            "type": "string",
+            "type": [
+              "null",
+              "string"
+            ],
             "description": "Country code"
           }
         },
@@ -66772,6 +66684,24 @@
           },
           "value": {
             "$ref": "#/components/schemas/AccountAttributesFieldsIdentificationNumbersValueItemValue"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAssociatedPersonsItemNamesItem": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReportBusinessRegistrationsLookupAttributesAllOf2ResultRegistryRecordsItemAssociatedPersonsItemPositionsItem": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
           }
         },
         "additionalProperties": false
@@ -73148,6 +73078,78 @@
         },
         "description": "Bag of source-object attributes exposed to the destination organization per the source\norganization\u0027s PII-share configuration. Each scalar entry (e.g. \u0060status\u0060, \u0060country-code\u0060,\n\u0060id-class\u0060) is a \u0060{visibility, value}\u0060 wrapper; see \u0060source-data-peekable-attribute.yaml\u0060.\nInquiry, Account, and Txn subtypes additionally expose a nested \u0060fields\u0060 sub-bucket\ncontaining standard and custom user-space fields (e.g. \u0060name-first\u0060, \u0060birthdate\u0060, org-defined\nfields); verification subtypes do not. The source object\u0027s \u0060status\u0060 (when applicable to the\nsubtype) appears here as a peekable attribute, not as a top-level scalar. Entries stripped\nentirely by the configuration are omitted from the bag. The concrete shape \u2014 including\nwhich subtypes expose \u0060fields\u0060 \u2014 is declared per-subtype.\n"
       },
+      "SourceDataVerificationDatabaseSerproType": {
+        "enum": [
+          "connect/source-data/verification/database-serpro"
+        ],
+        "type": "string",
+        "x-client-original-const": "connect/source-data/verification/database-serpro",
+        "x-ms-enum": {
+          "name": "SourceDataVerificationDatabaseSerproType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "connect/source-data/verification/database-serpro",
+              "name": "ConnectSourceDataVerificationDatabaseSerpro"
+            }
+          ]
+        }
+      },
+      "SourceDataVerificationDatabaseSerproPeekableAttributes": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/SourceDataPeekableAttribute"
+        },
+        "description": "Bag of source-object attributes exposed to the destination organization per the source\norganization\u0027s PII-share configuration. Each scalar entry (e.g. \u0060status\u0060, \u0060country-code\u0060,\n\u0060id-class\u0060) is a \u0060{visibility, value}\u0060 wrapper; see \u0060source-data-peekable-attribute.yaml\u0060.\nInquiry, Account, and Txn subtypes additionally expose a nested \u0060fields\u0060 sub-bucket\ncontaining standard and custom user-space fields (e.g. \u0060name-first\u0060, \u0060birthdate\u0060, org-defined\nfields); verification subtypes do not. The source object\u0027s \u0060status\u0060 (when applicable to the\nsubtype) appears here as a peekable attribute, not as a top-level scalar. Entries stripped\nentirely by the configuration are omitted from the bag. The concrete shape \u2014 including\nwhich subtypes expose \u0060fields\u0060 \u2014 is declared per-subtype.\n"
+      },
+      "SourceDataVerificationDatabaseAadhaarType": {
+        "enum": [
+          "connect/source-data/verification/database-aadhaar"
+        ],
+        "type": "string",
+        "x-client-original-const": "connect/source-data/verification/database-aadhaar",
+        "x-ms-enum": {
+          "name": "SourceDataVerificationDatabaseAadhaarType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "connect/source-data/verification/database-aadhaar",
+              "name": "ConnectSourceDataVerificationDatabaseAadhaar"
+            }
+          ]
+        }
+      },
+      "SourceDataVerificationDatabaseAadhaarPeekableAttributes": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/SourceDataPeekableAttribute"
+        },
+        "description": "Bag of source-object attributes exposed to the destination organization per the source\norganization\u0027s PII-share configuration. Each scalar entry (e.g. \u0060status\u0060, \u0060country-code\u0060,\n\u0060id-class\u0060) is a \u0060{visibility, value}\u0060 wrapper; see \u0060source-data-peekable-attribute.yaml\u0060.\nInquiry, Account, and Txn subtypes additionally expose a nested \u0060fields\u0060 sub-bucket\ncontaining standard and custom user-space fields (e.g. \u0060name-first\u0060, \u0060birthdate\u0060, org-defined\nfields); verification subtypes do not. The source object\u0027s \u0060status\u0060 (when applicable to the\nsubtype) appears here as a peekable attribute, not as a top-level scalar. Entries stripped\nentirely by the configuration are omitted from the bag. The concrete shape \u2014 including\nwhich subtypes expose \u0060fields\u0060 \u2014 is declared per-subtype.\n"
+      },
+      "SourceDataVerificationCreditCardType": {
+        "enum": [
+          "connect/source-data/verification/credit-card"
+        ],
+        "type": "string",
+        "x-client-original-const": "connect/source-data/verification/credit-card",
+        "x-ms-enum": {
+          "name": "SourceDataVerificationCreditCardType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "connect/source-data/verification/credit-card",
+              "name": "ConnectSourceDataVerificationCreditCard"
+            }
+          ]
+        }
+      },
+      "SourceDataVerificationCreditCardPeekableAttributes": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/SourceDataPeekableAttribute"
+        },
+        "description": "Bag of source-object attributes exposed to the destination organization per the source\norganization\u0027s PII-share configuration. Each scalar entry (e.g. \u0060status\u0060, \u0060country-code\u0060,\n\u0060id-class\u0060) is a \u0060{visibility, value}\u0060 wrapper; see \u0060source-data-peekable-attribute.yaml\u0060.\nInquiry, Account, and Txn subtypes additionally expose a nested \u0060fields\u0060 sub-bucket\ncontaining standard and custom user-space fields (e.g. \u0060name-first\u0060, \u0060birthdate\u0060, org-defined\nfields); verification subtypes do not. The source object\u0027s \u0060status\u0060 (when applicable to the\nsubtype) appears here as a peekable attribute, not as a top-level scalar. Entries stripped\nentirely by the configuration are omitted from the bag. The concrete shape \u2014 including\nwhich subtypes expose \u0060fields\u0060 \u2014 is declared per-subtype.\n"
+      },
       "SourceDataVerificationBusinessWebsiteType": {
         "enum": [
           "connect/source-data/verification/business-website"
@@ -74766,6 +74768,9 @@
           "target-object-id": {
             "type": "string",
             "description": "ID of the target Account or Transaction to relate to."
+          },
+          "fields": {
+            "$ref": "#/components/schemas/AccountsAddRelationRequestMetaFields"
           }
         },
         "additionalProperties": false
@@ -76724,6 +76729,9 @@
           "target-object-id": {
             "type": "string",
             "description": "ID of the target Account or Transaction to relate to."
+          },
+          "fields": {
+            "$ref": "#/components/schemas/TransactionsAddRelationRequestMetaFields"
           }
         },
         "additionalProperties": false
@@ -80238,6 +80246,10 @@
           }
         }
       },
+      "AccountsAddRelationRequestMetaFields": {
+        "type": "object",
+        "description": "Optional map of relation field keys to values to merge into the relation. Omitted keys are preserved; an explicit \u0060null\u0060 value clears that field. Requires relation hierarchy fields to be enabled for the organization (returns \u0060403\u0060 when disabled, including when \u0060{}\u0060 or \u0060null\u0060 is provided) and non-empty field schemas on the relation schema (returns \u0060400\u0060 otherwise). Invalid values, unknown field keys, and write-once violations return \u0060400\u0060 without creating the relation. Relation fields are not returned in the Account response."
+      },
       "RunAccountActionRequestDataParameters": {
         "type": "object",
         "description": "Parameters required by the account action. File values must be uploaded as an object with \u0060filename\u0060 and base64-encoded \u0060data\u0060; references to existing stored files are rejected with a 400."
@@ -81165,6 +81177,10 @@
           }
         },
         "additionalProperties": false
+      },
+      "TransactionsAddRelationRequestMetaFields": {
+        "type": "object",
+        "description": "Optional map of relation field keys to values to merge into the relation. Omitted keys are preserved; an explicit \u0060null\u0060 value clears that field. Requires relation hierarchy fields to be enabled for the organization (returns \u0060403\u0060 when disabled, including when \u0060{}\u0060 or \u0060null\u0060 is provided) and non-empty field schemas on the relation schema (returns \u0060400\u0060 otherwise). Invalid values, unknown field keys, and write-once violations return \u0060400\u0060 without creating the relation. Relation fields are not returned in the Transaction response."
       },
       "CreateAWorkflowRunRequestDataAttributes": {
         "required": [
@@ -101967,6 +101983,102 @@
               }
             },
             "description": "PII-filtered snapshot of a Persona ID verification. The \u0060peekable-attributes\u0060 bag carries\nwhichever PII-filtered scalar attributes the source organization\u0027s configuration allows.\nVerification subtypes do not expose a nested \u0060fields\u0060 sub-bucket.\n"
+          }
+        ]
+      },
+      "SourceDataRelatedObjectSourceDataVerificationDatabaseSerpro": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SourceDataRelatedObject"
+          },
+          {
+            "unevaluatedProperties": {
+              "not": {}
+            },
+            "title": "Database SERPRO Verification Source Data",
+            "required": [
+              "type",
+              "id",
+              "peekable-attributes"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/SourceDataVerificationDatabaseSerproType"
+              },
+              "id": {
+                "type": "string",
+                "description": "The underlying source object\u0027s token."
+              },
+              "peekable-attributes": {
+                "$ref": "#/components/schemas/SourceDataVerificationDatabaseSerproPeekableAttributes"
+              }
+            },
+            "description": "PII-filtered snapshot of a Database SERPRO verification. The \u0060peekable-attributes\u0060 bag carries\nwhichever PII-filtered scalar attributes the source organization\u0027s configuration allows.\nVerification subtypes do not expose a nested \u0060fields\u0060 sub-bucket.\n"
+          }
+        ]
+      },
+      "SourceDataRelatedObjectSourceDataVerificationDatabaseAadhaar": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SourceDataRelatedObject"
+          },
+          {
+            "unevaluatedProperties": {
+              "not": {}
+            },
+            "title": "Database Aadhaar Verification Source Data",
+            "required": [
+              "type",
+              "id",
+              "peekable-attributes"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/SourceDataVerificationDatabaseAadhaarType"
+              },
+              "id": {
+                "type": "string",
+                "description": "The underlying source object\u0027s token."
+              },
+              "peekable-attributes": {
+                "$ref": "#/components/schemas/SourceDataVerificationDatabaseAadhaarPeekableAttributes"
+              }
+            },
+            "description": "PII-filtered snapshot of a Database Aadhaar verification. The \u0060peekable-attributes\u0060 bag carries\nwhichever PII-filtered scalar attributes the source organization\u0027s configuration allows.\nVerification subtypes do not expose a nested \u0060fields\u0060 sub-bucket.\n"
+          }
+        ]
+      },
+      "SourceDataRelatedObjectSourceDataVerificationCreditCard": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SourceDataRelatedObject"
+          },
+          {
+            "unevaluatedProperties": {
+              "not": {}
+            },
+            "title": "Credit Card Verification Source Data",
+            "required": [
+              "type",
+              "id",
+              "peekable-attributes"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/SourceDataVerificationCreditCardType"
+              },
+              "id": {
+                "type": "string",
+                "description": "The underlying source object\u0027s token."
+              },
+              "peekable-attributes": {
+                "$ref": "#/components/schemas/SourceDataVerificationCreditCardPeekableAttributes"
+              }
+            },
+            "description": "PII-filtered snapshot of a Credit Card verification. The \u0060peekable-attributes\u0060 bag carries\nwhichever PII-filtered scalar attributes the source organization\u0027s configuration allows.\nVerification subtypes do not expose a nested \u0060fields\u0060 sub-bucket.\n"
           }
         ]
       },
@@ -138351,171 +138463,6 @@
       },
       "description": "PII-filtered snapshot of a Document verification. The \u0060peekable-attributes\u0060 bag carries\nwhichever PII-filtered scalar attributes the source organization\u0027s configuration allows.\nVerification subtypes do not expose a nested \u0060fields\u0060 sub-bucket.\n"
     },
-    "SourceData": {
-      "oneOf": [
-        {
-          "$ref": "#/components/schemas/SourceDataInquiry"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationDatabase"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationDatabaseTin"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationDatabaseBusiness"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationBrandAsset"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationDatabaseVatNumber"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationDatabaseBusinessFootprint"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationAgeKey"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationBankPennydrop"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationPersonaId"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationBusinessWebsite"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationDatabaseUkDvla"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationDatabaseStandard"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationDatabasePhoneCarrier"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationPhoneNumberSilentNetworkAuthentication"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationPhoneNumber"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataVerificationEmailAddress"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataAccount"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataTxn"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataReportAdverseMedia"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataReportBusinessAdverseMedia"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataReportBusinessAssociatedPersons"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataReportBusinessClassification"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataReportBusinessOnlinePresence"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataReportBusinessRegistrationsLookup"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataReportBusinessWatchlist"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataReportEmailAddress"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataReportPoliticallyExposedPerson"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataReportScreening"
-        },
-        {
-          "$ref": "#/components/schemas/SourceDataReportWatchlist"
-        }
-      ],
-      "description": "A PII-filtered snapshot of a Share Token\u0027s source object. \u0060type\u0060 discriminates the underlying source-object type and dispatches to the matching per-subclass schema; see each subschema for shape details.",
-      "x-client-original-discriminator": {
-        "propertyName": "type",
-        "mapping": {
-          "connect/source-data/inquiry": "#/components/schemas/SourceDataInquiry",
-          "connect/source-data/verification/database": "#/components/schemas/SourceDataVerificationDatabase",
-          "connect/source-data/verification/database-tin": "#/components/schemas/SourceDataVerificationDatabaseTin",
-          "connect/source-data/verification/database-business": "#/components/schemas/SourceDataVerificationDatabaseBusiness",
-          "connect/source-data/verification/brand-asset": "#/components/schemas/SourceDataVerificationBrandAsset",
-          "connect/source-data/verification/database-vat-number": "#/components/schemas/SourceDataVerificationDatabaseVatNumber",
-          "connect/source-data/verification/database-business-footprint": "#/components/schemas/SourceDataVerificationDatabaseBusinessFootprint",
-          "connect/source-data/verification/age-key": "#/components/schemas/SourceDataVerificationAgeKey",
-          "connect/source-data/verification/bank-pennydrop": "#/components/schemas/SourceDataVerificationBankPennydrop",
-          "connect/source-data/verification/persona-id": "#/components/schemas/SourceDataVerificationPersonaId",
-          "connect/source-data/verification/business-website": "#/components/schemas/SourceDataVerificationBusinessWebsite",
-          "connect/source-data/verification/database-uk-dvla": "#/components/schemas/SourceDataVerificationDatabaseUkDvla",
-          "connect/source-data/verification/database-standard": "#/components/schemas/SourceDataVerificationDatabaseStandard",
-          "connect/source-data/verification/database-phone-carrier": "#/components/schemas/SourceDataVerificationDatabasePhoneCarrier",
-          "connect/source-data/verification/phone-number-silent-network-authentication": "#/components/schemas/SourceDataVerificationPhoneNumberSilentNetworkAuthentication",
-          "connect/source-data/verification/phone-number": "#/components/schemas/SourceDataVerificationPhoneNumber",
-          "connect/source-data/verification/email-address": "#/components/schemas/SourceDataVerificationEmailAddress",
-          "connect/source-data/account": "#/components/schemas/SourceDataAccount",
-          "connect/source-data/txn": "#/components/schemas/SourceDataTxn",
-          "connect/source-data/report/adverse-media": "#/components/schemas/SourceDataReportAdverseMedia",
-          "connect/source-data/report/business-adverse-media": "#/components/schemas/SourceDataReportBusinessAdverseMedia",
-          "connect/source-data/report/business-associated-persons": "#/components/schemas/SourceDataReportBusinessAssociatedPersons",
-          "connect/source-data/report/business-classification": "#/components/schemas/SourceDataReportBusinessClassification",
-          "connect/source-data/report/business-online-presence": "#/components/schemas/SourceDataReportBusinessOnlinePresence",
-          "connect/source-data/report/business-registrations-lookup": "#/components/schemas/SourceDataReportBusinessRegistrationsLookup",
-          "connect/source-data/report/business-watchlist": "#/components/schemas/SourceDataReportBusinessWatchlist",
-          "connect/source-data/report/email-address": "#/components/schemas/SourceDataReportEmailAddress",
-          "connect/source-data/report/politically-exposed-person": "#/components/schemas/SourceDataReportPoliticallyExposedPerson",
-          "connect/source-data/report/screening": "#/components/schemas/SourceDataReportScreening",
-          "connect/source-data/report/watchlist": "#/components/schemas/SourceDataReportWatchlist"
-        }
-      },
-      "discriminator": {
-        "propertyName": "type",
-        "mapping": {
-          "connect/source-data/inquiry": "#/components/schemas/SourceDataInquiry",
-          "connect/source-data/verification/database": "#/components/schemas/SourceDataVerificationDatabase",
-          "connect/source-data/verification/database-tin": "#/components/schemas/SourceDataVerificationDatabaseTin",
-          "connect/source-data/verification/database-business": "#/components/schemas/SourceDataVerificationDatabaseBusiness",
-          "connect/source-data/verification/brand-asset": "#/components/schemas/SourceDataVerificationBrandAsset",
-          "connect/source-data/verification/database-vat-number": "#/components/schemas/SourceDataVerificationDatabaseVatNumber",
-          "connect/source-data/verification/database-business-footprint": "#/components/schemas/SourceDataVerificationDatabaseBusinessFootprint",
-          "connect/source-data/verification/age-key": "#/components/schemas/SourceDataVerificationAgeKey",
-          "connect/source-data/verification/bank-pennydrop": "#/components/schemas/SourceDataVerificationBankPennydrop",
-          "connect/source-data/verification/persona-id": "#/components/schemas/SourceDataVerificationPersonaId",
-          "connect/source-data/verification/business-website": "#/components/schemas/SourceDataVerificationBusinessWebsite",
-          "connect/source-data/verification/database-uk-dvla": "#/components/schemas/SourceDataVerificationDatabaseUkDvla",
-          "connect/source-data/verification/database-standard": "#/components/schemas/SourceDataVerificationDatabaseStandard",
-          "connect/source-data/verification/database-phone-carrier": "#/components/schemas/SourceDataVerificationDatabasePhoneCarrier",
-          "connect/source-data/verification/phone-number-silent-network-authentication": "#/components/schemas/SourceDataVerificationPhoneNumberSilentNetworkAuthentication",
-          "connect/source-data/verification/phone-number": "#/components/schemas/SourceDataVerificationPhoneNumber",
-          "connect/source-data/verification/email-address": "#/components/schemas/SourceDataVerificationEmailAddress",
-          "connect/source-data/account": "#/components/schemas/SourceDataAccount",
-          "connect/source-data/txn": "#/components/schemas/SourceDataTxn",
-          "connect/source-data/report/adverse-media": "#/components/schemas/SourceDataReportAdverseMedia",
-          "connect/source-data/report/business-adverse-media": "#/components/schemas/SourceDataReportBusinessAdverseMedia",
-          "connect/source-data/report/business-associated-persons": "#/components/schemas/SourceDataReportBusinessAssociatedPersons",
-          "connect/source-data/report/business-classification": "#/components/schemas/SourceDataReportBusinessClassification",
-          "connect/source-data/report/business-online-presence": "#/components/schemas/SourceDataReportBusinessOnlinePresence",
-          "connect/source-data/report/business-registrations-lookup": "#/components/schemas/SourceDataReportBusinessRegistrationsLookup",
-          "connect/source-data/report/business-watchlist": "#/components/schemas/SourceDataReportBusinessWatchlist",
-          "connect/source-data/report/email-address": "#/components/schemas/SourceDataReportEmailAddress",
-          "connect/source-data/report/politically-exposed-person": "#/components/schemas/SourceDataReportPoliticallyExposedPerson",
-          "connect/source-data/report/screening": "#/components/schemas/SourceDataReportScreening",
-          "connect/source-data/report/watchlist": "#/components/schemas/SourceDataReportWatchlist"
-        }
-      }
-    },
     "CaseComment": {
       "type": "object",
       "properties": {
@@ -140841,6 +140788,57 @@
         },
         "peekable-attributes": {
           "$ref": "#/components/schemas/SourceDataVerificationPersonaIdAllOf2PeekableAttributesProperty"
+        }
+      }
+    },
+    "SourceDataVerificationDatabaseSerproAllOf2": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/ConnectSourceDataVerificationDatabaseSerproType"
+        },
+        "id": {
+          "examples": [
+            "ver_ABC123"
+          ],
+          "type": "string"
+        },
+        "peekable-attributes": {
+          "$ref": "#/components/schemas/SourceDataVerificationDatabaseSerproAllOf2PeekableAttributesProperty"
+        }
+      }
+    },
+    "SourceDataVerificationDatabaseAadhaarAllOf2": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/ConnectSourceDataVerificationDatabaseAadhaarType"
+        },
+        "id": {
+          "examples": [
+            "ver_ABC123"
+          ],
+          "type": "string"
+        },
+        "peekable-attributes": {
+          "$ref": "#/components/schemas/SourceDataVerificationDatabaseAadhaarAllOf2PeekableAttributesProperty"
+        }
+      }
+    },
+    "SourceDataVerificationCreditCardAllOf2": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/ConnectSourceDataVerificationCreditCardType"
+        },
+        "id": {
+          "examples": [
+            "ver_ABC123"
+          ],
+          "type": "string"
+        },
+        "peekable-attributes": {
+          "$ref": "#/components/schemas/SourceDataVerificationCreditCardAllOf2PeekableAttributesProperty"
         }
       }
     },
@@ -146792,6 +146790,24 @@
         "$ref": "#/components/schemas/SourceDataPeekableAttribute"
       }
     },
+    "SourceDataVerificationDatabaseSerproAllOf2PeekableAttributes": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/SourceDataPeekableAttribute"
+      }
+    },
+    "SourceDataVerificationDatabaseAadhaarAllOf2PeekableAttributes": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/SourceDataPeekableAttribute"
+      }
+    },
+    "SourceDataVerificationCreditCardAllOf2PeekableAttributes": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/SourceDataPeekableAttribute"
+      }
+    },
     "SourceDataVerificationBusinessWebsiteAllOf2PeekableAttributes": {
       "type": "object",
       "additionalProperties": {
@@ -147320,6 +147336,24 @@
       }
     },
     "SourceDataVerificationPersonaIdAllOf2PeekableAttributesProperty": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/SourceDataPeekableAttribute"
+      }
+    },
+    "SourceDataVerificationDatabaseSerproAllOf2PeekableAttributesProperty": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/SourceDataPeekableAttribute"
+      }
+    },
+    "SourceDataVerificationDatabaseAadhaarAllOf2PeekableAttributesProperty": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/SourceDataPeekableAttribute"
+      }
+    },
+    "SourceDataVerificationCreditCardAllOf2PeekableAttributesProperty": {
       "type": "object",
       "additionalProperties": {
         "$ref": "#/components/schemas/SourceDataPeekableAttribute"
@@ -149091,6 +149125,57 @@
           {
             "value": "connect/source-data/verification/persona-id",
             "name": "ConnectSourceDataVerificationPersonaId"
+          }
+        ]
+      }
+    },
+    "ConnectSourceDataVerificationDatabaseSerproType": {
+      "enum": [
+        "connect/source-data/verification/database-serpro"
+      ],
+      "type": "string",
+      "x-client-original-const": "connect/source-data/verification/database-serpro",
+      "x-ms-enum": {
+        "name": "ConnectSourceDataVerificationDatabaseSerproType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "connect/source-data/verification/database-serpro",
+            "name": "ConnectSourceDataVerificationDatabaseSerpro"
+          }
+        ]
+      }
+    },
+    "ConnectSourceDataVerificationDatabaseAadhaarType": {
+      "enum": [
+        "connect/source-data/verification/database-aadhaar"
+      ],
+      "type": "string",
+      "x-client-original-const": "connect/source-data/verification/database-aadhaar",
+      "x-ms-enum": {
+        "name": "ConnectSourceDataVerificationDatabaseAadhaarType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "connect/source-data/verification/database-aadhaar",
+            "name": "ConnectSourceDataVerificationDatabaseAadhaar"
+          }
+        ]
+      }
+    },
+    "ConnectSourceDataVerificationCreditCardType": {
+      "enum": [
+        "connect/source-data/verification/credit-card"
+      ],
+      "type": "string",
+      "x-client-original-const": "connect/source-data/verification/credit-card",
+      "x-ms-enum": {
+        "name": "ConnectSourceDataVerificationCreditCardType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "connect/source-data/verification/credit-card",
+            "name": "ConnectSourceDataVerificationCreditCard"
           }
         ]
       }

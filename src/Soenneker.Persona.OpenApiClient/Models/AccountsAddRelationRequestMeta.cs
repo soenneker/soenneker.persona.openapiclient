@@ -17,12 +17,24 @@ namespace Soenneker.Persona.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("fields") is null) { _explicitNullValueFields = default!; _explicitNullProperties?.Remove("fields"); }
+            else if (parseNode.GetChildNode("fields") is { } nullNodeFields && nullNodeFields.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Fields = null;
             if (parseNode.GetChildNode("relation-schema-key") is null) { _explicitNullValueRelationSchemaKey = default!; _explicitNullProperties?.Remove("relation-schema-key"); }
             else if (parseNode.GetChildNode("relation-schema-key") is { } nullNodeRelationSchemaKey && nullNodeRelationSchemaKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RelationSchemaKey = null;
             if (parseNode.GetChildNode("target-object-id") is null) { _explicitNullValueTargetObjectId = default!; _explicitNullProperties?.Remove("target-object-id"); }
             else if (parseNode.GetChildNode("target-object-id") is { } nullNodeTargetObjectId && nullNodeTargetObjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TargetObjectId = null;
         }
 
+        /// <summary>Optional map of relation field keys to values to merge into the relation. Omitted keys are preserved; an explicit `null` value clears that field. Requires relation hierarchy fields to be enabled for the organization (returns `403` when disabled, including when `{}` or `null` is provided) and non-empty field schemas on the relation schema (returns `400` otherwise). Invalid values, unknown field keys, and write-once violations return `400` without creating the relation. Relation fields are not returned in the Account response.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Persona.OpenApiClient.Models.AccountsAddRelationRequestMetaFields? Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
+        private global::Soenneker.Persona.OpenApiClient.Models.AccountsAddRelationRequestMetaFields? _explicitNullValueFields = default!;
+#nullable restore
+#else
+        public global::Soenneker.Persona.OpenApiClient.Models.AccountsAddRelationRequestMetaFields Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
+        private global::Soenneker.Persona.OpenApiClient.Models.AccountsAddRelationRequestMetaFields _explicitNullValueFields = default!;
+#endif
         /// <summary>Key of the relation schema to add. Valid keys are **defined by the relation schemas configured for your organization**, not by this API, so the accepted set varies per organization and per object type. A key outside that set is rejected with `No relation schema found for &apos;&lt;key&gt;&apos;`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -61,6 +73,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "fields", n => { Fields = n.GetObjectValue<global::Soenneker.Persona.OpenApiClient.Models.AccountsAddRelationRequestMetaFields>(global::Soenneker.Persona.OpenApiClient.Models.AccountsAddRelationRequestMetaFields.CreateFromDiscriminatorValue); } },
                 { "relation-schema-key", n => { RelationSchemaKey = n.GetStringValue(); } },
                 { "target-object-id", n => { TargetObjectId = n.GetStringValue(); } },
             };
@@ -72,6 +85,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Persona.OpenApiClient.Models.AccountsAddRelationRequestMetaFields>("fields", Fields);
             writer.WriteStringValue("relation-schema-key", RelationSchemaKey);
             writer.WriteStringValue("target-object-id", TargetObjectId);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             

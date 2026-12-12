@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Persona.OpenApiClient.Models
 {
     /// <summary>
-    /// For a Persona-defined event, the entire serialized entity that triggered it. For a custom event, the arbitrary body you supplied when creating it, returned exactly as sent -- its keys are never re-cased.
+    /// For a Persona-defined event, the serialized entity that triggered it. For a custom event, the arbitrary body you supplied when creating it; its keys are never re-cased. A redacted event without a retained payload returns only the entity type and ID in `data`, or an empty object for a custom event or when the entity cannot be identified.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EventTypeAttributesPayload : IAdditionalDataHolder, IParsable

@@ -21744,6 +21744,9 @@
                   "BusinessNonprofit": {
                     "$ref": "#/components/examples/report-business-nonprofit"
                   },
+                  "BusinessSearch": {
+                    "$ref": "#/components/examples/report-business-search"
+                  },
                   "IpAddress": {
                     "$ref": "#/components/examples/report-ip-address"
                   }
@@ -61505,7 +61508,7 @@
             "$ref": "#/components/schemas/EventTypeAttributesPayloadData"
           }
         },
-        "description": "For a Persona-defined event, the entire serialized entity that triggered it. For a custom event, the arbitrary body you supplied when creating it, returned exactly as sent -- its keys are never re-cased."
+        "description": "For a Persona-defined event, the serialized entity that triggered it. For a custom event, the arbitrary body you supplied when creating it; its keys are never re-cased. A redacted event without a retained payload returns only the entity type and ID in \u0060data\u0060, or an empty object for a custom event or when the entity cannot be identified."
       },
       "GraphQueryAttributesStats": {
         "type": "object",
@@ -63247,12 +63250,15 @@
             "example": "C1234567"
           },
           "registration-number-type": {
+            "examples": [
+              "DE_HRB",
+              "CA_ON"
+            ],
             "type": [
               "null",
               "string"
             ],
-            "description": "Issuing registry of registration-number. For Canada: CA_FEDERAL (Corporations Canada) or CA_\u003Cprovince/territory code\u003E from the issuing registry; null otherwise.",
-            "example": "CA_ON"
+            "description": "Issuing registry of registration-number. Null when the registry is unknown.\n\nCodes use an uppercase ISO country prefix.\n\nCanadian values: \u0060CA_FEDERAL\u0060 (Corporations Canada) or a provincial or territorial code: \u0060CA_AB\u0060, \u0060CA_BC\u0060, \u0060CA_MB\u0060, \u0060CA_NB\u0060, \u0060CA_NL\u0060, \u0060CA_NS\u0060, \u0060CA_NT\u0060, \u0060CA_NU\u0060, \u0060CA_ON\u0060, \u0060CA_PE\u0060, \u0060CA_QC\u0060, \u0060CA_SK\u0060, \u0060CA_YT\u0060.\n\nEuropean values:\n\n- \u0060AT_FN\u0060: Firmenbuchnummer (AT)\n- \u0060BE_KBO\u0060: Kruispuntbank van Ondernemingen number (BE)\n- \u0060CY_HE\u0060: Company (CY)\n- \u0060CY_S\u0060: Partnership (CY)\n- \u0060CY_BN\u0060: Business name (CY)\n- \u0060CZ_ICO\u0060: Identifika\u010Dn\u00ED \u010D\u00EDslo osoby (CZ)\n- \u0060DE_HRA\u0060: Handelsregister Abteilung A (DE)\n- \u0060DE_HRB\u0060: Handelsregister Abteilung B (DE)\n- \u0060DE_GNR\u0060: Genossenschaftsregister (DE)\n- \u0060DE_GSR\u0060: Gesellschaftsregister (DE)\n- \u0060DE_PR\u0060: Partnerschaftsregister (DE)\n- \u0060DE_VR\u0060: Vereinsregister (DE)\n- \u0060DK_CVR\u0060: Det Centrale Virksomhedsregister number (DK)\n- \u0060ES_NIF\u0060: N\u00FAmero de Identificaci\u00F3n Fiscal (ES)\n- \u0060FI_Y_TUNNUS\u0060: Yritys- ja yhteis\u00F6tunnus (FI)\n- \u0060FR_SIREN\u0060: Syst\u00E8me d\u0027identification du r\u00E9pertoire des entreprises (FR)\n- \u0060FR_SIRET\u0060: Syst\u00E8me d\u0027identification du r\u00E9pertoire des \u00E9tablissements (FR)\n- \u0060GR_GEMI\u0060: General Commercial Registry number (GR)\n- \u0060IE_CRO\u0060: Companies Registration Office number (IE)\n- \u0060IT_REA\u0060: Repertorio Economico Amministrativo, Chamber of Commerce number (IT)\n- \u0060LI_FL\u0060: Liechtenstein Commercial Register number\n- \u0060LV_REG_NR\u0060: Register of Enterprises registration number (LV)\n- \u0060MT_C\u0060: Company (MT)\n- \u0060MT_P\u0060: Partnership en nom collectif (MT)\n- \u0060MT_PCOMM\u0060: Partnership en commandite (MT)\n- \u0060NL_KVK\u0060: Kamer van Koophandel number (NL)\n- \u0060NO_ORGNR\u0060: Organisasjonsnummer (NO)\n- \u0060PL_KRS\u0060: Krajowy Rejestr S\u0105dowy number (PL)\n- \u0060PT_NIPC\u0060: N\u00FAmero de Identifica\u00E7\u00E3o de Pessoa Coletiva (PT)\n- \u0060RO_CUI\u0060: Cod Unic de \u00CEnregistrare (RO)\n- \u0060RO_J\u0060: Trade Register number, companies (RO)\n- \u0060RO_F\u0060: Trade Register number, authorized individuals (RO)\n- \u0060RO_C\u0060: Trade Register number, cooperatives (RO)\n- \u0060SE_ORGNR\u0060: Organisationsnummer (SE)\n- \u0060SK_ICO\u0060: Identifika\u010Dn\u00E9 \u010D\u00EDslo organiz\u00E1cie (SK)"
           },
           "employer-identification-number": {
             "type": [
@@ -111573,6 +111579,51 @@
                   "revocation-status-date": "12/31/2005 12:00:00 AM",
                   "most-recent-ftb": "10/21/2026 12:00:00 AM"
                 }
+              }
+            }
+          }
+        }
+      },
+      "report-business-search": {
+        "value": {
+          "data": {
+            "type": "report/business-search",
+            "id": "rep_000000000000000000000000000000",
+            "attributes": {
+              "status": "ready",
+              "created-at": "2026-11-23T18:30:00.000Z",
+              "completed-at": "2026-11-23T18:30:00.000Z",
+              "redacted-at": null,
+              "report-template-version-name": "v1",
+              "has-match": true,
+              "is-continuous": false,
+              "is-recurring": false,
+              "tags": [],
+              "query": {
+                "country-code": "DE",
+                "business-name": "Example GmbH",
+                "registration-number": null,
+                "address-street-1": null,
+                "address-street-2": null,
+                "address-city": null,
+                "address-subdivision": null,
+                "address-postal-code": null,
+                "max-results": 3
+              },
+              "result": {
+                "error": null,
+                "businesses": [
+                  {
+                    "business-name": "Example GmbH",
+                    "registration-number": "HRB 100001 Amtsgericht Braunschweig",
+                    "registration-number-type": "DE_HRB",
+                    "employer-identification-number": null,
+                    "entity-type": "GmbH",
+                    "incorporation-date": null,
+                    "addresses": [],
+                    "ubos": []
+                  }
+                ]
               }
             }
           }

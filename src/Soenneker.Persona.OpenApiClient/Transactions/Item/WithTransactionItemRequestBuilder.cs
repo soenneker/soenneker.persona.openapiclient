@@ -13,6 +13,7 @@ using Soenneker.Persona.OpenApiClient.Transactions.Item.RemoveObjects;
 using Soenneker.Persona.OpenApiClient.Transactions.Item.RemoveRelation;
 using Soenneker.Persona.OpenApiClient.Transactions.Item.RemoveTag;
 using Soenneker.Persona.OpenApiClient.Transactions.Item.SetTags;
+using Soenneker.Persona.OpenApiClient.Transactions.Item.UpdateRelation;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -70,6 +71,11 @@ namespace Soenneker.Persona.OpenApiClient.Transactions.Item
         public global::Soenneker.Persona.OpenApiClient.Transactions.Item.SetTags.SetTagsRequestBuilder SetTags
         {
             get => new global::Soenneker.Persona.OpenApiClient.Transactions.Item.SetTags.SetTagsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The updateRelation property</summary>
+        public global::Soenneker.Persona.OpenApiClient.Transactions.Item.UpdateRelation.UpdateRelationRequestBuilder UpdateRelation
+        {
+            get => new global::Soenneker.Persona.OpenApiClient.Transactions.Item.UpdateRelation.UpdateRelationRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Persona.OpenApiClient.Transactions.Item.WithTransactionItemRequestBuilder"/> and sets the default values.

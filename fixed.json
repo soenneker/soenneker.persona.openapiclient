@@ -30592,6 +30592,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationDatabaseType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30617,6 +30620,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationDatabaseTinType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30642,6 +30648,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationDatabaseBusinessType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30667,6 +30676,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationBrandAssetType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30692,6 +30704,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationDatabaseVatNumberType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30717,6 +30732,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationDatabaseBusinessFootprintType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30742,6 +30760,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationAgeKeyType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30767,6 +30788,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationBankPennydropType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30792,6 +30816,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationPersonaIdType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30817,6 +30844,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationDatabaseSerproType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30842,6 +30872,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationDatabaseAadhaarType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30867,6 +30900,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationCreditCardType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30892,6 +30928,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationBusinessWebsiteType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30917,6 +30956,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationDatabaseUkDvlaType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30942,6 +30984,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationDatabaseStandardType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30967,6 +31012,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationDatabasePhoneCarrierType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -30992,6 +31040,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationPhoneNumberSilentNetworkAuthenticationType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31017,6 +31068,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationPhoneNumberType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31042,6 +31096,9 @@
             "$ref": "#/components/schemas/SourceDataVerificationEmailAddressType"
           },
           "id": {
+            "examples": [
+              "ver_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31067,6 +31124,9 @@
             "$ref": "#/components/schemas/SourceDataAccountType"
           },
           "id": {
+            "examples": [
+              "act_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31288,6 +31348,9 @@
             "$ref": "#/components/schemas/SourceDataInquiryType"
           },
           "id": {
+            "examples": [
+              "inq_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31320,6 +31383,9 @@
             "$ref": "#/components/schemas/SourceDataTxnType"
           },
           "id": {
+            "examples": [
+              "txn_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31345,6 +31411,9 @@
             "$ref": "#/components/schemas/SourceDataReportAdverseMediaType"
           },
           "id": {
+            "examples": [
+              "rep_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31370,6 +31439,9 @@
             "$ref": "#/components/schemas/SourceDataReportBusinessAdverseMediaType"
           },
           "id": {
+            "examples": [
+              "rep_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31395,6 +31467,9 @@
             "$ref": "#/components/schemas/SourceDataReportBusinessAssociatedPersonsType"
           },
           "id": {
+            "examples": [
+              "rep_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31420,6 +31495,9 @@
             "$ref": "#/components/schemas/SourceDataReportBusinessClassificationType"
           },
           "id": {
+            "examples": [
+              "rep_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31445,6 +31523,9 @@
             "$ref": "#/components/schemas/SourceDataReportBusinessOnlinePresenceType"
           },
           "id": {
+            "examples": [
+              "rep_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31470,6 +31551,9 @@
             "$ref": "#/components/schemas/SourceDataReportBusinessRegistrationsLookupType"
           },
           "id": {
+            "examples": [
+              "rep_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31495,6 +31579,9 @@
             "$ref": "#/components/schemas/SourceDataReportBusinessWatchlistType"
           },
           "id": {
+            "examples": [
+              "rep_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31520,6 +31607,9 @@
             "$ref": "#/components/schemas/SourceDataReportEmailAddressType"
           },
           "id": {
+            "examples": [
+              "rep_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31545,6 +31635,9 @@
             "$ref": "#/components/schemas/SourceDataReportPoliticallyExposedPersonType"
           },
           "id": {
+            "examples": [
+              "rep_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31570,6 +31663,9 @@
             "$ref": "#/components/schemas/SourceDataReportScreeningType"
           },
           "id": {
+            "examples": [
+              "rep_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -31595,6 +31691,9 @@
             "$ref": "#/components/schemas/SourceDataReportWatchlistType"
           },
           "id": {
+            "examples": [
+              "rep_ABC123"
+            ],
             "type": "string",
             "description": "The underlying source object\u0027s token."
           },
@@ -35516,8 +35615,8 @@
           "type": {
             "pattern": "^verification-template/[a-z0-9-]\u002B$",
             "type": "string",
-            "example": "verification-template/government-id",
-            "x-polymorphic": true
+            "x-polymorphic": true,
+            "example": "verification-template/government-id"
           },
           "id": {
             "type": "string",
@@ -35539,8 +35638,8 @@
           "type": {
             "pattern": "^verification-template-version/[a-z0-9-]\u002B$",
             "type": "string",
-            "example": "verification-template-version/government-id",
-            "x-polymorphic": true
+            "x-polymorphic": true,
+            "example": "verification-template-version/government-id"
           },
           "id": {
             "type": "string",
@@ -39565,15 +39664,24 @@
             "example": null
           },
           "report-template-version-name": {
+            "examples": [
+              "v2"
+            ],
             "type": "string",
             "description": "The name of the report template version used for this report",
             "example": "v1"
           },
           "has-match": {
+            "examples": [
+              true
+            ],
             "type": "boolean",
             "description": "Whether or not the report matched"
           },
           "is-continuous": {
+            "examples": [
+              false
+            ],
             "type": "boolean",
             "description": "Whether or not this report has been run more than once"
           },
@@ -43930,6 +44038,9 @@
             "description": "Email address."
           },
           "address-street-1": {
+            "examples": [
+              "123 Main St"
+            ],
             "type": [
               "null",
               "string"
@@ -43937,6 +44048,9 @@
             "description": "Street name of residence address."
           },
           "address-street-2": {
+            "examples": [
+              "Apt 1"
+            ],
             "type": [
               "null",
               "string"
@@ -43944,6 +44058,9 @@
             "description": "Extension of residence address, usually apartment or suite number."
           },
           "address-city": {
+            "examples": [
+              "San Francisco"
+            ],
             "type": [
               "null",
               "string"
@@ -43951,6 +44068,9 @@
             "description": "City of residence address. Not all international addresses use this attribute."
           },
           "address-subdivision": {
+            "examples": [
+              "California"
+            ],
             "type": [
               "null",
               "string"
@@ -43958,6 +44078,9 @@
             "description": "State or subdivision of residence address. In the US, this should be the unabbreviated name. Not all international addresses use this attribute."
           },
           "address-postal-code": {
+            "examples": [
+              "94111"
+            ],
             "type": [
               "null",
               "string"
@@ -60663,8 +60786,8 @@
           },
           "type": {
             "type": "string",
-            "example": "report-template/watchlist",
-            "x-polymorphic": true
+            "x-polymorphic": true,
+            "example": "report-template/watchlist"
           }
         },
         "additionalProperties": false
@@ -60752,8 +60875,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "example": "verification-template/aamva",
-            "x-polymorphic": true
+            "x-polymorphic": true,
+            "example": "verification-template/aamva"
           },
           "id": {
             "type": "string",
@@ -60769,8 +60892,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "example": "verification-template-version/aamva",
-            "x-polymorphic": true
+            "x-polymorphic": true,
+            "example": "verification-template-version/aamva"
           },
           "id": {
             "type": "string",
@@ -88926,8 +89049,8 @@
         ],
         "type": "string",
         "description": "The type of history entry",
-        "example": "run",
         "x-client-original-const": "run",
+        "example": "run",
         "x-ms-enum": {
           "name": "RunType",
           "modelAsString": false,
@@ -88945,8 +89068,8 @@
         ],
         "type": "string",
         "description": "The type of history entry",
-        "example": "dismiss",
         "x-client-original-const": "dismiss",
+        "example": "dismiss",
         "x-ms-enum": {
           "name": "DismissType",
           "modelAsString": false,
@@ -88964,8 +89087,8 @@
         ],
         "type": "string",
         "description": "The type of history entry",
-        "example": "pause",
         "x-client-original-const": "pause",
+        "example": "pause",
         "x-ms-enum": {
           "name": "PauseType",
           "modelAsString": false,
@@ -88983,8 +89106,8 @@
         ],
         "type": "string",
         "description": "The type of history entry",
-        "example": "resume",
         "x-client-original-const": "resume",
+        "example": "resume",
         "x-ms-enum": {
           "name": "ResumeType",
           "modelAsString": false,
@@ -89002,8 +89125,8 @@
         ],
         "type": "string",
         "description": "The type of history entry",
-        "example": "review",
         "x-client-original-const": "review",
+        "example": "review",
         "x-ms-enum": {
           "name": "ReviewType",
           "modelAsString": false,
@@ -101729,6 +101852,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationDatabaseType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -101761,6 +101887,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationDatabaseTinType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -101793,6 +101922,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationDatabaseBusinessType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -101825,6 +101957,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationBrandAssetType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -101857,6 +101992,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationDatabaseVatNumberType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -101889,6 +102027,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationDatabaseBusinessFootprintType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -101921,6 +102062,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationAgeKeyType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -101953,6 +102097,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationBankPennydropType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -101985,6 +102132,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationPersonaIdType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102017,6 +102167,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationDatabaseSerproType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102049,6 +102202,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationDatabaseAadhaarType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102081,6 +102237,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationCreditCardType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102113,6 +102272,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationBusinessWebsiteType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102145,6 +102307,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationDatabaseUkDvlaType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102177,6 +102342,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationDatabaseStandardType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102209,6 +102377,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationDatabasePhoneCarrierType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102241,6 +102412,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationPhoneNumberSilentNetworkAuthenticationType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102273,6 +102447,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationPhoneNumberType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102305,6 +102482,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationEmailAddressType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102337,6 +102517,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationGovernmentIdType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102369,6 +102552,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationSelfieType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102401,6 +102587,9 @@
                 "$ref": "#/components/schemas/SourceDataVerificationDocumentType"
               },
               "id": {
+                "examples": [
+                  "ver_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -102433,6 +102622,9 @@
                 "$ref": "#/components/schemas/SourceDataAccountType"
               },
               "id": {
+                "examples": [
+                  "act_ABC123"
+                ],
                 "type": "string",
                 "description": "The underlying source object\u0027s token."
               },
@@ -138459,6 +138651,9 @@
           "$ref": "#/components/schemas/SourceDataVerificationGovernmentIdType"
         },
         "id": {
+          "examples": [
+            "ver_ABC123"
+          ],
           "type": "string",
           "description": "The underlying source object\u0027s token."
         },
@@ -138484,6 +138679,9 @@
           "$ref": "#/components/schemas/SourceDataVerificationSelfieType"
         },
         "id": {
+          "examples": [
+            "ver_ABC123"
+          ],
           "type": "string",
           "description": "The underlying source object\u0027s token."
         },
@@ -138509,6 +138707,9 @@
           "$ref": "#/components/schemas/SourceDataVerificationDocumentType"
         },
         "id": {
+          "examples": [
+            "ver_ABC123"
+          ],
           "type": "string",
           "description": "The underlying source object\u0027s token."
         },

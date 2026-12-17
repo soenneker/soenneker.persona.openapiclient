@@ -99,6 +99,8 @@ namespace Soenneker.Persona.OpenApiClient.Models
             else if (parseNode.GetChildNode("metadata-time-zone") is { } nullNodeMetadataTimeZone && nullNodeMetadataTimeZone.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MetadataTimeZone = null;
             if (parseNode.GetChildNode("metadata-utc-offset") is null) { _explicitNullValueMetadataUtcOffset = default!; _explicitNullProperties?.Remove("metadata-utc-offset"); }
             else if (parseNode.GetChildNode("metadata-utc-offset") is { } nullNodeMetadataUtcOffset && nullNodeMetadataUtcOffset.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MetadataUtcOffset = null;
+            if (parseNode.GetChildNode("metadata-zipplus4-code") is null) { _explicitNullValueMetadataZipplus4Code = default!; _explicitNullProperties?.Remove("metadata-zipplus4-code"); }
+            else if (parseNode.GetChildNode("metadata-zipplus4-code") is { } nullNodeMetadataZipplus4Code && nullNodeMetadataZipplus4Code.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MetadataZipplus4Code = null;
             if (parseNode.GetChildNode("metadata-zip-type") is null) { _explicitNullValueMetadataZipType = default!; _explicitNullProperties?.Remove("metadata-zip-type"); }
             else if (parseNode.GetChildNode("metadata-zip-type") is { } nullNodeMetadataZipType && nullNodeMetadataZipType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MetadataZipType = null;
             if (parseNode.GetChildNode("redacted-at") is null) { _explicitNullValueRedactedAt = default!; _explicitNullProperties?.Remove("redacted-at"); }
@@ -486,6 +488,16 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <summary>The metadataUtcOffset property</summary>
         public int? MetadataUtcOffset { get => _explicitNullValueMetadataUtcOffset; set { _explicitNullValueMetadataUtcOffset = value; AdditionalData?.Remove("metadata-utc-offset"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata-utc-offset"); else _explicitNullProperties?.Remove("metadata-utc-offset"); } }
         private int? _explicitNullValueMetadataUtcOffset = default!;
+        /// <summary>US ZIP+4 code formatted as a 5-digit ZIP and 4-digit add-on separated by a hyphen, when both components are returned.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MetadataZipplus4Code { get => _explicitNullValueMetadataZipplus4Code; set { _explicitNullValueMetadataZipplus4Code = value; AdditionalData?.Remove("metadata-zipplus4-code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata-zipplus4-code"); else _explicitNullProperties?.Remove("metadata-zipplus4-code"); } }
+        private string? _explicitNullValueMetadataZipplus4Code = default!;
+#nullable restore
+#else
+        public string MetadataZipplus4Code { get => _explicitNullValueMetadataZipplus4Code; set { _explicitNullValueMetadataZipplus4Code = value; AdditionalData?.Remove("metadata-zipplus4-code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata-zipplus4-code"); else _explicitNullProperties?.Remove("metadata-zipplus4-code"); } }
+        private string _explicitNullValueMetadataZipplus4Code = default!;
+#endif
         /// <summary>The metadataZipType property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -619,7 +631,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(52)
+            return new Dictionary<string, Action<IParseNode>>(53)
             {
                 { "address-city", n => { AddressCity = n.GetStringValue(); } },
                 { "address-postal-code", n => { AddressPostalCode = n.GetStringValue(); } },
@@ -663,6 +675,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
                 { "metadata-time-zone", n => { MetadataTimeZone = n.GetStringValue(); } },
                 { "metadata-utc-offset", n => { MetadataUtcOffset = n.GetIntValue(); } },
                 { "metadata-zip-type", n => { MetadataZipType = n.GetStringValue(); } },
+                { "metadata-zipplus4-code", n => { MetadataZipplus4Code = n.GetStringValue(); } },
                 { "redacted-at", n => { RedactedAt = n.GetStringValue(); } },
                 { "report-template-version-name", n => { ReportTemplateVersionName = n.GetStringValue(); } },
                 { "resolved-address-city", n => { ResolvedAddressCity = n.GetStringValue(); } },
@@ -723,6 +736,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
             writer.WriteStringValue("metadata-residential-delivery-indicator", MetadataResidentialDeliveryIndicator);
             writer.WriteStringValue("metadata-time-zone", MetadataTimeZone);
             writer.WriteIntValue("metadata-utc-offset", MetadataUtcOffset);
+            writer.WriteStringValue("metadata-zipplus4-code", MetadataZipplus4Code);
             writer.WriteStringValue("metadata-zip-type", MetadataZipType);
             writer.WriteStringValue("redacted-at", RedactedAt);
             writer.WriteStringValue("report-template-version-name", ReportTemplateVersionName);

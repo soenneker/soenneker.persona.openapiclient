@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "6159FAA43065CC1B8D2B8484C1C31D49E8D0AF355A6E0B49DB77D5E0A33F52B5F8C2CD9357EE98387C7D188C94120155C6587F67A0DE8AB87022306F8D8DDB0B",
+  "descriptionHash": "B1223C590663B33424EBED3D28F46EE4D151B5A12F9C38FC84F8EC74F2848DAB57F8EB3F1E8772F34ED457858A22FDCD72ED0BF599D406A04D9B34A674C1A07A",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "PersonaOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Persona.OpenApiClient",

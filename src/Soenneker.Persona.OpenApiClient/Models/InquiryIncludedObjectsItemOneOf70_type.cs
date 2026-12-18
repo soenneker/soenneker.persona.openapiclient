@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf70_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "verification/government-id")]
+        [EnumMember(Value = "verification/email-address")]
         #pragma warning disable CS1591
-        VerificationGovernmentId,
+        VerificationEmailAddress,
         #pragma warning restore CS1591
     }
 }

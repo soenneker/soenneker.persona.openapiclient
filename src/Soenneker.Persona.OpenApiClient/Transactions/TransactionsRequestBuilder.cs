@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Persona.OpenApiClient.Models;
 using Soenneker.Persona.OpenApiClient.Transactions.Item;
+using Soenneker.Persona.OpenApiClient.Transactions.ReportFraud;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -18,6 +19,11 @@ namespace Soenneker.Persona.OpenApiClient.Transactions
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TransactionsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The reportFraud property</summary>
+        public global::Soenneker.Persona.OpenApiClient.Transactions.ReportFraud.ReportFraudRequestBuilder ReportFraud
+        {
+            get => new global::Soenneker.Persona.OpenApiClient.Transactions.ReportFraud.ReportFraudRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Soenneker.Persona.OpenApiClient.transactions.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::Soenneker.Persona.OpenApiClient.Transactions.Item.WithTransactionItemRequestBuilder"/></returns>

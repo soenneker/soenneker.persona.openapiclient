@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf27_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "report/integration/sentilink-scores")]
+        [EnumMember(Value = "report/screening")]
         #pragma warning disable CS1591
-        ReportIntegrationSentilinkScores,
+        ReportScreening,
         #pragma warning restore CS1591
     }
 }

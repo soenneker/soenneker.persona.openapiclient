@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf40_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "verification/crypto-wallet")]
+        [EnumMember(Value = "verification/credit-card")]
         #pragma warning disable CS1591
-        VerificationCryptoWallet,
+        VerificationCreditCard,
         #pragma warning restore CS1591
     }
 }

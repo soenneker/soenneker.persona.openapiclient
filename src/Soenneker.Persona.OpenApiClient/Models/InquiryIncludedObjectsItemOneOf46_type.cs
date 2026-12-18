@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf46_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "verification/database-phone-carrier")]
+        [EnumMember(Value = "verification/database-ecbsv")]
         #pragma warning disable CS1591
-        VerificationDatabasePhoneCarrier,
+        VerificationDatabaseEcbsv,
         #pragma warning restore CS1591
     }
 }

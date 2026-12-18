@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf55_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "verification/digital-id-generic")]
+        [EnumMember(Value = "verification/digital-id-france-identite")]
         #pragma warning disable CS1591
-        VerificationDigitalIdGeneric,
+        VerificationDigitalIdFranceIdentite,
         #pragma warning restore CS1591
     }
 }

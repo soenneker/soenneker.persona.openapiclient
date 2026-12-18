@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf36_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "verification/brand-asset")]
+        [EnumMember(Value = "verification/bank-pennydrop")]
         #pragma warning disable CS1591
-        VerificationBrandAsset,
+        VerificationBankPennydrop,
         #pragma warning restore CS1591
     }
 }

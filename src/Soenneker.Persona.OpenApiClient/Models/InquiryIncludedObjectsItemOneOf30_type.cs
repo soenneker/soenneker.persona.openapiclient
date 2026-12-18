@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf30_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "report/watchlist")]
+        [EnumMember(Value = "report/synthetic")]
         #pragma warning disable CS1591
-        ReportWatchlist,
+        ReportSynthetic,
         #pragma warning restore CS1591
     }
 }

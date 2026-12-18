@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf76_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "verification/phone-number-silent-network-authentication")]
+        [EnumMember(Value = "verification/phone-number")]
         #pragma warning disable CS1591
-        VerificationPhoneNumberSilentNetworkAuthentication,
+        VerificationPhoneNumber,
         #pragma warning restore CS1591
     }
 }

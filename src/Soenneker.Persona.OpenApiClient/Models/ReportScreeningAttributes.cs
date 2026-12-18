@@ -37,6 +37,8 @@ namespace Soenneker.Persona.OpenApiClient.Models
             else if (parseNode.GetChildNode("redacted-at") is { } nullNodeRedactedAt && nullNodeRedactedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RedactedAt = null;
             if (parseNode.GetChildNode("report-template-version-name") is null) { _explicitNullValueReportTemplateVersionName = default!; _explicitNullProperties?.Remove("report-template-version-name"); }
             else if (parseNode.GetChildNode("report-template-version-name") is { } nullNodeReportTemplateVersionName && nullNodeReportTemplateVersionName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReportTemplateVersionName = null;
+            if (parseNode.GetChildNode("screening-coverage") is null) { _explicitNullValueScreeningCoverage = default!; _explicitNullProperties?.Remove("screening-coverage"); }
+            else if (parseNode.GetChildNode("screening-coverage") is { } nullNodeScreeningCoverage && nullNodeScreeningCoverage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScreeningCoverage = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
             if (parseNode.GetChildNode("tags") is null) { _explicitNullValueTags = default!; _explicitNullProperties?.Remove("tags"); }
@@ -124,6 +126,16 @@ namespace Soenneker.Persona.OpenApiClient.Models
         public string ReportTemplateVersionName { get => _explicitNullValueReportTemplateVersionName; set { _explicitNullValueReportTemplateVersionName = value; AdditionalData?.Remove("report-template-version-name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("report-template-version-name"); else _explicitNullProperties?.Remove("report-template-version-name"); } }
         private string _explicitNullValueReportTemplateVersionName = default!;
 #endif
+        /// <summary>The screening coverage configured on this report&apos;s template version (e.g. `person_watchlist`, `business_watchlist`, `politically_exposed_person`, `person_adverse_media`, `business_adverse_media`).Do not assume this is a static enumeration; Persona may add new values in the future without a versioned update.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ScreeningCoverage { get => _explicitNullValueScreeningCoverage; set { _explicitNullValueScreeningCoverage = value; AdditionalData?.Remove("screening-coverage"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("screening-coverage"); else _explicitNullProperties?.Remove("screening-coverage"); } }
+        private List<string>? _explicitNullValueScreeningCoverage = default!;
+#nullable restore
+#else
+        public List<string> ScreeningCoverage { get => _explicitNullValueScreeningCoverage; set { _explicitNullValueScreeningCoverage = value; AdditionalData?.Remove("screening-coverage"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("screening-coverage"); else _explicitNullProperties?.Remove("screening-coverage"); } }
+        private List<string> _explicitNullValueScreeningCoverage = default!;
+#endif
         /// <summary>The status of the reportPossible values:- pending- ready- erroredDo not assume this is a static enumeration; Persona may add new values inthe future without a versioned update.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -167,7 +179,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "completed-at", n => { CompletedAt = n.GetStringValue(); } },
                 { "created-at", n => { CreatedAt = n.GetStringValue(); } },
@@ -179,6 +191,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
                 { "query", n => { Query = n.GetObjectValue<global::Soenneker.Persona.OpenApiClient.Models.ReportScreeningAttributesAllOf2Query>(global::Soenneker.Persona.OpenApiClient.Models.ReportScreeningAttributesAllOf2Query.CreateFromDiscriminatorValue); } },
                 { "redacted-at", n => { RedactedAt = n.GetStringValue(); } },
                 { "report-template-version-name", n => { ReportTemplateVersionName = n.GetStringValue(); } },
+                { "screening-coverage", n => { ScreeningCoverage = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "tags", n => { Tags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
@@ -200,6 +213,7 @@ namespace Soenneker.Persona.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Persona.OpenApiClient.Models.ReportScreeningAttributesAllOf2Query>("query", Query);
             writer.WriteStringValue("redacted-at", RedactedAt);
             writer.WriteStringValue("report-template-version-name", ReportTemplateVersionName);
+            writer.WriteCollectionOfPrimitiveValues<string>("screening-coverage", ScreeningCoverage);
             writer.WriteStringValue("status", Status);
             writer.WriteCollectionOfPrimitiveValues<string>("tags", Tags);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

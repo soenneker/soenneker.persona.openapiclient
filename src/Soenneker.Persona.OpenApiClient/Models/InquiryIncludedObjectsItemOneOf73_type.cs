@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf73_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "verification/mdoc")]
+        [EnumMember(Value = "verification/jp-my-number-nfc-scan")]
         #pragma warning disable CS1591
-        VerificationMdoc,
+        VerificationJpMyNumberNfcScan,
         #pragma warning restore CS1591
     }
 }

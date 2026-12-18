@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf80_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "workflow")]
+        [EnumMember(Value = "verification/verifiable-credential")]
         #pragma warning disable CS1591
-        Workflow,
+        VerificationVerifiableCredential,
         #pragma warning restore CS1591
     }
 }

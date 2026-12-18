@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf44_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "verification/database-business-footprint")]
+        [EnumMember(Value = "verification/database-business")]
         #pragma warning disable CS1591
-        VerificationDatabaseBusinessFootprint,
+        VerificationDatabaseBusiness,
         #pragma warning restore CS1591
     }
 }

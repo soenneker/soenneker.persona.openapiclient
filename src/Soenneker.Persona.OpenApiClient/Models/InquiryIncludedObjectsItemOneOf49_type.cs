@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf49_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "verification/database-tin")]
+        [EnumMember(Value = "verification/database-standard")]
         #pragma warning disable CS1591
-        VerificationDatabaseTin,
+        VerificationDatabaseStandard,
         #pragma warning restore CS1591
     }
 }

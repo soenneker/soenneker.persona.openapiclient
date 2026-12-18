@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf38_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "verification/certificate-korea")]
+        [EnumMember(Value = "verification/business-website")]
         #pragma warning disable CS1591
-        VerificationCertificateKorea,
+        VerificationBusinessWebsite,
         #pragma warning restore CS1591
     }
 }

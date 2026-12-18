@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf42_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "verification/database-aadhaar")]
+        [EnumMember(Value = "verification/database")]
         #pragma warning disable CS1591
-        VerificationDatabaseAadhaar,
+        VerificationDatabase,
         #pragma warning restore CS1591
     }
 }

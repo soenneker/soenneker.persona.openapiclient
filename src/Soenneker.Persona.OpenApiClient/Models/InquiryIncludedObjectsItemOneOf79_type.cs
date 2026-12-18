@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf79_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "verification/verifiable-credential")]
+        [EnumMember(Value = "verification/selfie")]
         #pragma warning disable CS1591
-        VerificationVerifiableCredential,
+        VerificationSelfie,
         #pragma warning restore CS1591
     }
 }

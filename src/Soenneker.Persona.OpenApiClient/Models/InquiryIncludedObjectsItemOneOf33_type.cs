@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum InquiryIncludedObjectsItemOneOf33_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "transaction")]
+        [EnumMember(Value = "inquiry-session")]
         #pragma warning disable CS1591
-        Transaction,
+        InquirySession,
         #pragma warning restore CS1591
     }
 }

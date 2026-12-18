@@ -378,6 +378,136 @@
         "x-persona-product": "Accounts"
       }
     },
+    "/accounts/report-fraud": {
+      "post": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "Report fraud on Accounts",
+        "description": "Reports confirmed fraud for up to 100 Accounts in the current environment by persisting a high-risk fraud escalation for each valid Account. Requires the \u0060account.write\u0060 permission. No product events or webhooks are emitted. Each item is processed independently and returned in request order with per-item status, fraud escalation state, and errors.",
+        "operationId": "ReportFraudOnAccounts",
+        "parameters": [
+          {
+            "description": "Determines casing for the API response.",
+            "$ref": "#/components/parameters/key-inflection-header"
+          },
+          {
+            "description": "Ensures the request is idempotent.",
+            "$ref": "#/components/parameters/idempotency-key-header"
+          },
+          {
+            "$ref": "#/components/parameters/persona-version-header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchReportFraudRequestBody"
+              },
+              "examples": {
+                "Default": {
+                  "value": {
+                    "data": [
+                      {
+                        "id": "act_7fG2kLp9QrStUvWxYz123456",
+                        "attributes": {
+                          "description": "Confirmed account takeover",
+                          "escalated-at": "2026-12-15T05:15:00.000Z"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Per-item fraud report results for Accounts.",
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/rate-limit-limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/rate-limit-remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/rate-limit-reset"
+              },
+              "Request-Id": {
+                "$ref": "#/components/headers/request-id"
+              },
+              "Persona-Environment-Id": {
+                "$ref": "#/components/headers/persona-environment-id"
+              },
+              "Persona-Organization-Id": {
+                "$ref": "#/components/headers/persona-organization-id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchReportFraudResponseBody"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "data": [
+                        {
+                          "index": 0,
+                          "id": "act_7fG2kLp9QrStUvWxYz123456",
+                          "type": "account",
+                          "status": "succeeded",
+                          "fraud": {
+                            "escalated-risk-level": "high",
+                            "escalated-at": "2026-12-15T05:15:00.000Z",
+                            "description": "Confirmed account takeover"
+                          },
+                          "errors": []
+                        }
+                      ],
+                      "meta": {
+                        "total-count": 1,
+                        "succeeded-count": 1,
+                        "failed-count": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was unacceptable, often due to invalid parameters.",
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "description": "An invalid API key was provided.",
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "description": "The given API key doesn\u2019t have permissions to perform the request or a quota has been exceeded.",
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "description": "The request conflicts with another request, often due to attempting to create a duplicate resource.",
+            "$ref": "#/components/responses/conflict"
+          },
+          "422": {
+            "description": "The request modifies the resource in an unacceptable way, often due to an invalid action or parameter.",
+            "$ref": "#/components/responses/unprocessable-entity"
+          },
+          "429": {
+            "description": "Your organization\u2019s rate limit has been exceeded. We recommend an exponential backoff on requests.",
+            "$ref": "#/components/responses/too-many-requests"
+          }
+        },
+        "x-persona-product": "Accounts"
+      }
+    },
     "/accounts/{accountId}": {
       "delete": {
         "tags": [
@@ -11023,6 +11153,136 @@
               }
             },
             "x-client-success-response-status": "201"
+          }
+        },
+        "x-persona-product": "Inquiries"
+      }
+    },
+    "/inquiries/report-fraud": {
+      "post": {
+        "tags": [
+          "Inquiries"
+        ],
+        "summary": "Report fraud on Inquiries",
+        "description": "Reports confirmed fraud for up to 100 Inquiries in the current environment by persisting a high-risk fraud escalation for each valid Inquiry. Requires the \u0060inquiry.write\u0060 permission. No product events or webhooks are emitted. Each item is processed independently and returned in request order with per-item status, fraud escalation state, and errors.",
+        "operationId": "ReportFraudOnInquiries",
+        "parameters": [
+          {
+            "description": "Determines casing for the API response.",
+            "$ref": "#/components/parameters/key-inflection-header"
+          },
+          {
+            "description": "Ensures the request is idempotent.",
+            "$ref": "#/components/parameters/idempotency-key-header"
+          },
+          {
+            "$ref": "#/components/parameters/persona-version-header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchReportFraudRequestBody"
+              },
+              "examples": {
+                "Default": {
+                  "value": {
+                    "data": [
+                      {
+                        "id": "inq_7fG2kLp9QrStUvWxYz123456",
+                        "attributes": {
+                          "description": "Confirmed synthetic identity",
+                          "escalated-at": "2026-12-15T05:15:00.000Z"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Per-item fraud report results for Inquiries.",
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/rate-limit-limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/rate-limit-remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/rate-limit-reset"
+              },
+              "Request-Id": {
+                "$ref": "#/components/headers/request-id"
+              },
+              "Persona-Environment-Id": {
+                "$ref": "#/components/headers/persona-environment-id"
+              },
+              "Persona-Organization-Id": {
+                "$ref": "#/components/headers/persona-organization-id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchReportFraudResponseBody"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "data": [
+                        {
+                          "index": 0,
+                          "id": "inq_7fG2kLp9QrStUvWxYz123456",
+                          "type": "inquiry",
+                          "status": "succeeded",
+                          "fraud": {
+                            "escalated-risk-level": "high",
+                            "escalated-at": "2026-12-15T05:15:00.000Z",
+                            "description": "Confirmed synthetic identity"
+                          },
+                          "errors": []
+                        }
+                      ],
+                      "meta": {
+                        "total-count": 1,
+                        "succeeded-count": 1,
+                        "failed-count": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was unacceptable, often due to invalid parameters.",
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "description": "An invalid API key was provided.",
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "description": "The given API key doesn\u2019t have permissions to perform the request or a quota has been exceeded.",
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "description": "The request conflicts with another request, often due to attempting to create a duplicate resource.",
+            "$ref": "#/components/responses/conflict"
+          },
+          "422": {
+            "description": "The request modifies the resource in an unacceptable way, often due to an invalid action or parameter.",
+            "$ref": "#/components/responses/unprocessable-entity"
+          },
+          "429": {
+            "description": "Your organization\u2019s rate limit has been exceeded. We recommend an exponential backoff on requests.",
+            "$ref": "#/components/responses/too-many-requests"
           }
         },
         "x-persona-product": "Inquiries"
@@ -24360,6 +24620,136 @@
         "x-persona-product": "Transactions"
       }
     },
+    "/transactions/report-fraud": {
+      "post": {
+        "tags": [
+          "Transactions"
+        ],
+        "summary": "Report fraud on Transactions",
+        "description": "Reports confirmed fraud for up to 100 Transactions in the current environment by persisting a high-risk fraud escalation for each valid Transaction. Requires the \u0060txn.write\u0060 permission. No product events or webhooks are emitted. Each item is processed independently and returned in request order with per-item status, fraud escalation state, and errors.",
+        "operationId": "ReportFraudOnTransactions",
+        "parameters": [
+          {
+            "description": "Determines casing for the API response.",
+            "$ref": "#/components/parameters/key-inflection-header"
+          },
+          {
+            "description": "Ensures the request is idempotent.",
+            "$ref": "#/components/parameters/idempotency-key-header"
+          },
+          {
+            "$ref": "#/components/parameters/persona-version-header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchReportFraudRequestBody"
+              },
+              "examples": {
+                "Default": {
+                  "value": {
+                    "data": [
+                      {
+                        "id": "txn_7fG2kLp9QrStUvWxYz123456",
+                        "attributes": {
+                          "description": "Confirmed issuer chargeback",
+                          "escalated-at": "2026-12-15T05:15:00.000Z"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Per-item fraud report results for Transactions.",
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/rate-limit-limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/rate-limit-remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/rate-limit-reset"
+              },
+              "Request-Id": {
+                "$ref": "#/components/headers/request-id"
+              },
+              "Persona-Environment-Id": {
+                "$ref": "#/components/headers/persona-environment-id"
+              },
+              "Persona-Organization-Id": {
+                "$ref": "#/components/headers/persona-organization-id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchReportFraudResponseBody"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "data": [
+                        {
+                          "index": 0,
+                          "id": "txn_7fG2kLp9QrStUvWxYz123456",
+                          "type": "transaction",
+                          "status": "succeeded",
+                          "fraud": {
+                            "escalated-risk-level": "high",
+                            "escalated-at": "2026-12-15T05:15:00.000Z",
+                            "description": "Confirmed issuer chargeback"
+                          },
+                          "errors": []
+                        }
+                      ],
+                      "meta": {
+                        "total-count": 1,
+                        "succeeded-count": 1,
+                        "failed-count": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was unacceptable, often due to invalid parameters.",
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "description": "An invalid API key was provided.",
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "description": "The given API key doesn\u2019t have permissions to perform the request or a quota has been exceeded.",
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "description": "The request conflicts with another request, often due to attempting to create a duplicate resource.",
+            "$ref": "#/components/responses/conflict"
+          },
+          "422": {
+            "description": "The request modifies the resource in an unacceptable way, often due to an invalid action or parameter.",
+            "$ref": "#/components/responses/unprocessable-entity"
+          },
+          "429": {
+            "description": "Your organization\u2019s rate limit has been exceeded. We recommend an exponential backoff on requests.",
+            "$ref": "#/components/responses/too-many-requests"
+          }
+        },
+        "x-persona-product": "Transactions"
+      }
+    },
     "/transactions/{transactionId}": {
       "delete": {
         "tags": [
@@ -27946,6 +28336,136 @@
         "x-persona-product": "Verifications"
       }
     },
+    "/verifications/report-fraud": {
+      "post": {
+        "tags": [
+          "Verifications"
+        ],
+        "summary": "Report fraud on Verifications",
+        "description": "Reports confirmed fraud for up to 100 Verifications in the current environment by persisting a high-risk fraud escalation for each valid Verification. Requires the \u0060verification.write\u0060 permission. No product events or webhooks are emitted. Each item is processed independently and returned in request order with per-item status, fraud escalation state, and errors.",
+        "operationId": "ReportFraudOnVerifications",
+        "parameters": [
+          {
+            "description": "Determines casing for the API response.",
+            "$ref": "#/components/parameters/key-inflection-header"
+          },
+          {
+            "description": "Ensures the request is idempotent.",
+            "$ref": "#/components/parameters/idempotency-key-header"
+          },
+          {
+            "$ref": "#/components/parameters/persona-version-header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchReportFraudRequestBody"
+              },
+              "examples": {
+                "Default": {
+                  "value": {
+                    "data": [
+                      {
+                        "id": "ver_7fG2kLp9QrStUvWxYz123456",
+                        "attributes": {
+                          "description": "Confirmed forged document",
+                          "escalated-at": "2026-12-15T05:15:00.000Z"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Per-item fraud report results for Verifications.",
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/rate-limit-limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/rate-limit-remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/rate-limit-reset"
+              },
+              "Request-Id": {
+                "$ref": "#/components/headers/request-id"
+              },
+              "Persona-Environment-Id": {
+                "$ref": "#/components/headers/persona-environment-id"
+              },
+              "Persona-Organization-Id": {
+                "$ref": "#/components/headers/persona-organization-id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchReportFraudResponseBody"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "data": [
+                        {
+                          "index": 0,
+                          "id": "ver_7fG2kLp9QrStUvWxYz123456",
+                          "type": "verification/government-id",
+                          "status": "succeeded",
+                          "fraud": {
+                            "escalated-risk-level": "high",
+                            "escalated-at": "2026-12-15T05:15:00.000Z",
+                            "description": "Confirmed forged document"
+                          },
+                          "errors": []
+                        }
+                      ],
+                      "meta": {
+                        "total-count": 1,
+                        "succeeded-count": 1,
+                        "failed-count": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was unacceptable, often due to invalid parameters.",
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "description": "An invalid API key was provided.",
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "description": "The given API key doesn\u2019t have permissions to perform the request or a quota has been exceeded.",
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "description": "The request conflicts with another request, often due to attempting to create a duplicate resource.",
+            "$ref": "#/components/responses/conflict"
+          },
+          "422": {
+            "description": "The request modifies the resource in an unacceptable way, often due to an invalid action or parameter.",
+            "$ref": "#/components/responses/unprocessable-entity"
+          },
+          "429": {
+            "description": "Your organization\u2019s rate limit has been exceeded. We recommend an exponential backoff on requests.",
+            "$ref": "#/components/responses/too-many-requests"
+          }
+        },
+        "x-persona-product": "Verifications"
+      }
+    },
     "/verifications/{verificationId}": {
       "get": {
         "tags": [
@@ -29783,7 +30303,7 @@
           "Workflows"
         ],
         "summary": "Create a Workflow Run",
-        "description": "Creates a new Workflow Run.\n\nNote: The payload is arbitrary and defined by the Workflow version trigger schema.",
+        "description": "Creates a new Workflow Run.\n\nA successful response means Persona accepted the request, validated \u0060fields\u0060 against the\ntrigger payload schema of the Workflow Version that will run (when configured), and created\nthe Workflow Run. It does not mean the Workflow has finished: the Workflow\u0027s steps execute\nasynchronously after the response is returned, so the response does not wait for them or\nreport their final outcome, and the returned \u0060status\u0060 is not a completion guarantee.\n\nTo check whether the run has completed, use [Retrieve a Workflow Run](https://docs.withpersona.com/api-reference/workflows/retrieve-a-workflow-run)\nwith the returned \u0060id\u0060.\n\nNote: The payload is arbitrary and defined by the Workflow version trigger schema.\n",
         "externalDocs": {
           "description": "Full documentation for this API on the Persona website.",
           "url": "https://docs.withpersona.com/api-reference/workflow-runs/create-a-workflow-run"
@@ -29829,7 +30349,7 @@
         },
         "responses": {
           "200": {
-            "description": "This endpoint returns a Workflow object.",
+            "description": "This endpoint returns a Workflow Run object.",
             "headers": {
               "RateLimit-Limit": {
                 "$ref": "#/components/headers/rate-limit-limit"
@@ -30616,6 +31136,44 @@
         },
         "additionalProperties": false,
         "description": "An Account object.\n\nNote that \u0060fields\u0060 is **not** key inflected."
+      },
+      "BatchReportFraudRequestBody": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BatchReportFraudRequestBodyDataItem"
+            },
+            "description": "Ordered list of resources to report as confirmed fraud. At least 1 and at most 100 items per request. Duplicate IDs within a single request fail validation at the item level."
+          }
+        },
+        "additionalProperties": false
+      },
+      "BatchReportFraudResponseBody": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BatchReportFraudResponseBodyDataItem"
+            },
+            "description": "Per-item fraud report outcomes in the same order as the request \u0060data\u0060 array."
+          },
+          "meta": {
+            "$ref": "#/components/schemas/BatchReportFraudResponseBodyMeta"
+          }
+        },
+        "additionalProperties": false
       },
       "SchemaValue": {
         "type": "object",
@@ -34142,6 +34700,28 @@
         "additionalProperties": false,
         "description": "A User object"
       },
+      "ReportScreening": {
+        "title": "Screening Report",
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ReportScreeningType"
+          },
+          "id": {
+            "type": "string",
+            "description": "The ID of the report",
+            "example": "rep_7WNzPaNcroBKLarNHBjYDLAp"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ReportScreeningAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/ReportSharedRelationships"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A Screening Report"
+      },
       "Selfie": {
         "type": "object",
         "properties": {
@@ -34855,28 +35435,6 @@
         },
         "additionalProperties": false,
         "description": "The current rate limit for a resource."
-      },
-      "ReportScreening": {
-        "title": "Screening Report",
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/ReportScreeningType"
-          },
-          "id": {
-            "type": "string",
-            "description": "The ID of the report",
-            "example": "rep_7WNzPaNcroBKLarNHBjYDLAp"
-          },
-          "attributes": {
-            "$ref": "#/components/schemas/ReportScreeningAttributes"
-          },
-          "relationships": {
-            "$ref": "#/components/schemas/ReportSharedRelationships"
-          }
-        },
-        "additionalProperties": false,
-        "description": "A Screening Report"
       },
       "Report": {
         "x-client-original-discriminator": {
@@ -36159,6 +36717,31 @@
         },
         "additionalProperties": false,
         "description": "An Importer Pipeline Run object."
+      },
+      "ReportEmailAddressRedacted": {
+        "required": [
+          "type",
+          "id",
+          "attributes"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ReportEmailAddressRedactedType"
+          },
+          "id": {
+            "examples": [
+              "rep_xLnE9n9YGvxCDo3Ci42mnoBN"
+            ],
+            "type": "string",
+            "description": "Unique identifier for the redacted Report. Starts with \u0060rep_\u0060."
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ReportEmailAddressRedactedAttributes"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Minimal redacted email address report payload emitted by the \u0060report/email-address.redacted\u0060 webhook event. Contains only the report type, report identifier, and redaction timestamp. No email address, domain, vendor outputs, risk or age signals, PII, \u0060relationships\u0060, or \u0060included\u0060 objects are serialized."
       },
       "WebhookBodyEmptyContext": {
         "type": "object",
@@ -43454,6 +44037,96 @@
           }
         }
       },
+      "ReportScreeningAttributes": {
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "The status of the report\n\nPossible values:\n- pending\n- ready\n- errored\n\nDo not assume this is a static enumeration; Persona may add new values in\nthe future without a versioned update."
+          },
+          "created-at": {
+            "type": "string",
+            "description": "The time the report was created in ISO 8601 format",
+            "example": "2020-04-12T05:08:51.000Z"
+          },
+          "completed-at": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The time the report completed processing in ISO 8601 format",
+            "example": "2020-04-13T00:23:57.000Z"
+          },
+          "redacted-at": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The time the report was redacted in ISO 8601 format",
+            "example": null
+          },
+          "report-template-version-name": {
+            "type": "string",
+            "description": "The name of the report template version used for this report",
+            "example": "v1"
+          },
+          "has-match": {
+            "type": "boolean",
+            "description": "Whether or not the report matched"
+          },
+          "is-continuous": {
+            "type": "boolean",
+            "description": "Whether or not this report has been run more than once"
+          },
+          "is-recurring": {
+            "type": "boolean",
+            "description": "Whether or not this report is scheduled to run in the future"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "tag1"
+            },
+            "description": "Tags on the report"
+          },
+          "query": {
+            "$ref": "#/components/schemas/ReportScreeningAttributesAllOf2Query"
+          },
+          "screening-coverage": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "person_watchlist"
+            },
+            "description": "The screening coverage configured on this report\u0027s template version (e.g. \u0060person_watchlist\u0060, \u0060business_watchlist\u0060, \u0060politically_exposed_person\u0060, \u0060person_adverse_media\u0060, \u0060business_adverse_media\u0060).\nDo not assume this is a static enumeration; Persona may add new values in the future without a versioned update."
+          },
+          "matched-screening-types": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "example": "sanction"
+            },
+            "description": "The types of screening (e.g. sanction, warning, PEP, adverse media) that produced at least one matched record on this report.\nDo not assume this is a static enumeration; Persona may add new values in the future without a versioned update."
+          },
+          "matched-records": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ReportScreeningAttributesAllOf2MatchedRecordsItem"
+            },
+            "description": "The records that matched from the search input, across all configured screening types"
+          }
+        }
+      },
       "VerificationBankPennydropAttributes": {
         "unevaluatedProperties": {
           "not": {}
@@ -48390,6 +49063,9 @@
           },
           {
             "$ref": "#/components/schemas/InquiryIncludedObjectsItemOneOf82"
+          },
+          {
+            "$ref": "#/components/schemas/InquiryIncludedObjectsItemOneOf83"
           }
         ],
         "x-client-original-discriminator": {
@@ -48421,6 +49097,7 @@
             "report/politically-exposed-person": "#/components/schemas/ReportPoliticallyExposedPerson",
             "report/profile": "#/components/schemas/ReportProfile",
             "report/profile-non-authoritative": "#/components/schemas/ReportProfileNonAuthoritative",
+            "report/screening": "#/components/schemas/ReportScreening",
             "report/integration/sentilink-scores": "#/components/schemas/ReportSentilinkScores",
             "report/social-media": "#/components/schemas/ReportSocialMedia",
             "report/synthetic": "#/components/schemas/ReportSynthetic",
@@ -49846,88 +50523,6 @@
           },
           "allow-fuzzy-name-first": {
             "type": "boolean"
-          }
-        }
-      },
-      "ReportScreeningAttributes": {
-        "unevaluatedProperties": {
-          "not": {}
-        },
-        "type": "object",
-        "properties": {
-          "status": {
-            "type": "string",
-            "description": "The status of the report\n\nPossible values:\n- pending\n- ready\n- errored\n\nDo not assume this is a static enumeration; Persona may add new values in\nthe future without a versioned update."
-          },
-          "created-at": {
-            "type": "string",
-            "description": "The time the report was created in ISO 8601 format",
-            "example": "2020-04-12T05:08:51.000Z"
-          },
-          "completed-at": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The time the report completed processing in ISO 8601 format",
-            "example": "2020-04-13T00:23:57.000Z"
-          },
-          "redacted-at": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The time the report was redacted in ISO 8601 format",
-            "example": null
-          },
-          "report-template-version-name": {
-            "type": "string",
-            "description": "The name of the report template version used for this report",
-            "example": "v1"
-          },
-          "has-match": {
-            "type": "boolean",
-            "description": "Whether or not the report matched"
-          },
-          "is-continuous": {
-            "type": "boolean",
-            "description": "Whether or not this report has been run more than once"
-          },
-          "is-recurring": {
-            "type": "boolean",
-            "description": "Whether or not this report is scheduled to run in the future"
-          },
-          "tags": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "example": "tag1"
-            },
-            "description": "Tags on the report"
-          },
-          "query": {
-            "$ref": "#/components/schemas/ReportScreeningAttributesAllOf2Query"
-          },
-          "matched-screening-types": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "type": "string",
-              "example": "sanction"
-            },
-            "description": "The types of screening (e.g. sanction, warning, PEP, adverse media) that produced at least one matched record on this report.\nDo not assume this is a static enumeration; Persona may add new values in the future without a versioned update."
-          },
-          "matched-records": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/ReportScreeningAttributesAllOf2MatchedRecordsItem"
-            },
-            "description": "The records that matched from the search input, across all configured screening types"
           }
         }
       },
@@ -52874,6 +53469,117 @@
         },
         "additionalProperties": false
       },
+      "BatchReportFraudRequestBodyDataItem": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "examples": [
+              "txn_7fG2kLp9QrStUvWxYz123456"
+            ],
+            "minLength": 1,
+            "type": "string",
+            "description": "Token of the target resource in the current environment."
+          },
+          "type": {
+            "examples": [
+              "transaction"
+            ],
+            "type": "string",
+            "description": "Optional JSON:API resource type matching the collection endpoint.",
+            "x-polymorphic": true
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/BatchReportFraudRequestBodyDataItemAttributes"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BatchReportFraudResponseBodyDataItem": {
+        "required": [
+          "index",
+          "id",
+          "type",
+          "status",
+          "fraud",
+          "errors"
+        ],
+        "type": "object",
+        "properties": {
+          "index": {
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "description": "Zero-based position of the item in the request \u0060data\u0060 array."
+          },
+          "id": {
+            "examples": [
+              "txn_7fG2kLp9QrStUvWxYz123456"
+            ],
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Target resource ID echoed from the request item, or \u0060null\u0060 if missing."
+          },
+          "type": {
+            "examples": [
+              "transaction"
+            ],
+            "type": "string",
+            "description": "JSON:API resource type of the target resource.",
+            "x-polymorphic": true
+          },
+          "status": {
+            "examples": [
+              "succeeded"
+            ],
+            "type": "string",
+            "description": "Outcome for this item (\u0060succeeded\u0060 or \u0060failed\u0060). Do not assume this is a static enumeration; Persona may add new values in the future without a versioned update."
+          },
+          "fraud": {
+            "$ref": "#/components/schemas/BatchReportFraudResponseBodyDataItemFraud"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BatchReportFraudResponseBodyDataItemErrorsItem"
+            },
+            "description": "Item-level errors when \u0060status\u0060 is \u0060failed\u0060; empty array when \u0060succeeded\u0060."
+          }
+        },
+        "additionalProperties": false
+      },
+      "BatchReportFraudResponseBodyMeta": {
+        "required": [
+          "total-count",
+          "succeeded-count",
+          "failed-count"
+        ],
+        "type": "object",
+        "properties": {
+          "total-count": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Total number of items in the request batch."
+          },
+          "succeeded-count": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Number of items that succeeded."
+          },
+          "failed-count": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Number of items that failed."
+          }
+        },
+        "additionalProperties": false
+      },
       "SchemaValueData": {
         "type": "object",
         "properties": {
@@ -54113,9 +54819,6 @@
           "name": {
             "type": "string",
             "example": "Adverse Media"
-          },
-          "token": {
-            "type": "string"
           },
           "types": {
             "type": "array",
@@ -56692,6 +57395,23 @@
         },
         "additionalProperties": false
       },
+      "ReportEmailAddressRedactedAttributes": {
+        "required": [
+          "redacted-at"
+        ],
+        "type": "object",
+        "properties": {
+          "redacted-at": {
+            "examples": [
+              "2024-02-15T23:55:00.000Z"
+            ],
+            "type": "string",
+            "description": "Datetime when the email address report was redacted.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
       "UpdateAnAccountJsonRequestData": {
         "type": "object",
         "properties": {
@@ -59094,132 +59814,6 @@
         },
         "additionalProperties": false
       },
-      "VerificationBusinessWebsiteAttributesAllOf2ExtractedIdentity": {
-        "type": "object",
-        "properties": {
-          "business-names": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/BusinessWebsiteExtractedIdentityRecord"
-            },
-            "description": "Business names extracted from the website."
-          },
-          "addresses": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/BusinessWebsiteExtractedIdentityRecord"
-            },
-            "description": "Addresses extracted from the website."
-          },
-          "phone-numbers": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/BusinessWebsiteExtractedIdentityRecord"
-            },
-            "description": "Phone numbers extracted from the website."
-          },
-          "emails": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/BusinessWebsiteExtractedIdentityRecord"
-            },
-            "description": "Email addresses extracted from the website."
-          }
-        },
-        "additionalProperties": false,
-        "description": "Identity details extracted from the website. Each list is null when the verification has not finished processing or has been redacted."
-      },
-      "VerificationDigitalIdSerproAttributesAllOf2QrCodeAttachmentsItem": {
-        "type": "object",
-        "properties": {
-          "filename": {
-            "type": "string"
-          },
-          "url": {
-            "type": "string"
-          },
-          "byte-size": {
-            "type": "integer"
-          }
-        },
-        "additionalProperties": false
-      },
-      "VerificationJpMyNumberNfcScanAttributesAllOf2SelfiePhoto": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "properties": {
-          "byte-size": {
-            "examples": [
-              316802
-            ],
-            "type": "integer",
-            "default": 0
-          },
-          "url": {
-            "examples": [
-              "https://files.withpersona.com/..."
-            ],
-            "type": "string"
-          }
-        },
-        "description": "Portrait photo of the bearer extracted from the NFC card, when present."
-      },
-      "VerificationMdocAttributesAllOf2PortraitPhoto": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "properties": {
-          "byte-size": {
-            "examples": [
-              316802
-            ],
-            "type": "integer",
-            "default": 0
-          },
-          "url": {
-            "examples": [
-              "https://files.withpersona.com/..."
-            ],
-            "type": "string"
-          }
-        },
-        "description": "The portrait photo extracted from the mobile document credential."
-      },
-      "DeploymentRoute2AttributesRulesItemStrategyOneOf1Version": {
-        "required": [
-          "token",
-          "tag"
-        ],
-        "type": "object",
-        "properties": {
-          "token": {
-            "examples": [
-              "wfv_ZW6bqnQGWw1fzT3N3Brd8mKS"
-            ],
-            "type": "string",
-            "description": "The resource version\u0027s token."
-          },
-          "tag": {
-            "$ref": "#/components/schemas/VersionTag"
-          }
-        },
-        "additionalProperties": false
-      },
       "ReportScreeningAttributesAllOf2Query": {
         "type": [
           "null",
@@ -59511,6 +60105,132 @@
             "items": {
               "$ref": "#/components/schemas/ReportScreeningAttributesAllOf2MatchedRecordsItemArticlesItem"
             }
+          }
+        },
+        "additionalProperties": false
+      },
+      "VerificationBusinessWebsiteAttributesAllOf2ExtractedIdentity": {
+        "type": "object",
+        "properties": {
+          "business-names": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/BusinessWebsiteExtractedIdentityRecord"
+            },
+            "description": "Business names extracted from the website."
+          },
+          "addresses": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/BusinessWebsiteExtractedIdentityRecord"
+            },
+            "description": "Addresses extracted from the website."
+          },
+          "phone-numbers": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/BusinessWebsiteExtractedIdentityRecord"
+            },
+            "description": "Phone numbers extracted from the website."
+          },
+          "emails": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/BusinessWebsiteExtractedIdentityRecord"
+            },
+            "description": "Email addresses extracted from the website."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Identity details extracted from the website. Each list is null when the verification has not finished processing or has been redacted."
+      },
+      "VerificationDigitalIdSerproAttributesAllOf2QrCodeAttachmentsItem": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "byte-size": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      },
+      "VerificationJpMyNumberNfcScanAttributesAllOf2SelfiePhoto": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "byte-size": {
+            "examples": [
+              316802
+            ],
+            "type": "integer",
+            "default": 0
+          },
+          "url": {
+            "examples": [
+              "https://files.withpersona.com/..."
+            ],
+            "type": "string"
+          }
+        },
+        "description": "Portrait photo of the bearer extracted from the NFC card, when present."
+      },
+      "VerificationMdocAttributesAllOf2PortraitPhoto": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "byte-size": {
+            "examples": [
+              316802
+            ],
+            "type": "integer",
+            "default": 0
+          },
+          "url": {
+            "examples": [
+              "https://files.withpersona.com/..."
+            ],
+            "type": "string"
+          }
+        },
+        "description": "The portrait photo extracted from the mobile document credential."
+      },
+      "DeploymentRoute2AttributesRulesItemStrategyOneOf1Version": {
+        "required": [
+          "token",
+          "tag"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "examples": [
+              "wfv_ZW6bqnQGWw1fzT3N3Brd8mKS"
+            ],
+            "type": "string",
+            "description": "The resource version\u0027s token."
+          },
+          "tag": {
+            "$ref": "#/components/schemas/VersionTag"
           }
         },
         "additionalProperties": false
@@ -60582,6 +61302,103 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/AccountRelationshipsAccountTypeData"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BatchReportFraudRequestBodyDataItemAttributes": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "examples": [
+              "Confirmed via issuer chargeback"
+            ],
+            "maxLength": 255,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Optional human-readable description or reason for reporting confirmed fraud (maximum 255 characters)."
+          },
+          "escalated-at": {
+            "examples": [
+              "2026-12-15T05:00:00.000Z"
+            ],
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Optional ISO 8601 timestamp when fraud was confirmed or escalated. Cannot be in the future; defaults to the current server time.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Optional fraud escalation details for this item."
+      },
+      "BatchReportFraudResponseBodyDataItemFraud": {
+        "required": [
+          "escalated-risk-level",
+          "escalated-at",
+          "description"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "escalated-risk-level": {
+            "examples": [
+              "high"
+            ],
+            "type": "string",
+            "description": "Risk level recorded on the fraud escalation (\u0060high\u0060 for confirmed fraud reports)."
+          },
+          "escalated-at": {
+            "examples": [
+              "2026-12-15T05:15:00.000Z"
+            ],
+            "type": "string",
+            "description": "ISO 8601 timestamp recorded on the fraud escalation.",
+            "format": "date-time"
+          },
+          "description": {
+            "examples": [
+              "Confirmed via issuer chargeback"
+            ],
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Description recorded on the fraud escalation, or \u0060null\u0060 if omitted."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Persisted fraud escalation state for this resource, or \u0060null\u0060 when the item failed."
+      },
+      "BatchReportFraudResponseBodyDataItemErrorsItem": {
+        "required": [
+          "code",
+          "title",
+          "details",
+          "source",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/BatchReportFraudResponseBodyDataItemErrorsItemSource"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/BatchReportFraudResponseBodyDataItemErrorsItemMeta"
           }
         },
         "additionalProperties": false
@@ -62989,9 +63806,6 @@
             "type": "string",
             "example": "Adverse Media"
           },
-          "token": {
-            "type": "string"
-          },
           "types": {
             "type": "array",
             "items": {
@@ -64577,19 +65391,6 @@
         },
         "additionalProperties": false
       },
-      "VerificationJpMyNumberNfcScanAttributesAllOf2VehicleClassesAdditionalProperties": {
-        "type": "object",
-        "properties": {
-          "acquisition-date": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date"
-          }
-        },
-        "additionalProperties": false
-      },
       "ReportScreeningAttributesAllOf2MatchedRecordsItemNamesItem": {
         "type": "object",
         "properties": {
@@ -64873,6 +65674,19 @@
         },
         "additionalProperties": false
       },
+      "VerificationJpMyNumberNfcScanAttributesAllOf2VehicleClassesAdditionalProperties": {
+        "type": "object",
+        "properties": {
+          "acquisition-date": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
       "ReportBusinessLookupRequestAttributesAllOf2QueryAssociatedPeopleItem": {
         "type": "object",
         "properties": {
@@ -65099,6 +65913,33 @@
           },
           "type": {
             "$ref": "#/components/schemas/AccountRelationshipsAccountTypeDataType"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BatchReportFraudResponseBodyDataItemErrorsItemSource": {
+        "required": [
+          "pointer"
+        ],
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BatchReportFraudResponseBodyDataItemErrorsItemMeta": {
+        "required": [
+          "category"
+        ],
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
           }
         },
         "additionalProperties": false
@@ -71906,6 +72747,15 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/WebhookReportEmailAddressErroredRequestData"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WebhookReportEmailAddressRedactedRequest": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/WebhookReportEmailAddressRedactedRequestData"
           }
         },
         "additionalProperties": false
@@ -79638,6 +80488,27 @@
           }
         }
       },
+      "WebhookReportEmailAddressRedactedRequestData": {
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/WebhookBodySharedDataType"
+          },
+          "id": {
+            "examples": [
+              "evt_ABC123"
+            ],
+            "type": "string",
+            "description": "Unique identifier for this Event. Starts with \u0060evt_\u0060."
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/WebhookReportEmailAddressRedactedRequestDataAttributes"
+          }
+        }
+      },
       "WebhookReportPhoneNumberReadyRequestData": {
         "unevaluatedProperties": {
           "not": {}
@@ -83889,6 +84760,28 @@
           }
         }
       },
+      "WebhookReportEmailAddressRedactedRequestDataAttributes": {
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/ReportEmailAddressRedactedName"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/WebhookReportEmailAddressRedactedRequestDataAttributesPayload"
+          },
+          "created-at": {
+            "examples": [
+              "2023-09-21T18:29:40.000Z"
+            ],
+            "type": "string",
+            "description": "Datetime when the event was created.",
+            "format": "date-time"
+          }
+        }
+      },
       "WebhookReportPhoneNumberReadyRequestDataAttributes": {
         "unevaluatedProperties": {
           "not": {}
@@ -86663,6 +87556,18 @@
         },
         "additionalProperties": false
       },
+      "WebhookReportEmailAddressRedactedRequestDataAttributesPayload": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ReportEmailAddressRedacted"
+          }
+        },
+        "additionalProperties": false
+      },
       "WebhookReportPhoneNumberReadyRequestDataAttributesPayload": {
         "type": "object",
         "properties": {
@@ -88789,6 +89694,23 @@
           ]
         }
       },
+      "ReportScreeningType": {
+        "enum": [
+          "report/screening"
+        ],
+        "type": "string",
+        "x-client-original-const": "report/screening",
+        "x-ms-enum": {
+          "name": "ReportScreeningType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "report/screening",
+              "name": "ReportScreening"
+            }
+          ]
+        }
+      },
       "InquirySessionType": {
         "enum": [
           "inquiry-session"
@@ -89261,23 +90183,6 @@
             {
               "value": "rate-limit/api",
               "name": "RateLimitApi"
-            }
-          ]
-        }
-      },
-      "ReportScreeningType": {
-        "enum": [
-          "report/screening"
-        ],
-        "type": "string",
-        "x-client-original-const": "report/screening",
-        "x-ms-enum": {
-          "name": "ReportScreeningType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "report/screening",
-              "name": "ReportScreening"
             }
           ]
         }
@@ -89914,6 +90819,23 @@
           ]
         }
       },
+      "ReportEmailAddressRedactedType": {
+        "enum": [
+          "report/email-address"
+        ],
+        "type": "string",
+        "x-client-original-const": "report/email-address",
+        "x-ms-enum": {
+          "name": "ReportEmailAddressRedactedType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "report/email-address",
+              "name": "ReportEmailAddress"
+            }
+          ]
+        }
+      },
       "FullVisibility": {
         "enum": [
           "full"
@@ -90233,6 +91155,7 @@
           "report/custom-list.ready",
           "report/email-address.errored",
           "report/email-address.ready",
+          "report/email-address.redacted",
           "report/finra-broker-check.errored",
           "report/finra-broker-check.ready",
           "report/kyckr-business-lookup.errored",
@@ -90949,6 +91872,10 @@
             {
               "value": "report/email-address.ready",
               "name": "ReportEmailAddressReady"
+            },
+            {
+              "value": "report/email-address.redacted",
+              "name": "ReportEmailAddressRedacted"
             },
             {
               "value": "report/finra-broker-check.errored",
@@ -95099,6 +96026,23 @@
           ]
         }
       },
+      "ReportEmailAddressRedactedName": {
+        "enum": [
+          "report/email-address.redacted"
+        ],
+        "type": "string",
+        "x-client-original-const": "report/email-address.redacted",
+        "x-ms-enum": {
+          "name": "ReportEmailAddressRedactedName",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "report/email-address.redacted",
+              "name": "ReportEmailAddressRedacted"
+            }
+          ]
+        }
+      },
       "ReportPhoneNumberReadyName": {
         "enum": [
           "report/phone-number.ready"
@@ -98213,6 +99157,43 @@
         "properties": {
           "type": {
             "enum": [
+              "report/screening"
+            ],
+            "type": "string",
+            "x-client-original-const": "report/screening",
+            "x-ms-enum": {
+              "name": "Type",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "report/screening",
+                  "name": "ReportScreening"
+                }
+              ]
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "The ID of the report",
+            "example": "rep_7WNzPaNcroBKLarNHBjYDLAp"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ReportScreeningAttributes"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/ReportSharedRelationships"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "InquiryIncludedObjectsItemOneOf28": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
               "report/integration/sentilink-scores"
             ],
             "type": "string",
@@ -98247,7 +99228,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf28": {
+      "InquiryIncludedObjectsItemOneOf29": {
         "type": "object",
         "properties": {
           "type": {
@@ -98284,7 +99265,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf29": {
+      "InquiryIncludedObjectsItemOneOf30": {
         "type": "object",
         "properties": {
           "type": {
@@ -98323,7 +99304,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf30": {
+      "InquiryIncludedObjectsItemOneOf31": {
         "type": "object",
         "properties": {
           "type": {
@@ -98360,7 +99341,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf31": {
+      "InquiryIncludedObjectsItemOneOf32": {
         "type": "object",
         "properties": {
           "type": {
@@ -98392,7 +99373,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf32": {
+      "InquiryIncludedObjectsItemOneOf33": {
         "type": "object",
         "properties": {
           "type": {
@@ -98430,7 +99411,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf33": {
+      "InquiryIncludedObjectsItemOneOf34": {
         "type": "object",
         "properties": {
           "id": {
@@ -98469,7 +99450,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf34": {
+      "InquiryIncludedObjectsItemOneOf35": {
         "type": "object",
         "properties": {
           "type": {
@@ -98506,7 +99487,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf35": {
+      "InquiryIncludedObjectsItemOneOf36": {
         "type": "object",
         "properties": {
           "type": {
@@ -98543,7 +99524,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf36": {
+      "InquiryIncludedObjectsItemOneOf37": {
         "type": "object",
         "properties": {
           "type": {
@@ -98580,7 +99561,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf37": {
+      "InquiryIncludedObjectsItemOneOf38": {
         "type": "object",
         "properties": {
           "type": {
@@ -98617,7 +99598,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf38": {
+      "InquiryIncludedObjectsItemOneOf39": {
         "type": "object",
         "properties": {
           "type": {
@@ -98654,7 +99635,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf39": {
+      "InquiryIncludedObjectsItemOneOf40": {
         "type": "object",
         "properties": {
           "type": {
@@ -98691,7 +99672,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf40": {
+      "InquiryIncludedObjectsItemOneOf41": {
         "type": "object",
         "properties": {
           "type": {
@@ -98728,7 +99709,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf41": {
+      "InquiryIncludedObjectsItemOneOf42": {
         "type": "object",
         "properties": {
           "type": {
@@ -98765,7 +99746,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf42": {
+      "InquiryIncludedObjectsItemOneOf43": {
         "type": "object",
         "properties": {
           "type": {
@@ -98802,7 +99783,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf43": {
+      "InquiryIncludedObjectsItemOneOf44": {
         "type": "object",
         "properties": {
           "type": {
@@ -98839,7 +99820,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf44": {
+      "InquiryIncludedObjectsItemOneOf45": {
         "type": "object",
         "properties": {
           "type": {
@@ -98876,7 +99857,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf45": {
+      "InquiryIncludedObjectsItemOneOf46": {
         "type": "object",
         "properties": {
           "type": {
@@ -98913,7 +99894,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf46": {
+      "InquiryIncludedObjectsItemOneOf47": {
         "type": "object",
         "properties": {
           "type": {
@@ -98950,7 +99931,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf47": {
+      "InquiryIncludedObjectsItemOneOf48": {
         "type": "object",
         "properties": {
           "type": {
@@ -98987,7 +99968,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf48": {
+      "InquiryIncludedObjectsItemOneOf49": {
         "type": "object",
         "properties": {
           "type": {
@@ -99025,7 +100006,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf49": {
+      "InquiryIncludedObjectsItemOneOf50": {
         "type": "object",
         "properties": {
           "type": {
@@ -99062,7 +100043,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf50": {
+      "InquiryIncludedObjectsItemOneOf51": {
         "type": "object",
         "properties": {
           "type": {
@@ -99099,7 +100080,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf51": {
+      "InquiryIncludedObjectsItemOneOf52": {
         "type": "object",
         "properties": {
           "type": {
@@ -99136,7 +100117,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf52": {
+      "InquiryIncludedObjectsItemOneOf53": {
         "type": "object",
         "properties": {
           "type": {
@@ -99173,7 +100154,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf53": {
+      "InquiryIncludedObjectsItemOneOf54": {
         "type": "object",
         "properties": {
           "type": {
@@ -99210,7 +100191,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf54": {
+      "InquiryIncludedObjectsItemOneOf55": {
         "type": "object",
         "properties": {
           "type": {
@@ -99247,7 +100228,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf55": {
+      "InquiryIncludedObjectsItemOneOf56": {
         "type": "object",
         "properties": {
           "type": {
@@ -99284,7 +100265,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf56": {
+      "InquiryIncludedObjectsItemOneOf57": {
         "type": "object",
         "properties": {
           "type": {
@@ -99321,7 +100302,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf57": {
+      "InquiryIncludedObjectsItemOneOf58": {
         "type": "object",
         "properties": {
           "type": {
@@ -99358,7 +100339,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf58": {
+      "InquiryIncludedObjectsItemOneOf59": {
         "type": "object",
         "properties": {
           "type": {
@@ -99395,7 +100376,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf59": {
+      "InquiryIncludedObjectsItemOneOf60": {
         "type": "object",
         "properties": {
           "type": {
@@ -99432,7 +100413,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf60": {
+      "InquiryIncludedObjectsItemOneOf61": {
         "type": "object",
         "properties": {
           "type": {
@@ -99469,7 +100450,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf61": {
+      "InquiryIncludedObjectsItemOneOf62": {
         "type": "object",
         "properties": {
           "type": {
@@ -99506,7 +100487,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf62": {
+      "InquiryIncludedObjectsItemOneOf63": {
         "type": "object",
         "properties": {
           "type": {
@@ -99543,7 +100524,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf63": {
+      "InquiryIncludedObjectsItemOneOf64": {
         "type": "object",
         "properties": {
           "type": {
@@ -99580,7 +100561,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf64": {
+      "InquiryIncludedObjectsItemOneOf65": {
         "type": "object",
         "properties": {
           "type": {
@@ -99617,7 +100598,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf65": {
+      "InquiryIncludedObjectsItemOneOf66": {
         "type": "object",
         "properties": {
           "type": {
@@ -99654,7 +100635,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf66": {
+      "InquiryIncludedObjectsItemOneOf67": {
         "type": "object",
         "properties": {
           "type": {
@@ -99691,7 +100672,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf67": {
+      "InquiryIncludedObjectsItemOneOf68": {
         "type": "object",
         "properties": {
           "type": {
@@ -99728,7 +100709,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf68": {
+      "InquiryIncludedObjectsItemOneOf69": {
         "type": "object",
         "properties": {
           "type": {
@@ -99765,7 +100746,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf69": {
+      "InquiryIncludedObjectsItemOneOf70": {
         "type": "object",
         "properties": {
           "type": {
@@ -99802,7 +100783,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf70": {
+      "InquiryIncludedObjectsItemOneOf71": {
         "type": "object",
         "properties": {
           "type": {
@@ -99839,7 +100820,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf71": {
+      "InquiryIncludedObjectsItemOneOf72": {
         "type": "object",
         "properties": {
           "type": {
@@ -99876,7 +100857,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf72": {
+      "InquiryIncludedObjectsItemOneOf73": {
         "type": "object",
         "properties": {
           "type": {
@@ -99913,7 +100894,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf73": {
+      "InquiryIncludedObjectsItemOneOf74": {
         "type": "object",
         "properties": {
           "type": {
@@ -99950,7 +100931,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf74": {
+      "InquiryIncludedObjectsItemOneOf75": {
         "type": "object",
         "properties": {
           "type": {
@@ -99987,7 +100968,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf75": {
+      "InquiryIncludedObjectsItemOneOf76": {
         "type": "object",
         "properties": {
           "type": {
@@ -100024,7 +101005,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf76": {
+      "InquiryIncludedObjectsItemOneOf77": {
         "type": "object",
         "properties": {
           "type": {
@@ -100061,7 +101042,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf77": {
+      "InquiryIncludedObjectsItemOneOf78": {
         "type": "object",
         "properties": {
           "type": {
@@ -100098,7 +101079,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf78": {
+      "InquiryIncludedObjectsItemOneOf79": {
         "type": "object",
         "properties": {
           "type": {
@@ -100135,7 +101116,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf79": {
+      "InquiryIncludedObjectsItemOneOf80": {
         "type": "object",
         "properties": {
           "type": {
@@ -100172,7 +101153,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf80": {
+      "InquiryIncludedObjectsItemOneOf81": {
         "type": "object",
         "properties": {
           "type": {
@@ -100210,7 +101191,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf81": {
+      "InquiryIncludedObjectsItemOneOf82": {
         "type": "object",
         "properties": {
           "type": {
@@ -100248,7 +101229,7 @@
         ],
         "additionalProperties": false
       },
-      "InquiryIncludedObjectsItemOneOf82": {
+      "InquiryIncludedObjectsItemOneOf83": {
         "type": "object",
         "properties": {
           "type": {
@@ -112206,6 +113187,9 @@
                 "email": null,
                 "identification-number": null
               },
+              "screening-coverage": [
+                "person_watchlist"
+              ],
               "matched-screening-types": [
                 "sanction"
               ],
@@ -126765,6 +127749,27 @@
           }
         }
       },
+      "report-email-address-redacted-webhook-body": {
+        "value": {
+          "data": {
+            "type": "event",
+            "id": "evt_fv5UkKutsLJYyysmwXWawjrL",
+            "attributes": {
+              "name": "report/email-address.redacted",
+              "payload": {
+                "data": {
+                  "type": "report/email-address",
+                  "id": "rep_xLnE9n9YGvxCDo3Ci42mnoBN",
+                  "attributes": {
+                    "redacted-at": "2024-02-15T23:55:00.000Z"
+                  }
+                }
+              },
+              "created-at": "2024-02-15T23:55:00.123Z"
+            }
+          }
+        }
+      },
       "report-phone-number-ready-webhook-body": {
         "value": {
           "data": {
@@ -127482,6 +128487,9 @@
                       "email": null,
                       "identification-number": null
                     },
+                    "screening-coverage": [
+                      "person_watchlist"
+                    ],
                     "matched-screening-types": [],
                     "matched-records": []
                   },
@@ -127560,6 +128568,9 @@
                       "email": null,
                       "identification-number": null
                     },
+                    "screening-coverage": [
+                      "person_watchlist"
+                    ],
                     "matched-screening-types": [
                       "sanction"
                     ],
@@ -127703,6 +128714,9 @@
                       "email": null,
                       "identification-number": null
                     },
+                    "screening-coverage": [
+                      "person_watchlist"
+                    ],
                     "matched-screening-types": [
                       "sanction"
                     ],
@@ -127839,6 +128853,9 @@
                       "email": null,
                       "identification-number": null
                     },
+                    "screening-coverage": [
+                      "person_watchlist"
+                    ],
                     "matched-screening-types": [],
                     "matched-records": []
                   },
@@ -136207,6 +137224,55 @@
               "examples": {
                 "Example Body": {
                   "$ref": "#/components/examples/report-email-address-errored-webhook-body"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 2xx status code to indicate that the data was received successfully. Any other status will trigger retries. For more info see [Retry Logic](https://docs.withpersona.com/webhooks#retry-logic).",
+            "$ref": "#/components/responses/success"
+          }
+        },
+        "x-persona-product": "Reports"
+      }
+    },
+    "report/email-address.redacted": {
+      "post": {
+        "tags": [
+          "Report events"
+        ],
+        "summary": "Email address report redacted",
+        "description": "Webhook for the \u0060report/email-address.redacted\u0060 event. For more info see [Webhooks Overview](https://docs.withpersona.com/webhooks).\n\nSent once upon successful, persisted completion of redacting an email address report (including workflow-initiated redactions). No event is emitted when redaction is initiated, if redaction fails or rolls back, or when redacting a report that is already redacted.\n\n### Opting in\n\nSubscribe to \u0060report/email-address.redacted\u0060 on any webhook endpoint via the Dashboard or the Webhooks API. Deliveries use standard Persona webhook signing (\u0060Persona-Signature\u0060), delivery, and retry semantics.\n\n### Privacy and payload scope\n\nTo avoid re-exposing redacted data, this event uses a strict minimal payload containing only the event metadata (\u0060id\u0060, \u0060name\u0060, \u0060created-at\u0060), report identifier and type (\u0060id\u0060, \u0060report/email-address\u0060), and \u0060redacted-at\u0060 timestamp. Email addresses, domains, vendor results, risk or age signals, other PII, \u0060relationships\u0060, and \u0060included\u0060 objects are never serialized \u2014 even when related-object inclusion is enabled on the webhook.",
+        "operationId": "WebhookReportEmailAddressRedacted",
+        "parameters": [
+          {
+            "description": "Header. An HMAC that you should use to check that requests are authentic. Compare this value with your own digest, computed from the request body and your webhook secret. For more info see [Webhook Best Practices](https://docs.withpersona.com/webhooks-best-practices).",
+            "$ref": "#/components/parameters/persona-signature-header"
+          },
+          {
+            "description": "The number of times that Persona has attempted to deliver this webhook. This value is incremented each time Persona attempts to deliver the webhook, regardless of whether the delivery was successful.",
+            "$ref": "#/components/parameters/persona-webhook-attempts-made"
+          },
+          {
+            "description": "The number of times that Persona will attempt to deliver this webhook. This value is decremented each time Persona attempts to deliver the webhook.",
+            "$ref": "#/components/parameters/persona-webhook-attempts-left"
+          },
+          {
+            "description": "The time at which Persona first attempted to deliver this webhook. This value is a Unix timestamp in seconds.",
+            "$ref": "#/components/parameters/persona-webhook-first-attempted-at"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookReportEmailAddressRedactedRequest"
+              },
+              "examples": {
+                "Example Body": {
+                  "$ref": "#/components/examples/report-email-address-redacted-webhook-body"
                 }
               }
             }
@@ -145223,6 +146289,43 @@
         }
       }
     },
+    "ReportScreeningAttributesAllOf2": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "$ref": "#/components/schemas/ReportScreeningAttributesAllOf2Query"
+        },
+        "screening-coverage": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "example": "person_watchlist"
+          },
+          "description": "The screening coverage configured on this report\u0027s template version (e.g. \u0060person_watchlist\u0060, \u0060business_watchlist\u0060, \u0060politically_exposed_person\u0060, \u0060person_adverse_media\u0060, \u0060business_adverse_media\u0060).\nDo not assume this is a static enumeration; Persona may add new values in the future without a versioned update."
+        },
+        "matched-screening-types": {
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string",
+            "example": "sanction"
+          },
+          "description": "The types of screening (e.g. sanction, warning, PEP, adverse media) that produced at least one matched record on this report.\nDo not assume this is a static enumeration; Persona may add new values in the future without a versioned update."
+        },
+        "matched-records": {
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/components/schemas/ReportScreeningAttributesAllOf2MatchedRecordsItem"
+          },
+          "description": "The records that matched from the search input, across all configured screening types"
+        }
+      }
+    },
     "VerificationBrandAssetAttributesAllOf2": {
       "type": "object",
       "properties": {
@@ -147182,35 +148285,6 @@
       "properties": {
         "allow-fuzzy-name-first": {
           "type": "boolean"
-        }
-      }
-    },
-    "ReportScreeningAttributesAllOf2": {
-      "type": "object",
-      "properties": {
-        "query": {
-          "$ref": "#/components/schemas/ReportScreeningAttributesAllOf2Query"
-        },
-        "matched-screening-types": {
-          "type": [
-            "null",
-            "array"
-          ],
-          "items": {
-            "type": "string",
-            "example": "sanction"
-          },
-          "description": "The types of screening (e.g. sanction, warning, PEP, adverse media) that produced at least one matched record on this report.\nDo not assume this is a static enumeration; Persona may add new values in the future without a versioned update."
-        },
-        "matched-records": {
-          "type": [
-            "null",
-            "array"
-          ],
-          "items": {
-            "$ref": "#/components/schemas/ReportScreeningAttributesAllOf2MatchedRecordsItem"
-          },
-          "description": "The records that matched from the search input, across all configured screening types"
         }
       }
     },

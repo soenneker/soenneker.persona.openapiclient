@@ -5,12 +5,12 @@ namespace Soenneker.Persona.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public enum InquiryIncludedObjectsItemOneOf32_type
+    public enum InquiryIncludedObjectsItemOneOf31_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "inquiry-session")]
+        [EnumMember(Value = "report/watchlist")]
         #pragma warning disable CS1591
-        InquirySession,
+        ReportWatchlist,
         #pragma warning restore CS1591
     }
 }

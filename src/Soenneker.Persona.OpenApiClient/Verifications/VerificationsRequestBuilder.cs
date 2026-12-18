@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Persona.OpenApiClient.Verifications.Item;
+using Soenneker.Persona.OpenApiClient.Verifications.ReportFraud;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -15,6 +16,11 @@ namespace Soenneker.Persona.OpenApiClient.Verifications
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class VerificationsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The reportFraud property</summary>
+        public global::Soenneker.Persona.OpenApiClient.Verifications.ReportFraud.ReportFraudRequestBuilder ReportFraud
+        {
+            get => new global::Soenneker.Persona.OpenApiClient.Verifications.ReportFraud.ReportFraudRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Soenneker.Persona.OpenApiClient.verifications.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::Soenneker.Persona.OpenApiClient.Verifications.Item.WithVerificationItemRequestBuilder"/></returns>

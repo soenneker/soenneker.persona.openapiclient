@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Persona.OpenApiClient.Accounts.Item;
+using Soenneker.Persona.OpenApiClient.Accounts.ReportFraud;
 using Soenneker.Persona.OpenApiClient.Accounts.Search;
 using Soenneker.Persona.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -19,6 +20,11 @@ namespace Soenneker.Persona.OpenApiClient.Accounts
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AccountsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The reportFraud property</summary>
+        public global::Soenneker.Persona.OpenApiClient.Accounts.ReportFraud.ReportFraudRequestBuilder ReportFraud
+        {
+            get => new global::Soenneker.Persona.OpenApiClient.Accounts.ReportFraud.ReportFraudRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The search property</summary>
         public global::Soenneker.Persona.OpenApiClient.Accounts.Search.SearchRequestBuilder Search
         {

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Persona.OpenApiClient.Models
 {
     /// <summary>
-    /// Optional map of relation field keys to values to merge into the relation. Omitted keys are preserved; an explicit `null` value clears that field. Requires relation hierarchy fields to be enabled for the organization (returns `403` when disabled, including when `{}` or `null` is provided) and non-empty field schemas on the relation schema (returns `400` otherwise). Invalid values, unknown field keys, and write-once violations return `400` without creating the relation. Relation fields are not returned in the Transaction response.
+    /// Optional map of relation field keys to initial values when creating a new relation. If the records are already linked under `relation-schema-key`, returns `409` without modifying existing fields (use `update-relation` to edit field values on an existing relation). Requires relation hierarchy fields to be enabled for the organization (returns `403` when disabled, including when `{}` or `null` is provided) and non-empty field schemas on the relation schema (returns `400` otherwise). Lists and objects are limited to 100 elements. Deactivated fields, unknown field keys, and invalid values return `400` without creating the relation. Relation fields are not returned in the Transaction response.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TransactionsAddRelationRequestMetaFields : IAdditionalDataHolder, IParsable

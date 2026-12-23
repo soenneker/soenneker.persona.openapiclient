@@ -1583,7 +1583,7 @@
     },
     "/accounts/{account-id}/add-relation": {
       "post": {
-        "description": "Adds a relation from an Account to a target Account or Transaction. Optionally accepts relation field values under `meta.fields` when relation hierarchy fields are enabled for your organization, finding or creating the relation and merging the supplied field values without changing the Account response shape.",
+        "description": "Adds a relation from an Account to a target Account or Transaction. Without `meta.fields`, this has no effect if the relation already exists. When `meta.fields` is supplied and relation hierarchy fields are enabled for your organization, this endpoint is create-only: it creates the relation with the supplied field values without changing the Account response shape, and returns `409` if the records are already linked under that key (use `update-relation` to edit field values on an existing relation).",
         "operationId": "accounts-add-relation",
         "externalDocs": {
           "description": "Full documentation for this API on the Persona website.",
@@ -1632,7 +1632,7 @@
                       "fields": {
                         "type": "object",
                         "additionalProperties": true,
-                        "description": "Optional map of relation field keys to values to merge into the relation. Omitted keys are preserved; an explicit `null` value clears that field. Requires relation hierarchy fields to be enabled for the organization (returns `403` when disabled, including when `{}` or `null` is provided) and non-empty field schemas on the relation schema (returns `400` otherwise). Invalid values, unknown field keys, and write-once violations return `400` without creating the relation. Relation fields are not returned in the Account response."
+                        "description": "Optional map of relation field keys to initial values when creating a new relation. If the records are already linked under `relation-schema-key`, returns `409` without modifying existing fields (use `update-relation` to edit field values on an existing relation). Requires relation hierarchy fields to be enabled for the organization (returns `403` when disabled, including when `{}` or `null` is provided) and non-empty field schemas on the relation schema (returns `400` otherwise). Lists and objects are limited to 100 elements. Deactivated fields, unknown field keys, and invalid values return `400` without creating the relation. Relation fields are not returned in the Account response."
                       }
                     },
                     "type": "object",
@@ -28146,7 +28146,7 @@
           "Transactions"
         ],
         "x-persona-product": "Transactions",
-        "description": "Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. Without `meta.fields`, this has no effect if the relation already exists. When `meta.fields` is supplied and relation hierarchy fields are enabled for your organization, finds or creates the relation and merges the supplied field values without changing the Transaction response shape.",
+        "description": "Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. Without `meta.fields`, this has no effect if the relation already exists. When `meta.fields` is supplied and relation hierarchy fields are enabled for your organization, this endpoint is create-only: it creates the relation with the supplied field values without changing the Transaction response shape, and returns `409` if the records are already linked under that key (use `update-relation` to edit field values on an existing relation).",
         "operationId": "transactions-add-relation",
         "externalDocs": {
           "description": "Full documentation for this API on the Persona website.",
@@ -28196,7 +28196,7 @@
                       "fields": {
                         "type": "object",
                         "additionalProperties": true,
-                        "description": "Optional map of relation field keys to values to merge into the relation. Omitted keys are preserved; an explicit `null` value clears that field. Requires relation hierarchy fields to be enabled for the organization (returns `403` when disabled, including when `{}` or `null` is provided) and non-empty field schemas on the relation schema (returns `400` otherwise). Invalid values, unknown field keys, and write-once violations return `400` without creating the relation. Relation fields are not returned in the Transaction response."
+                        "description": "Optional map of relation field keys to initial values when creating a new relation. If the records are already linked under `relation-schema-key`, returns `409` without modifying existing fields (use `update-relation` to edit field values on an existing relation). Requires relation hierarchy fields to be enabled for the organization (returns `403` when disabled, including when `{}` or `null` is provided) and non-empty field schemas on the relation schema (returns `400` otherwise). Lists and objects are limited to 100 elements. Deactivated fields, unknown field keys, and invalid values return `400` without creating the relation. Relation fields are not returned in the Transaction response."
                       }
                     },
                     "type": "object",

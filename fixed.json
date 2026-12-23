@@ -980,7 +980,7 @@
           "Accounts"
         ],
         "summary": "Add a relation to an Account",
-        "description": "Adds a relation from an Account to a target Account or Transaction. Optionally accepts relation field values under \u0060meta.fields\u0060 when relation hierarchy fields are enabled for your organization, finding or creating the relation and merging the supplied field values without changing the Account response shape.",
+        "description": "Adds a relation from an Account to a target Account or Transaction. Without \u0060meta.fields\u0060, this has no effect if the relation already exists. When \u0060meta.fields\u0060 is supplied and relation hierarchy fields are enabled for your organization, this endpoint is create-only: it creates the relation with the supplied field values without changing the Account response shape, and returns \u0060409\u0060 if the records are already linked under that key (use \u0060update-relation\u0060 to edit field values on an existing relation).",
         "externalDocs": {
           "description": "Full documentation for this API on the Persona website.",
           "url": "https://docs.withpersona.com/api-reference/accounts/add-relation"
@@ -25255,7 +25255,7 @@
           "Transactions"
         ],
         "summary": "Add relation to Transaction",
-        "description": "Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. Without \u0060meta.fields\u0060, this has no effect if the relation already exists. When \u0060meta.fields\u0060 is supplied and relation hierarchy fields are enabled for your organization, finds or creates the relation and merges the supplied field values without changing the Transaction response shape.",
+        "description": "Adds a relation between this Transaction and a target Account or Transaction using a relation schema key. Without \u0060meta.fields\u0060, this has no effect if the relation already exists. When \u0060meta.fields\u0060 is supplied and relation hierarchy fields are enabled for your organization, this endpoint is create-only: it creates the relation with the supplied field values without changing the Transaction response shape, and returns \u0060409\u0060 if the records are already linked under that key (use \u0060update-relation\u0060 to edit field values on an existing relation).",
         "externalDocs": {
           "description": "Full documentation for this API on the Persona website.",
           "url": "https://docs.withpersona.com/api-reference/transactions/add-relation"
@@ -81789,7 +81789,7 @@
       },
       "AccountsAddRelationRequestMetaFields": {
         "type": "object",
-        "description": "Optional map of relation field keys to values to merge into the relation. Omitted keys are preserved; an explicit \u0060null\u0060 value clears that field. Requires relation hierarchy fields to be enabled for the organization (returns \u0060403\u0060 when disabled, including when \u0060{}\u0060 or \u0060null\u0060 is provided) and non-empty field schemas on the relation schema (returns \u0060400\u0060 otherwise). Invalid values, unknown field keys, and write-once violations return \u0060400\u0060 without creating the relation. Relation fields are not returned in the Account response."
+        "description": "Optional map of relation field keys to initial values when creating a new relation. If the records are already linked under \u0060relation-schema-key\u0060, returns \u0060409\u0060 without modifying existing fields (use \u0060update-relation\u0060 to edit field values on an existing relation). Requires relation hierarchy fields to be enabled for the organization (returns \u0060403\u0060 when disabled, including when \u0060{}\u0060 or \u0060null\u0060 is provided) and non-empty field schemas on the relation schema (returns \u0060400\u0060 otherwise). Lists and objects are limited to 100 elements. Deactivated fields, unknown field keys, and invalid values return \u0060400\u0060 without creating the relation. Relation fields are not returned in the Account response."
       },
       "AccountsUpdateRelationRequestMetaFields": {
         "type": "object",
@@ -82725,7 +82725,7 @@
       },
       "TransactionsAddRelationRequestMetaFields": {
         "type": "object",
-        "description": "Optional map of relation field keys to values to merge into the relation. Omitted keys are preserved; an explicit \u0060null\u0060 value clears that field. Requires relation hierarchy fields to be enabled for the organization (returns \u0060403\u0060 when disabled, including when \u0060{}\u0060 or \u0060null\u0060 is provided) and non-empty field schemas on the relation schema (returns \u0060400\u0060 otherwise). Invalid values, unknown field keys, and write-once violations return \u0060400\u0060 without creating the relation. Relation fields are not returned in the Transaction response."
+        "description": "Optional map of relation field keys to initial values when creating a new relation. If the records are already linked under \u0060relation-schema-key\u0060, returns \u0060409\u0060 without modifying existing fields (use \u0060update-relation\u0060 to edit field values on an existing relation). Requires relation hierarchy fields to be enabled for the organization (returns \u0060403\u0060 when disabled, including when \u0060{}\u0060 or \u0060null\u0060 is provided) and non-empty field schemas on the relation schema (returns \u0060400\u0060 otherwise). Lists and objects are limited to 100 elements. Deactivated fields, unknown field keys, and invalid values return \u0060400\u0060 without creating the relation. Relation fields are not returned in the Transaction response."
       },
       "TransactionsUpdateRelationRequestMetaFields": {
         "type": "object",

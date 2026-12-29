@@ -13,6 +13,7 @@ using Soenneker.Persona.OpenApiClient.Verification.Documents;
 using Soenneker.Persona.OpenApiClient.Verification.EmailAddresses;
 using Soenneker.Persona.OpenApiClient.Verification.GovernmentIdNfcs;
 using Soenneker.Persona.OpenApiClient.Verification.GovernmentIds;
+using Soenneker.Persona.OpenApiClient.Verification.PersonaIds;
 using Soenneker.Persona.OpenApiClient.Verification.PhoneNumbers;
 using Soenneker.Persona.OpenApiClient.Verification.Selfies;
 using System.Collections.Generic;
@@ -81,6 +82,11 @@ namespace Soenneker.Persona.OpenApiClient.Verification
         public global::Soenneker.Persona.OpenApiClient.Verification.GovernmentIds.GovernmentIdsRequestBuilder GovernmentIds
         {
             get => new global::Soenneker.Persona.OpenApiClient.Verification.GovernmentIds.GovernmentIdsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The personaIds property</summary>
+        public global::Soenneker.Persona.OpenApiClient.Verification.PersonaIds.PersonaIdsRequestBuilder PersonaIds
+        {
+            get => new global::Soenneker.Persona.OpenApiClient.Verification.PersonaIds.PersonaIdsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The phoneNumbers property</summary>
         public global::Soenneker.Persona.OpenApiClient.Verification.PhoneNumbers.PhoneNumbersRequestBuilder PhoneNumbers

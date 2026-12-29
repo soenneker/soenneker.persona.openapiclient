@@ -92,11 +92,12 @@ namespace Soenneker.Persona.OpenApiClient.Models
                 "verification/jp-my-number-nfc-scan" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf39Variant(),
                 "verification/mdoc" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf40Variant(),
                 "verification/persona-fff-inquiry" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf41Variant(),
-                "verification/phone-number" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf42Variant(),
-                "verification/phone-number-silent-network-authentication" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf43Variant(),
-                "verification/qes-infocert" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf44Variant(),
-                "verification/selfie" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf45Variant(),
-                "verification/verifiable-credential" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf46Variant(),
+                "verification/persona-id" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf42Variant(),
+                "verification/phone-number" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf43Variant(),
+                "verification/phone-number-silent-network-authentication" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf44Variant(),
+                "verification/qes-infocert" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf45Variant(),
+                "verification/selfie" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf46Variant(),
+                "verification/verifiable-credential" => new global::Soenneker.Persona.OpenApiClient.Models.VerificationOneOf47Variant(),
                 _ => new global::Soenneker.Persona.OpenApiClient.Models.Verification(),
             };
         }

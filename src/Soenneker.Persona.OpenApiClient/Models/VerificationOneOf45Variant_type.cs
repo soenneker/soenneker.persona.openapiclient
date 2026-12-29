@@ -8,9 +8,9 @@ namespace Soenneker.Persona.OpenApiClient.Models
     public enum VerificationOneOf45Variant_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "verification/selfie")]
+        [EnumMember(Value = "verification/qes-infocert")]
         #pragma warning disable CS1591
-        VerificationSelfie,
+        VerificationQesInfocert,
         #pragma warning restore CS1591
     }
 }

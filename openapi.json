@@ -157,6 +157,10 @@
       "description": "Interact with Database Standard Verifications"
     },
     {
+      "name": "Persona ID Verifications",
+      "description": "Interact with Persona ID Verifications"
+    },
+    {
       "name": "Database Business Verifications",
       "description": "Interact with Database Business Verifications"
     },
@@ -31096,6 +31100,111 @@
         "summary": "Retrieve a Government ID NFC Verification",
         "tags": [
           "Government ID NFC Verifications"
+        ],
+        "x-persona-product": "Verifications"
+      }
+    },
+    "/verification/persona-ids/{verification-id}": {
+      "get": {
+        "description": "Retrieve a Persona ID verification",
+        "operationId": "retrieve-a-persona-id-verification",
+        "externalDocs": {
+          "description": "Full documentation for this API on the Persona website.",
+          "url": "https://docs.withpersona.com/api-reference/verifications/persona-id-verifications/retrieve-a-persona-id-verification"
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/key-inflection-header"
+          },
+          {
+            "$ref": "#/components/parameters/idempotency-key-header"
+          },
+          {
+            "$ref": "#/components/parameters/persona-version-header"
+          },
+          {
+            "$ref": "#/components/parameters/include-query-parameter"
+          },
+          {
+            "$ref": "#/components/parameters/fields-query-parameter"
+          },
+          {
+            "description": "ID of Verification to retrieve",
+            "in": "path",
+            "name": "verification-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "RateLimit-Limit": {
+                "$ref": "#/components/headers/rate-limit-limit"
+              },
+              "RateLimit-Remaining": {
+                "$ref": "#/components/headers/rate-limit-remaining"
+              },
+              "RateLimit-Reset": {
+                "$ref": "#/components/headers/rate-limit-reset"
+              },
+              "Request-Id": {
+                "$ref": "#/components/headers/request-id"
+              },
+              "Persona-Environment-Id": {
+                "$ref": "#/components/headers/persona-environment-id"
+              },
+              "Persona-Organization-Id": {
+                "$ref": "#/components/headers/persona-organization-id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Success": {
+                    "$ref": "#/components/examples/verification-persona-id"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/verification-persona-id"
+                    },
+                    "included": {
+                      "$ref": "#/components/schemas/verification-included-objects"
+                    }
+                  }
+                }
+              }
+            },
+            "description": "This endpoint returns a Persona ID Verification object and (optionally) its related objects in `included`."
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "429": {
+            "$ref": "#/components/responses/too-many-requests"
+          }
+        },
+        "summary": "Retrieve a Persona ID Verification",
+        "tags": [
+          "Persona ID Verifications"
         ],
         "x-persona-product": "Verifications"
       }
@@ -76045,6 +76154,296 @@
           }
         }
       },
+      "verification-persona-id": {
+        "title": "Persona ID Verification",
+        "description": "A Persona ID Verification",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "verification/persona-id",
+            "type": "string"
+          },
+          "id": {
+            "examples": [
+              "ver_1rWMmoV3hoy2qWv3wGPcH43c"
+            ],
+            "type": "string"
+          },
+          "attributes": {
+            "unevaluatedProperties": false,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/verification-shared-attributes"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "name-first": {
+                    "description": "First name matched from Persona's network.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name-middle": {
+                    "description": "Middle name matched from Persona's network.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name-last": {
+                    "description": "Last name matched from Persona's network.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "birthdate": {
+                    "description": "Birthdate matched from Persona's network in ISO 8601 format.",
+                    "format": "date",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "email-address": {
+                    "description": "Email address input provided for the Persona ID verification.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "phone-number": {
+                    "description": "Phone number input provided for the Persona ID verification.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "first-seen-at": {
+                    "description": "Earliest timestamp at which a corroborating verification was completed.",
+                    "format": "date-time",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "assurance-strength": {
+                    "description": "Strength of the corroborating identity evidence found in Persona's network.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/verification-shared-relationships"
+          }
+        }
+      },
+      "verification-template": {
+        "title": "Verification Template",
+        "description": "A reference to a Verification Template. The external API exposes Verification Templates as opaque pointers — only `type` and `id` are returned. The `type` is namespaced by the underlying verification subtype (for example `verification-template/government-id`).",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "x-polymorphic": true,
+            "type": "string",
+            "pattern": "^verification-template/[a-z0-9-]+$",
+            "example": "verification-template/government-id"
+          },
+          "id": {
+            "type": "string",
+            "description": "The token of the Verification Template.",
+            "example": "vtmpl_ABC123"
+          }
+        }
+      },
+      "verification-template-version": {
+        "title": "Verification Template Version",
+        "description": "A reference to a Verification Template Version. The external API exposes Verification Template Versions as opaque pointers — only `type` and `id` are returned. The `type` is namespaced by the underlying verification subtype (for example `verification-template-version/government-id`).",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "x-polymorphic": true,
+            "type": "string",
+            "pattern": "^verification-template-version/[a-z0-9-]+$",
+            "example": "verification-template-version/government-id"
+          },
+          "id": {
+            "type": "string",
+            "description": "The token of the Verification Template Version.",
+            "example": "vtmplv_ABC123"
+          }
+        }
+      },
+      "verification-included-objects": {
+        "type": "array",
+        "items": {
+          "discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "account": "#/components/schemas/account",
+              "document/generic": "#/components/schemas/document-generic",
+              "document/government-id": "#/components/schemas/document-government-id",
+              "document/government-id-nfc": "#/components/schemas/document-government-id-nfc",
+              "document/mdoc": "#/components/schemas/document-mdoc",
+              "inquiry": "#/components/schemas/inquiry",
+              "inquiry-template": "#/components/schemas/inquiry-template",
+              "inquiry-template-version": "#/components/schemas/inquiry-template-version",
+              "template": "#/components/schemas/template",
+              "transaction": "#/components/schemas/transaction",
+              "verification-template/aamva": "#/components/schemas/verification-template",
+              "verification-template/bank-pennydrop": "#/components/schemas/verification-template",
+              "verification-template/brand-asset": "#/components/schemas/verification-template",
+              "verification-template/business-website": "#/components/schemas/verification-template",
+              "verification-template/certificate-korea": "#/components/schemas/verification-template",
+              "verification-template/credit-card": "#/components/schemas/verification-template",
+              "verification-template/crypto-wallet": "#/components/schemas/verification-template",
+              "verification-template/database": "#/components/schemas/verification-template",
+              "verification-template/database-aadhaar": "#/components/schemas/verification-template",
+              "verification-template/database-business": "#/components/schemas/verification-template",
+              "verification-template/database-business-footprint": "#/components/schemas/verification-template",
+              "verification-template/database-ecbsv": "#/components/schemas/verification-template",
+              "verification-template/database-phone-carrier": "#/components/schemas/verification-template",
+              "verification-template/database-serpro": "#/components/schemas/verification-template",
+              "verification-template/database-standard": "#/components/schemas/verification-template",
+              "verification-template/database-tin": "#/components/schemas/verification-template",
+              "verification-template/database-vat-number": "#/components/schemas/verification-template",
+              "verification-template/digital-id-connect-id": "#/components/schemas/verification-template",
+              "verification-template/digital-id-e-do-app": "#/components/schemas/verification-template",
+              "verification-template/digital-id-finnish-trust-network": "#/components/schemas/verification-template",
+              "verification-template/digital-id-france-identite": "#/components/schemas/verification-template",
+              "verification-template/digital-id-generic": "#/components/schemas/verification-template",
+              "verification-template/digital-id-idin": "#/components/schemas/verification-template",
+              "verification-template/digital-id-its-me": "#/components/schemas/verification-template",
+              "verification-template/digital-id-kcb-credit-card": "#/components/schemas/verification-template",
+              "verification-template/digital-id-mit-id": "#/components/schemas/verification-template",
+              "verification-template/digital-id-northern-ireland-drivers-license-check-code": "#/components/schemas/verification-template",
+              "verification-template/digital-id-one-id": "#/components/schemas/verification-template",
+              "verification-template/digital-id-philsys": "#/components/schemas/verification-template",
+              "verification-template/digital-id-serpro": "#/components/schemas/verification-template",
+              "verification-template/digital-id-singpass": "#/components/schemas/verification-template",
+              "verification-template/digital-id-swedish-bank-id": "#/components/schemas/verification-template",
+              "verification-template/digital-id-uk-sharecode": "#/components/schemas/verification-template",
+              "verification-template/digital-id-world-id": "#/components/schemas/verification-template",
+              "verification-template/document": "#/components/schemas/verification-template",
+              "verification-template/email-address": "#/components/schemas/verification-template",
+              "verification-template/government-id": "#/components/schemas/verification-template",
+              "verification-template/government-id-nfc": "#/components/schemas/verification-template",
+              "verification-template/jp-my-number-nfc-scan": "#/components/schemas/verification-template",
+              "verification-template/mdoc": "#/components/schemas/verification-template",
+              "verification-template/persona-fff-inquiry": "#/components/schemas/verification-template",
+              "verification-template/persona-id": "#/components/schemas/verification-template",
+              "verification-template/phone-number": "#/components/schemas/verification-template",
+              "verification-template/phone-number-silent-network-authentication": "#/components/schemas/verification-template",
+              "verification-template/qes-infocert": "#/components/schemas/verification-template",
+              "verification-template/selfie": "#/components/schemas/verification-template",
+              "verification-template/verifiable-credential": "#/components/schemas/verification-template",
+              "verification-template-version/aamva": "#/components/schemas/verification-template-version",
+              "verification-template-version/bank-pennydrop": "#/components/schemas/verification-template-version",
+              "verification-template-version/brand-asset": "#/components/schemas/verification-template-version",
+              "verification-template-version/business-website": "#/components/schemas/verification-template-version",
+              "verification-template-version/certificate-korea": "#/components/schemas/verification-template-version",
+              "verification-template-version/credit-card": "#/components/schemas/verification-template-version",
+              "verification-template-version/crypto-wallet": "#/components/schemas/verification-template-version",
+              "verification-template-version/database": "#/components/schemas/verification-template-version",
+              "verification-template-version/database-aadhaar": "#/components/schemas/verification-template-version",
+              "verification-template-version/database-business": "#/components/schemas/verification-template-version",
+              "verification-template-version/database-business-footprint": "#/components/schemas/verification-template-version",
+              "verification-template-version/database-ecbsv": "#/components/schemas/verification-template-version",
+              "verification-template-version/database-phone-carrier": "#/components/schemas/verification-template-version",
+              "verification-template-version/database-serpro": "#/components/schemas/verification-template-version",
+              "verification-template-version/database-standard": "#/components/schemas/verification-template-version",
+              "verification-template-version/database-tin": "#/components/schemas/verification-template-version",
+              "verification-template-version/database-vat-number": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-connect-id": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-e-do-app": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-finnish-trust-network": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-france-identite": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-generic": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-idin": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-its-me": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-kcb-credit-card": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-mit-id": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-northern-ireland-drivers-license-check-code": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-one-id": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-philsys": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-serpro": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-singpass": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-swedish-bank-id": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-uk-sharecode": "#/components/schemas/verification-template-version",
+              "verification-template-version/digital-id-world-id": "#/components/schemas/verification-template-version",
+              "verification-template-version/document": "#/components/schemas/verification-template-version",
+              "verification-template-version/email-address": "#/components/schemas/verification-template-version",
+              "verification-template-version/government-id": "#/components/schemas/verification-template-version",
+              "verification-template-version/government-id-nfc": "#/components/schemas/verification-template-version",
+              "verification-template-version/jp-my-number-nfc-scan": "#/components/schemas/verification-template-version",
+              "verification-template-version/mdoc": "#/components/schemas/verification-template-version",
+              "verification-template-version/persona-fff-inquiry": "#/components/schemas/verification-template-version",
+              "verification-template-version/persona-id": "#/components/schemas/verification-template-version",
+              "verification-template-version/phone-number": "#/components/schemas/verification-template-version",
+              "verification-template-version/phone-number-silent-network-authentication": "#/components/schemas/verification-template-version",
+              "verification-template-version/qes-infocert": "#/components/schemas/verification-template-version",
+              "verification-template-version/selfie": "#/components/schemas/verification-template-version",
+              "verification-template-version/verifiable-credential": "#/components/schemas/verification-template-version"
+            }
+          },
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/account"
+            },
+            {
+              "$ref": "#/components/schemas/document-generic"
+            },
+            {
+              "$ref": "#/components/schemas/document-government-id"
+            },
+            {
+              "$ref": "#/components/schemas/document-government-id-nfc"
+            },
+            {
+              "$ref": "#/components/schemas/document-mdoc"
+            },
+            {
+              "$ref": "#/components/schemas/inquiry"
+            },
+            {
+              "$ref": "#/components/schemas/inquiry-template"
+            },
+            {
+              "$ref": "#/components/schemas/inquiry-template-version"
+            },
+            {
+              "$ref": "#/components/schemas/template"
+            },
+            {
+              "$ref": "#/components/schemas/transaction"
+            },
+            {
+              "$ref": "#/components/schemas/verification-template"
+            },
+            {
+              "$ref": "#/components/schemas/verification-template-version"
+            }
+          ]
+        }
+      },
       "verification": {
         "type": "object",
         "discriminator": {
@@ -76091,6 +76490,7 @@
             "verification/jp-my-number-nfc-scan": "#/components/schemas/verification-jp-my-number-nfc-scan",
             "verification/mdoc": "#/components/schemas/verification-mdoc",
             "verification/persona-fff-inquiry": "#/components/schemas/verification-persona-fff-inquiry",
+            "verification/persona-id": "#/components/schemas/verification-persona-id",
             "verification/phone-number": "#/components/schemas/verification-phone-number",
             "verification/phone-number-silent-network-authentication": "#/components/schemas/verification-phone-number-silent-network-authentication",
             "verification/qes-infocert": "#/components/schemas/verification-qes-infocert",
@@ -76223,6 +76623,9 @@
             "$ref": "#/components/schemas/verification-persona-fff-inquiry"
           },
           {
+            "$ref": "#/components/schemas/verification-persona-id"
+          },
+          {
             "$ref": "#/components/schemas/verification-phone-number"
           },
           {
@@ -76238,202 +76641,6 @@
             "$ref": "#/components/schemas/verification-verifiable-credential"
           }
         ]
-      },
-      "verification-template": {
-        "title": "Verification Template",
-        "description": "A reference to a Verification Template. The external API exposes Verification Templates as opaque pointers — only `type` and `id` are returned. The `type` is namespaced by the underlying verification subtype (for example `verification-template/government-id`).",
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "type",
-          "id"
-        ],
-        "properties": {
-          "type": {
-            "x-polymorphic": true,
-            "type": "string",
-            "pattern": "^verification-template/[a-z0-9-]+$",
-            "example": "verification-template/government-id"
-          },
-          "id": {
-            "type": "string",
-            "description": "The token of the Verification Template.",
-            "example": "vtmpl_ABC123"
-          }
-        }
-      },
-      "verification-template-version": {
-        "title": "Verification Template Version",
-        "description": "A reference to a Verification Template Version. The external API exposes Verification Template Versions as opaque pointers — only `type` and `id` are returned. The `type` is namespaced by the underlying verification subtype (for example `verification-template-version/government-id`).",
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "type",
-          "id"
-        ],
-        "properties": {
-          "type": {
-            "x-polymorphic": true,
-            "type": "string",
-            "pattern": "^verification-template-version/[a-z0-9-]+$",
-            "example": "verification-template-version/government-id"
-          },
-          "id": {
-            "type": "string",
-            "description": "The token of the Verification Template Version.",
-            "example": "vtmplv_ABC123"
-          }
-        }
-      },
-      "verification-included-objects": {
-        "type": "array",
-        "items": {
-          "discriminator": {
-            "propertyName": "type",
-            "mapping": {
-              "account": "#/components/schemas/account",
-              "document/generic": "#/components/schemas/document-generic",
-              "document/government-id": "#/components/schemas/document-government-id",
-              "document/government-id-nfc": "#/components/schemas/document-government-id-nfc",
-              "document/mdoc": "#/components/schemas/document-mdoc",
-              "inquiry": "#/components/schemas/inquiry",
-              "inquiry-template": "#/components/schemas/inquiry-template",
-              "inquiry-template-version": "#/components/schemas/inquiry-template-version",
-              "template": "#/components/schemas/template",
-              "transaction": "#/components/schemas/transaction",
-              "verification-template/aamva": "#/components/schemas/verification-template",
-              "verification-template/bank-pennydrop": "#/components/schemas/verification-template",
-              "verification-template/brand-asset": "#/components/schemas/verification-template",
-              "verification-template/business-website": "#/components/schemas/verification-template",
-              "verification-template/certificate-korea": "#/components/schemas/verification-template",
-              "verification-template/credit-card": "#/components/schemas/verification-template",
-              "verification-template/crypto-wallet": "#/components/schemas/verification-template",
-              "verification-template/database": "#/components/schemas/verification-template",
-              "verification-template/database-aadhaar": "#/components/schemas/verification-template",
-              "verification-template/database-business": "#/components/schemas/verification-template",
-              "verification-template/database-business-footprint": "#/components/schemas/verification-template",
-              "verification-template/database-ecbsv": "#/components/schemas/verification-template",
-              "verification-template/database-phone-carrier": "#/components/schemas/verification-template",
-              "verification-template/database-serpro": "#/components/schemas/verification-template",
-              "verification-template/database-standard": "#/components/schemas/verification-template",
-              "verification-template/database-tin": "#/components/schemas/verification-template",
-              "verification-template/database-vat-number": "#/components/schemas/verification-template",
-              "verification-template/digital-id-connect-id": "#/components/schemas/verification-template",
-              "verification-template/digital-id-e-do-app": "#/components/schemas/verification-template",
-              "verification-template/digital-id-finnish-trust-network": "#/components/schemas/verification-template",
-              "verification-template/digital-id-france-identite": "#/components/schemas/verification-template",
-              "verification-template/digital-id-generic": "#/components/schemas/verification-template",
-              "verification-template/digital-id-idin": "#/components/schemas/verification-template",
-              "verification-template/digital-id-its-me": "#/components/schemas/verification-template",
-              "verification-template/digital-id-kcb-credit-card": "#/components/schemas/verification-template",
-              "verification-template/digital-id-mit-id": "#/components/schemas/verification-template",
-              "verification-template/digital-id-northern-ireland-drivers-license-check-code": "#/components/schemas/verification-template",
-              "verification-template/digital-id-one-id": "#/components/schemas/verification-template",
-              "verification-template/digital-id-philsys": "#/components/schemas/verification-template",
-              "verification-template/digital-id-serpro": "#/components/schemas/verification-template",
-              "verification-template/digital-id-singpass": "#/components/schemas/verification-template",
-              "verification-template/digital-id-swedish-bank-id": "#/components/schemas/verification-template",
-              "verification-template/digital-id-uk-sharecode": "#/components/schemas/verification-template",
-              "verification-template/digital-id-world-id": "#/components/schemas/verification-template",
-              "verification-template/document": "#/components/schemas/verification-template",
-              "verification-template/email-address": "#/components/schemas/verification-template",
-              "verification-template/government-id": "#/components/schemas/verification-template",
-              "verification-template/government-id-nfc": "#/components/schemas/verification-template",
-              "verification-template/jp-my-number-nfc-scan": "#/components/schemas/verification-template",
-              "verification-template/mdoc": "#/components/schemas/verification-template",
-              "verification-template/persona-fff-inquiry": "#/components/schemas/verification-template",
-              "verification-template/phone-number": "#/components/schemas/verification-template",
-              "verification-template/phone-number-silent-network-authentication": "#/components/schemas/verification-template",
-              "verification-template/qes-infocert": "#/components/schemas/verification-template",
-              "verification-template/selfie": "#/components/schemas/verification-template",
-              "verification-template/verifiable-credential": "#/components/schemas/verification-template",
-              "verification-template-version/aamva": "#/components/schemas/verification-template-version",
-              "verification-template-version/bank-pennydrop": "#/components/schemas/verification-template-version",
-              "verification-template-version/brand-asset": "#/components/schemas/verification-template-version",
-              "verification-template-version/business-website": "#/components/schemas/verification-template-version",
-              "verification-template-version/certificate-korea": "#/components/schemas/verification-template-version",
-              "verification-template-version/credit-card": "#/components/schemas/verification-template-version",
-              "verification-template-version/crypto-wallet": "#/components/schemas/verification-template-version",
-              "verification-template-version/database": "#/components/schemas/verification-template-version",
-              "verification-template-version/database-aadhaar": "#/components/schemas/verification-template-version",
-              "verification-template-version/database-business": "#/components/schemas/verification-template-version",
-              "verification-template-version/database-business-footprint": "#/components/schemas/verification-template-version",
-              "verification-template-version/database-ecbsv": "#/components/schemas/verification-template-version",
-              "verification-template-version/database-phone-carrier": "#/components/schemas/verification-template-version",
-              "verification-template-version/database-serpro": "#/components/schemas/verification-template-version",
-              "verification-template-version/database-standard": "#/components/schemas/verification-template-version",
-              "verification-template-version/database-tin": "#/components/schemas/verification-template-version",
-              "verification-template-version/database-vat-number": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-connect-id": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-e-do-app": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-finnish-trust-network": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-france-identite": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-generic": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-idin": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-its-me": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-kcb-credit-card": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-mit-id": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-northern-ireland-drivers-license-check-code": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-one-id": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-philsys": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-serpro": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-singpass": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-swedish-bank-id": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-uk-sharecode": "#/components/schemas/verification-template-version",
-              "verification-template-version/digital-id-world-id": "#/components/schemas/verification-template-version",
-              "verification-template-version/document": "#/components/schemas/verification-template-version",
-              "verification-template-version/email-address": "#/components/schemas/verification-template-version",
-              "verification-template-version/government-id": "#/components/schemas/verification-template-version",
-              "verification-template-version/government-id-nfc": "#/components/schemas/verification-template-version",
-              "verification-template-version/jp-my-number-nfc-scan": "#/components/schemas/verification-template-version",
-              "verification-template-version/mdoc": "#/components/schemas/verification-template-version",
-              "verification-template-version/persona-fff-inquiry": "#/components/schemas/verification-template-version",
-              "verification-template-version/phone-number": "#/components/schemas/verification-template-version",
-              "verification-template-version/phone-number-silent-network-authentication": "#/components/schemas/verification-template-version",
-              "verification-template-version/qes-infocert": "#/components/schemas/verification-template-version",
-              "verification-template-version/selfie": "#/components/schemas/verification-template-version",
-              "verification-template-version/verifiable-credential": "#/components/schemas/verification-template-version"
-            }
-          },
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/account"
-            },
-            {
-              "$ref": "#/components/schemas/document-generic"
-            },
-            {
-              "$ref": "#/components/schemas/document-government-id"
-            },
-            {
-              "$ref": "#/components/schemas/document-government-id-nfc"
-            },
-            {
-              "$ref": "#/components/schemas/document-mdoc"
-            },
-            {
-              "$ref": "#/components/schemas/inquiry"
-            },
-            {
-              "$ref": "#/components/schemas/inquiry-template"
-            },
-            {
-              "$ref": "#/components/schemas/inquiry-template-version"
-            },
-            {
-              "$ref": "#/components/schemas/template"
-            },
-            {
-              "$ref": "#/components/schemas/transaction"
-            },
-            {
-              "$ref": "#/components/schemas/verification-template"
-            },
-            {
-              "$ref": "#/components/schemas/verification-template-version"
-            }
-          ]
-        }
       },
       "webhook-event": {
         "type": "object",
@@ -84216,6 +84423,67 @@
                   "type": "document/government-id",
                   "id": "doc_ABC123"
                 }
+              }
+            }
+          }
+        }
+      },
+      "verification-persona-id": {
+        "value": {
+          "data": {
+            "type": "verification/persona-id",
+            "id": "ver_6hhbmCZyhrhTjqHVwwP66QGe",
+            "attributes": {
+              "status": "initiated",
+              "created-at": "2022-08-02T04:53:19.000Z",
+              "created-at-ts": 1659415999,
+              "submitted-at": null,
+              "submitted-at-ts": null,
+              "completed-at": null,
+              "completed-at-ts": null,
+              "redacted-at": null,
+              "country-code": null,
+              "tags": [],
+              "checks": [],
+              "name-first": null,
+              "name-middle": null,
+              "name-last": null,
+              "birthdate": null,
+              "email-address": "jane.doe@example.com",
+              "phone-number": "+14155550199",
+              "first-seen-at": null,
+              "assurance-strength": null
+            },
+            "relationships": {
+              "inquiry": {
+                "data": null
+              },
+              "template": {
+                "data": null
+              },
+              "inquiry-template-version": {
+                "data": null
+              },
+              "inquiry-template": {
+                "data": null
+              },
+              "transaction": {
+                "data": null
+              },
+              "verification-template-version": {
+                "data": {
+                  "type": "verification-template-version/persona-id",
+                  "id": "vtmplv_ABC123"
+                }
+              },
+              "verification-template": {
+                "data": {
+                  "type": "verification-template/persona-id",
+                  "id": "vtmpl_ABC123"
+                }
+              },
+              "accounts": {
+                "data": []
               }
             }
           }
